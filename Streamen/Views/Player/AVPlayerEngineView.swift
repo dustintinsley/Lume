@@ -248,7 +248,7 @@ struct AVPlayerEngineView: View {
         .onMenuPress { handleMenuPress() }
         .onPlayPausePress { togglePlay() }
         #if os(macOS)
-            .playerHoverRevealsControls($isControlsVisible, onActivity: resetHideTimer)
+            .playerHoverRevealsControls($isControlsVisible, isPlaying: coordinator.isPlaying, onActivity: resetHideTimer)
             .playerVolume(coordinator)
         #endif
             .playerKeyboardShortcuts(PlayerKeyActions(

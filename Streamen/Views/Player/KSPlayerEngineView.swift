@@ -562,7 +562,7 @@ struct KSPlayerEngineView: View {
             #if os(macOS)
                 .onChange(of: macPip.isActive) { _, active in isPipActive = active }
                 .hidesPlayerWindowDuringPictureInPicture(isPipActive)
-                .playerHoverRevealsControls($isControlsVisible, onActivity: resetHideTimer)
+                .playerHoverRevealsControls($isControlsVisible, isPlaying: isPlaying, onActivity: resetHideTimer)
                 .playerVolume(coordinator)
             #endif
                 .playerKeyboardShortcuts(PlayerKeyActions(

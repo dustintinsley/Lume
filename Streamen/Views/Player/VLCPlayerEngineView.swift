@@ -269,7 +269,7 @@ struct VLCPlayerEngineView: View {
         // playback never toggles.
         .onPlayPausePress { togglePlay() }
         #if os(macOS)
-            .playerHoverRevealsControls($isControlsVisible, onActivity: resetHideTimer)
+            .playerHoverRevealsControls($isControlsVisible, isPlaying: coordinator.isPlaying, onActivity: resetHideTimer)
             .playerVolume(coordinator)
         #endif
             .playerKeyboardShortcuts(PlayerKeyActions(

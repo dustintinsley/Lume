@@ -502,7 +502,7 @@ import SwiftUI
             onActivity: @escaping () -> Void
         ) -> some View {
             #if os(macOS)
-                playerHoverRevealsControls(isControlsVisible, onActivity: onActivity)
+                playerHoverRevealsControls(isControlsVisible, isPlaying: coordinator.isPlaying, onActivity: onActivity)
                     .playerVolume(coordinator)
             #else
                 self

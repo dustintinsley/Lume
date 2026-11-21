@@ -276,7 +276,7 @@ struct StreamenEngineEngineView: View {
         // from a click-pad Select, so the on-screen button never sees it.
         .onPlayPausePress { togglePlay() }
         #if os(macOS)
-            .playerHoverRevealsControls($isControlsVisible, onActivity: resetHideTimer)
+            .playerHoverRevealsControls($isControlsVisible, isPlaying: coordinator.isPlaying, onActivity: resetHideTimer)
             .playerVolume(coordinator)
         #endif
             .playerKeyboardShortcuts(PlayerKeyActions(
