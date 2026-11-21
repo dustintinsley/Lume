@@ -239,7 +239,7 @@
                 .background(.white.opacity(0.08), in: .rect(cornerRadius: 10))
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(channel.name)
+                    Text(verbatim: NamePrefixCleaner.display(channel.name))
                         .lineLimit(1)
                     if let nowTitle = channel.epgChannelId.flatMap({ nowTitles[$0] }) {
                         Text(nowTitle)

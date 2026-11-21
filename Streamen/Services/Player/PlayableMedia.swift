@@ -285,7 +285,7 @@ nonisolated extension PlayableMedia {
         return PlayableMedia(
             id: "live-\(stream.id)",
             url: url,
-            title: stream.name,
+            title: NamePrefixCleaner.display(stream.name),
             subtitle: nil,
             posterURL: URL(string: stream.streamIcon ?? ""),
             kind: .live,
@@ -428,7 +428,7 @@ nonisolated extension PlayableMedia {
         return PlayableMedia(
             id: "catchup-\(stream.id)-\(Int(start.timeIntervalSince1970))",
             url: url,
-            title: stream.name,
+            title: NamePrefixCleaner.display(stream.name),
             subtitle: programTitle,
             posterURL: URL(string: stream.streamIcon ?? ""),
             kind: .vod,

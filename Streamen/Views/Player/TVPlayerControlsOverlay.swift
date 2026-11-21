@@ -440,6 +440,9 @@
                             }
                         }
                     }
+                    if tracks.contains(where: \.isSelected), let adjuster = coordinator as? SubtitleDelayAdjusting {
+                        SubtitleTimingMenuSection(adjuster: adjuster, delay: adjuster.subtitleDelay, onAction: onResetHideTimer)
+                    }
                     if let onSearchSubtitles {
                         Button {
                             onSearchSubtitles()

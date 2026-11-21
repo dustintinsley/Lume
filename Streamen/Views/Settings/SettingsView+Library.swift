@@ -135,6 +135,8 @@ private func libraryTabsFooter(_ scope: CatalogScope, activePlaylist: Playlist?)
         @AppStorage(LibrarySettings.groupDuplicateTitlesKey)
         private var groupDuplicateTitles = LibrarySettings.groupDuplicateTitlesDefault
         @AppStorage(LibrarySettings.hideEmptyTabsKey) private var hideEmptyTabs = LibrarySettings.hideEmptyTabsDefault
+        @AppStorage(StartupTab.storageKey) private var startupTabRaw = StartupTab.defaultValue.rawValue
+        @AppStorage(NamePrefixCleaner.enabledKey) private var hidesCountryPrefixes = NamePrefixCleaner.enabledDefault
 
         var body: some View {
             let scope = catalogScope
@@ -158,6 +160,11 @@ private func libraryTabsFooter(_ scope: CatalogScope, activePlaylist: Playlist?)
                     }
                     Toggle("Sports", isOn: $sportsTabEnabled)
                     Toggle("Hide Empty Tabs", isOn: $hideEmptyTabs)
+                    Picker("Open On", selection: $startupTabRaw) {
+                        ForEach(StartupTab.allCases) { tab in
+                            Text(tab.title).tag(tab.rawValue)
+                        }
+                    }
                 } header: {
                     Text("Tabs")
                 } footer: {
@@ -188,6 +195,12 @@ private func libraryTabsFooter(_ scope: CatalogScope, activePlaylist: Playlist?)
                     }
                 } footer: {
                     Text("Show a movie or series once when it's in several qualities, languages or playlists, and pick the version when you play it.")
+                }
+
+                Section {
+                    Toggle("Hide Country Prefixes", isOn: $hidesCountryPrefixes)
+                } footer: {
+                    Text("Shows \"BBC One\" for a channel your provider calls \"UK | BBC One\" or \"[UK] BBC One\", and the same for category names.")
                 }
 
                 Section {
@@ -230,6 +243,12 @@ private func libraryTabsFooter(_ scope: CatalogScope, activePlaylist: Playlist?)
                     }
                     TVOptionToggleRow(title: "Sports", isOn: $sportsTabEnabled)
                     TVOptionToggleRow(title: "Hide Empty Tabs", isOn: $hideEmptyTabs)
+                    TVOptionCycleRow(
+                        title: "Open On",
+                        valueLabel: String(localized: (StartupTab(rawValue: startupTabRaw) ?? .home).title)
+                    ) {
+                        startupTabRaw = (StartupTab(rawValue: startupTabRaw) ?? .home).next.rawValue
+                    }
                     if let footer = libraryTabsFooter(scope, activePlaylist: activePlaylist) {
                         Text(footer)
                             .font(.system(size: 20))
@@ -266,6 +285,15 @@ private func libraryTabsFooter(_ scope: CatalogScope, activePlaylist: Playlist?)
                 VStack(alignment: .leading, spacing: 8) {
                     TVOptionToggleRow(title: "Group Duplicate Titles", isOn: $groupDuplicateTitles, showsBetaBadge: true)
                     Text("Show a movie or series once when it's in several qualities, languages or playlists, and pick the version when you play it.")
+                        .font(.system(size: 20))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, TVSettingsMetrics.rowHPadding)
+                        .padding(.top, 6)
+                }
+
+                VStack(alignment: .leading, spacing: 8) {
+                    TVOptionToggleRow(title: "Hide Country Prefixes", isOn: $hidesCountryPrefixes)
+                    Text("Shows \"BBC One\" for a channel your provider calls \"UK | BBC One\" or \"[UK] BBC One\", and the same for category names.")
                         .font(.system(size: 20))
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, TVSettingsMetrics.rowHPadding)

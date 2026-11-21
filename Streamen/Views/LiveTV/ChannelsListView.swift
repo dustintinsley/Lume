@@ -35,6 +35,9 @@ struct ChannelsList: View {
     @State private var resolvedGeneration = ""
     /// Observed so the EPG lookup refreshes when a guide import finishes.
     @State private var epgSync = EPGSyncService.shared
+    @AppStorage(ChannelGuideFilter.onlyWithGuideKey) private var onlyWithGuide = ChannelGuideFilter.onlyWithGuideDefault
+    /// Guide channel ids with listings, for Only Channels with Guide; nil until looked up.
+    @State private var channelsWithGuide: Set<String>?
     /// How many channels are currently rendered. Grows by a page as the list
     /// nears its end so a large category loads lazily instead of all at once.
     @State private var visibleCount = LiveChannelQuery.pageSize
@@ -93,7 +96,8 @@ struct ChannelsList: View {
     }
 
     var body: some View {
-        let channels = scopedStreams
+        let scoped = scopedStreams
+        let channels = ChannelGuideFilter.apply(scoped, enabled: onlyWithGuide, withGuide: channelsWithGuide)
         let visible = Array(channels.prefix(visibleCount))
         // What makes the resolved EPG stale wholesale rather than merely
         // incomplete: the channel set changing, or a guide import settling.
@@ -153,12 +157,31 @@ struct ChannelsList: View {
                 await loadEPG(for: visible, generation: generation)
             }
         }
+        .task(id: "\(onlyWithGuide)-\(scoped.count)-\(epgSync.isSyncing)") {
+            await refreshGuideFilter(scoped)
+        }
         .alert("Clear Recently Watched", isPresented: $confirmingClear) {
             Button("Clear", role: .destructive) { clearRecentlyWatched() }
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("This clears the list of channels you've recently watched. Your favorites and the channels themselves aren't affected.")
         }
+    }
+
+    /// Looks up which of `channels` the guide has listings for, when the
+    /// Only Channels with Guide setting is on.
+    private func refreshGuideFilter(_ channels: [LiveStream]) async {
+        guard onlyWithGuide else {
+            channelsWithGuide = nil
+            return
+        }
+        let ids = Array(Set(channels.compactMap(\.epgChannelId).filter { !$0.isEmpty }))
+        let container = modelContext.container
+        let found = await Task.detached(priority: .userInitiated) {
+            ChannelGuideFilter.channelsWithListings(container: container, channelIds: ids, now: Date())
+        }.value
+        guard !Task.isCancelled else { return }
+        channelsWithGuide = found
     }
 
     private func loadEPG(for channels: [LiveStream], generation: String) async {

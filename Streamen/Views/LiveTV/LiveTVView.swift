@@ -92,6 +92,8 @@ struct LiveTVView: View {
     @AppStorage(SortStorageKey.liveContent) private var contentSortRaw: String = ContentSortOption.playlist.rawValue
     @AppStorage(LiveTVLayoutMode.storageKey) private var layoutModeRaw: String = LiveTVLayoutMode.defaultMode.rawValue
     @AppStorage(CategorySidebarSettings.visibleKey) private var showsCategorySidebar = true
+    /// Read so the channel names redraw when Hide Country Prefixes changes.
+    @AppStorage(NamePrefixCleaner.enabledKey) private var hidesCountryPrefixes = NamePrefixCleaner.enabledDefault
 
     private var categorySort: CategorySortOption {
         CategorySortOption(rawValue: categorySortRaw) ?? .playlist
@@ -122,7 +124,7 @@ struct LiveTVView: View {
                 channelList(for: section)
             }
         }
-        .id("\(section.id)-\(contentSort.rawValue)-\(layoutModeRaw)")
+        .id("\(section.id)-\(contentSort.rawValue)-\(layoutModeRaw)-\(hidesCountryPrefixes)")
     }
 
     @ViewBuilder

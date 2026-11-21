@@ -233,6 +233,9 @@ struct VLCPlayerEngineView: View {
                 coordinator.tearDown()
             }
         }
+        .onChange(of: coordinator.hasStartedPlayback) { _, started in
+            if started { resetHideTimer() }
+        }
         .onChange(of: coordinator.isPlaying) { _, _ in
             resetHideTimer()
         }
@@ -269,7 +272,7 @@ struct VLCPlayerEngineView: View {
         // playback never toggles.
         .onPlayPausePress { togglePlay() }
         #if os(macOS)
-            .playerHoverRevealsControls($isControlsVisible, onActivity: resetHideTimer)
+            .playerHoverRevealsControls($isControlsVisible, isPlaying: coordinator.isPlaying, onActivity: resetHideTimer)
             .playerVolume(coordinator)
         #endif
             .playerKeyboardShortcuts(PlayerKeyActions(
@@ -460,13 +463,15 @@ struct VLCPlayerEngineView: View {
 
     private func scheduleHide() {
         hideTask?.cancel()
-        guard coordinator.isPlaying, !isPanelOpen, !PlayerControlsAutoHide.isSuppressed else { return }
+        // Held up until the first frame, so a slow stream shows its title and
+        // controls rather than a black screen with no sign it is loading.
+        guard coordinator.isPlaying, coordinator.hasStartedPlayback, !isPanelOpen, !PlayerControlsAutoHide.isSuppressed else { return }
         hideTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: UInt64(autoHideInterval * 1_000_000_000))
             if await PlayerControlsAutoHide.waitWhileMenuOpen() {
                 try? await Task.sleep(nanoseconds: UInt64(autoHideInterval * 1_000_000_000))
             }
-            guard !Task.isCancelled, coordinator.isPlaying else { return }
+            guard !Task.isCancelled, coordinator.isPlaying, coordinator.hasStartedPlayback else { return }
             withAnimation(.easeInOut(duration: 0.2)) { isControlsVisible = false }
         }
     }

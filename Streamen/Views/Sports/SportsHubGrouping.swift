@@ -84,7 +84,10 @@ struct SportsHubGrouping {
     /// computed `visibleFixtures` once per render need not recompute it here.
     func groups(for fixtures: [SportsFixture]) -> [SportsFixtureGroup] {
         if segment == .upcoming {
-            return SportsFixtureGroup.byDay(fixtures)
+            // Each day leads with the followed teams' games, as Today's
+            // "My Teams" band does, then the rest by kickoff.
+            let putsFirst: ((SportsFixture) -> Bool)? = followedTeamKeys.isEmpty ? nil : { involvesFollowedTeam($0) }
+            return SportsFixtureGroup.byDay(fixtures, putsFirst: putsFirst)
         }
         // Within a section `SportsFixture.displayOrder` already puts live games
         // first, upcoming next and finished last.

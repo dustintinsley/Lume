@@ -234,11 +234,21 @@ nonisolated extension SportsFixtureStatus {
 
     /// The live line under the LIVE badge. Cricket's is the provider's
     /// state-of-play sentence ("Warwickshire lead by 56 runs"), which gives the
-    /// score away, so it is left out while scores are hidden.
+    /// score away, so it is left out while scores are hidden. So is any line
+    /// that says the game went past regulation (overtime, extra time, a
+    /// shootout, or a period beyond the regular ones): that tells a viewer the
+    /// score was level.
     func liveDetail(family: SportsPeriodFamily, hidingScores: Bool) -> String? {
-        if hidingScores, family == .cricket { return nil }
+        if hidingScores {
+            if family == .cricket { return nil }
+            if Self.pastRegulationPhases.contains(phase) { return nil }
+            if let period, let regulation = family.regulationPeriods, period > regulation { return nil }
+        }
         return localizedLiveDetail(family: family)
     }
+
+    /// Live phases that only happen when regulation ended level.
+    private static let pastRegulationPhases: Set<SportsStatusPhase> = [.overtime, .extraTime, .penaltyShootout]
 
     /// Live phases that are a fixed word rather than a clock reading.
     private static let phaseLabels: [SportsStatusPhase: LocalizedStringResource] = [

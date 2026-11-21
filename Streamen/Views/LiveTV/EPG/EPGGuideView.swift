@@ -75,6 +75,9 @@ struct EPGGuideView: View {
     @State private var isObservingRecordings = false
     /// Observed so the guide refreshes once a guide import settles.
     @State private var epgSync = EPGSyncService.shared
+    @AppStorage(ChannelGuideFilter.onlyWithGuideKey) private var onlyWithGuide = ChannelGuideFilter.onlyWithGuideDefault
+    /// Guide channel ids with listings, for Only Channels with Guide; nil until looked up.
+    @State private var channelsWithGuide: Set<String>?
 
     init(
         scope: LiveChannelScope,
@@ -125,7 +128,8 @@ struct EPGGuideView: View {
     }
 
     var body: some View {
-        let channels = scopedStreams
+        let scoped = scopedStreams
+        let channels = ChannelGuideFilter.apply(scoped, enabled: onlyWithGuide, withGuide: channelsWithGuide)
         Group {
             if channels.isEmpty {
                 ContentUnavailableView(
@@ -164,6 +168,9 @@ struct EPGGuideView: View {
         .task(id: "\(channels.count)-\(epgSync.isSyncing)-\(timeline.pointsPerMinute)") {
             await loadListings(for: channels)
         }
+        .task(id: "\(onlyWithGuide)-\(scoped.count)-\(epgSync.isSyncing)") {
+            await refreshGuideFilter(scoped)
+        }
         // Polls the paired recording server while the guide is on screen, so
         // the recording dots follow captures starting and ending.
         .onAppear { setObservingRecordings(true) }
@@ -178,6 +185,22 @@ struct EPGGuideView: View {
         } else {
             RecordingServerStore.shared.endObserving()
         }
+    }
+
+    /// Looks up which of `channels` the guide has listings for, when the
+    /// Only Channels with Guide setting is on.
+    private func refreshGuideFilter(_ channels: [LiveStream]) async {
+        guard onlyWithGuide else {
+            channelsWithGuide = nil
+            return
+        }
+        let ids = Array(Set(channels.compactMap(\.epgChannelId).filter { !$0.isEmpty }))
+        let container = modelContext.container
+        let found = await Task.detached(priority: .userInitiated) {
+            ChannelGuideFilter.channelsWithListings(container: container, channelIds: ids, now: Date())
+        }.value
+        guard !Task.isCancelled else { return }
+        channelsWithGuide = found
     }
 
     /// Zips each scoped stream with its pre-tiled cells.

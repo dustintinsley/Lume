@@ -52,7 +52,7 @@ struct LiveStreamCardView: View {
             .clipShape(RoundedRectangle(cornerRadius: 8))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(stream.name)
+                Text(verbatim: NamePrefixCleaner.display(stream.name))
                     .font(.headline)
                     .lineLimit(1)
 

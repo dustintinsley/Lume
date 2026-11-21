@@ -351,6 +351,8 @@ struct KSPlayerEngineView: View {
                 // The host swapped the stream (KSPlayer reloads its URL
                 // automatically). Reset local scrubbing / panel state.
                 isSeeking = false
+                // A new item starts with its own subtitle timing.
+                coordinator.subtitleModel.subtitleDelay = 0
                 seekPosition = 0
                 isPanelOpen = false
                 hasStartedPlayback = false
@@ -562,7 +564,7 @@ struct KSPlayerEngineView: View {
             #if os(macOS)
                 .onChange(of: macPip.isActive) { _, active in isPipActive = active }
                 .hidesPlayerWindowDuringPictureInPicture(isPipActive)
-                .playerHoverRevealsControls($isControlsVisible, onActivity: resetHideTimer)
+                .playerHoverRevealsControls($isControlsVisible, isPlaying: isPlaying, onActivity: resetHideTimer)
                 .playerVolume(coordinator)
             #endif
                 .playerKeyboardShortcuts(PlayerKeyActions(

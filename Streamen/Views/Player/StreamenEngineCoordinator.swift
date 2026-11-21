@@ -23,6 +23,8 @@ final class StreamenEngineCoordinator: NSObject, ObservableObject {
     @Published private(set) var audioTrackOptions: [PlayerTrackOption] = []
     @Published private(set) var textTrackOptions: [PlayerTrackOption] = []
     @Published private(set) var isPipActive = false
+    /// Seconds the subtitles are shifted (`SubtitleDelayAdjusting`).
+    @Published private(set) var subtitleDelay: Double = 0
     /// Active subtitle cue text, on its own observable so the 10 Hz tick that
     /// refreshes it doesn't invalidate this coordinator. A `@Published` here
     /// would fire `objectWillChange` on every tick, re-rendering every overlay
@@ -176,6 +178,7 @@ final class StreamenEngineCoordinator: NSObject, ObservableObject {
     private func start(_ media: PlayableMedia) {
         tearDown()
         currentMedia = media
+        subtitleDelay = 0
         reportedFailure = false
         // After `tearDown` (which closes any previous session) so a reload counts
         // as its own startup attempt rather than extending the last one.
@@ -475,7 +478,8 @@ final class StreamenEngineCoordinator: NSObject, ObservableObject {
 
         let now = session.renderer.currentTime
         if now != .min {
-            let cues = session.subtitles.activeCues(at: now)
+            // A positive shift shows each cue later: look it up that far back.
+            let cues = session.subtitles.activeCues(at: now - Int64(subtitleDelay * 1_000_000))
             let text = cues.map(\.text).joined(separator: "\n")
             subtitleCues.update(text.isEmpty ? nil : text)
         }
@@ -595,3 +599,10 @@ extension StreamenEngineCoordinator: ExternalSubtitleLoading {
         }
     }
 #endif
+
+extension StreamenEngineCoordinator: SubtitleDelayAdjusting {
+    /// Picked up by the next playback tick, which re-reads the active cues.
+    func setSubtitleDelay(_ seconds: Double) {
+        subtitleDelay = seconds
+    }
+}

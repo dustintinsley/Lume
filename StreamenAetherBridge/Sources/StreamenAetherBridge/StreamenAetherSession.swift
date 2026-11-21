@@ -206,6 +206,19 @@ public final class StreamenAetherSession {
         }
     }
 
+    /// Seconds the subtitles are shifted: positive shows them later, negative
+    /// earlier. Applies to the host's cue overlay and to the subtitles the
+    /// engine composites into a software Picture in Picture window.
+    public private(set) var subtitleDelay: Double = 0
+
+    public func setSubtitleDelay(_ seconds: Double) {
+        guard seconds.isFinite, seconds != subtitleDelay else { return }
+        subtitleDelay = seconds
+        engine.setSoftwareSubtitleDelay(seconds)
+        subtitleCueWindow = nil
+        publishSubtitles(showingSubtitleCues())
+    }
+
     /// Lists a local subtitle file as a track and returns its id. A load
     /// forgets it, so it is added again after each one.
     public func addExternalSubtitle(fileURL: URL, name: String) -> Int {
@@ -380,7 +393,8 @@ public final class StreamenAetherSession {
 
     private func showingSubtitleCues() -> ShowingCues {
         guard engine.isSubtitleActive else { return .none }
-        let now = engine.clock.sourceTime
+        // A positive shift shows each cue later: look it up that far back.
+        let now = engine.clock.sourceTime - subtitleDelay
         if let window = subtitleCueWindow, window.span.contains(now) {
             return window.cues
         }

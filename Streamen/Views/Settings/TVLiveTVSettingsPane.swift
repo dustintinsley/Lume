@@ -42,6 +42,8 @@
         private var guideShowsProgress = GuideStyleSettings.showsProgressDefault
         @AppStorage(GuideStyleSettings.showsNowLineKey)
         private var guideShowsNowLine = GuideStyleSettings.showsNowLineDefault
+        @AppStorage(ChannelGuideFilter.onlyWithGuideKey)
+        private var onlyChannelsWithGuide = ChannelGuideFilter.onlyWithGuideDefault
         @AppStorage(LiveTVRailSettings.showsFavoritesKey)
         private var showsFavorites = LiveTVRailSettings.showsFavoritesDefault
         @AppStorage(LiveTVRailSettings.showsRecentlyWatchedKey)
@@ -159,6 +161,10 @@
                     .focused($focus, equals: .recentlyWatched)
 
                 footer("Shows these collections above your categories in Live TV.")
+
+                TVOptionToggleRow(title: "Only Channels with Guide", isOn: $onlyChannelsWithGuide)
+                    .padding(.top, 16)
+                footer("Hides channels the TV guide has no programs for in the next 12 hours.")
             }
         }
 

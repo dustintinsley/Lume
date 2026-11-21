@@ -59,7 +59,7 @@ enum LiveTVSection: Identifiable, Hashable {
         switch self {
         case .favorites: Text("Favorites")
         case .recentlyWatched: Text("Recently Watched")
-        case let .category(category): Text(category.name)
+        case let .category(category): Text(verbatim: NamePrefixCleaner.display(category.name))
         }
     }
 
@@ -69,7 +69,7 @@ enum LiveTVSection: Identifiable, Hashable {
         switch self {
         case .favorites: String(localized: "Favorites")
         case .recentlyWatched: String(localized: "Recently Watched")
-        case let .category(category): category.name
+        case let .category(category): NamePrefixCleaner.display(category.name)
         }
     }
 

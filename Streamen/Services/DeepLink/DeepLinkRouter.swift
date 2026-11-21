@@ -17,7 +17,8 @@ import SwiftUI
 @MainActor
 @Observable
 final class DeepLinkRouter {
-    var selectedTab: AppTab = .home
+    /// Starts on the tab chosen in Settings › Library › Tabs › Open On.
+    var selectedTab: AppTab = StartupTab.current().appTab
     var moviesPath = NavigationPath()
     var seriesPath = NavigationPath()
     var sportsPath = NavigationPath()

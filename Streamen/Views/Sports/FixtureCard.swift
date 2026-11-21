@@ -119,7 +119,7 @@ struct FixtureCard: View {
                         .foregroundStyle(.secondary)
                 }
             case .final:
-                EndedBadge(fontSize: 10)
+                EndedBadge(fontSize: 10, sport: fixture.sport)
                 if showsDateLine {
                     dateLine
                 }

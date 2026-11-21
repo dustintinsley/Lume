@@ -146,7 +146,7 @@ struct CategoryGridSection: View {
             LazyVGrid(columns: columns, spacing: CategoryTileMetrics.spacing) {
                 ForEach(categories) { category in
                     NavigationLink(value: category) {
-                        CategoryTile(name: category.name)
+                        CategoryTile(name: NamePrefixCleaner.display(category.name))
                     }
                     .posterCardButtonStyle()
                     .categoryVisibilityMenu(category)
@@ -249,7 +249,7 @@ struct CategoryPreviewRow<Item: Identifiable & Hashable & WatchlistFavoritable, 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text(category.name)
+                Text(verbatim: NamePrefixCleaner.display(category.name))
                     .font(.headline)
                     .fontWeight(.bold)
                     .foregroundStyle(.secondary)
@@ -382,7 +382,7 @@ struct MovieCategoryView: View {
     @ViewBuilder
     private var grid: some View {
         let base = CategoryContentGrid(
-            title: category.name,
+            title: NamePrefixCleaner.display(category.name),
             items: movies,
             animationNamespace: animationNamespace,
             emptyTitle: "No Movies",

@@ -386,6 +386,9 @@ import SwiftUI
                             playerCheckmarkLabel(verbatim: track.label, checked: track.isSelected)
                         }
                     }
+                    if hasSelection, let adjuster = coordinator as? SubtitleDelayAdjusting {
+                        SubtitleTimingMenuSection(adjuster: adjuster, delay: adjuster.subtitleDelay, onAction: onResetHideTimer)
+                    }
                     if let onSearchSubtitles {
                         Divider()
                         Button {
