@@ -69,7 +69,7 @@ struct ProfileEditorView: View {
 
                 Section("Name") {
                     TextField("Profile Name", text: $name)
-                    #if os(iOS)
+                    #if os(iOS) || os(visionOS)
                         .textInputAutocapitalization(.words)
                     #endif
                     // On tvOS the grouped row draws its own rounded container,

@@ -63,6 +63,7 @@ private struct PlaylistRowMenu: View {
 
     struct PlaylistsSettingsView: View {
         @Environment(\.modelContext) private var modelContext
+        @Environment(AutoSyncQueue.self) private var autoSyncQueue: AutoSyncQueue?
         @Environment(CloudSyncCoordinator.self) private var cloudSync: CloudSyncCoordinator?
         @Query private var playlists: [Playlist]
         @Environment(\.catalogScope) private var catalogScope
@@ -71,7 +72,6 @@ private struct PlaylistRowMenu: View {
         @State private var showingAddPlaylist = false
         @State private var showPaywall = false
         /// The playlist a row's context menu asked to sync.
-        @State private var syncingPlaylist: Playlist?
 
         /// Whether a new playlist can be added for free (first playlist always free).
         private var canAddPlaylist: Bool {
@@ -98,18 +98,16 @@ private struct PlaylistRowMenu: View {
             .sheet(isPresented: $showingAddPlaylist) {
                 LoginView(isModal: true)
             }
-            .sheet(item: $syncingPlaylist) { playlist in
-                SyncProgressView(playlist: playlist)
-            }
         }
 
         /// Sync Now from a row's context menu; a locked playlist opens the
-        /// paywall instead, as in its settings.
+        /// paywall instead, as in its settings. The sync runs in the
+        /// background and the row says "Syncing…" until it finishes.
         private func syncNow(_ playlist: Playlist) {
             if playlists.isLocked(playlist) {
                 showPaywall = true
             } else {
-                syncingPlaylist = playlist
+                autoSyncQueue?.sync(playlist, context: modelContext)
             }
         }
 
@@ -136,6 +134,13 @@ private struct PlaylistRowMenu: View {
                             } else if !playlist.isEnabled {
                                 Text("Disabled")
                                     .foregroundStyle(.secondary)
+                            } else if autoSyncQueue?.isSyncing(anyOf: [playlist.id]) == true {
+                                HStack(spacing: 6) {
+                                    ProgressView()
+                                        .controlSize(.small)
+                                    Text("Syncing…")
+                                        .foregroundStyle(.secondary)
+                                }
                             } else {
                                 PlaylistSyncAccessory(state: playlist.syncState(
                                     isActive: scope.playlistIDs.contains(playlist.id)
@@ -265,8 +270,8 @@ private struct PlaylistRowMenu: View {
                 }
                 tvAutoSyncSection
             }
-            .fullScreenCover(item: $syncingPlaylist) { playlist in
-                SyncProgressView(playlist: playlist)
+            .fullScreenCover(item: $syncingPlaylist) { _ in
+                SyncActivityView()
             }
         }
 
@@ -394,6 +399,7 @@ private struct PlaylistRowMenu: View {
                         if playlists.isLocked(playlist) {
                             presentPaywall(.multiplePlaylists)
                         } else {
+                            autoSyncQueue?.sync(playlist, context: modelContext)
                             syncingPlaylist = playlist
                         }
                     }

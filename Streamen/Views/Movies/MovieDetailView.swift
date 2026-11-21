@@ -403,7 +403,7 @@ struct MovieDetailView: View {
                         ) { toggleFavorite() }
                     }
                 }
-            #elseif os(macOS)
+            #else
                 ToolbarItem(placement: .primaryAction) {
                     Button { toggleWatched() } label: {
                         Image(systemName: groupState.isWatched ? "checkmark.circle.fill" : "checkmark.circle")

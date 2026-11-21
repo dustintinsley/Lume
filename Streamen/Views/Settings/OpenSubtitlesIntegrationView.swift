@@ -38,7 +38,7 @@ struct OpenSubtitlesSignInSection: View {
         Section {
             TextField("Username", text: $username)
                 .textContentType(.username)
-            #if os(iOS)
+            #if os(iOS) || os(visionOS)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
             #endif

@@ -131,12 +131,6 @@ nonisolated enum GuidePreviewPolicy {
 }
 
 extension PlayerSettings {
-    /// Whether the tvOS Guide's preview video plays its sound. Off by default:
-    /// browsing the Guide stays quiet unless the viewer asks for audio.
-    static let tvGuidePreviewSoundKey = "player.tvGuidePreviewSound"
-
-    static let tvGuidePreviewSoundDefault = false
-
     /// Whether the tvOS Guide's preview switches to the channel the viewer
     /// highlights. Off by default: the preview keeps playing the channel they
     /// were last watching while they browse for something else.
@@ -146,5 +140,18 @@ extension PlayerSettings {
 
     static var tvGuidePreviewFollowsFocus: Bool {
         UserDefaults.standard.bool(tvGuidePreviewFollowsFocusKey, default: tvGuidePreviewFollowsFocusDefault)
+    }
+}
+
+/// The audio session a Guide preview tile asks for, where the engine lets the
+/// app choose one. A muted preview must not interrupt audio another app is
+/// playing (`.ambient` mixes with it); an audible one takes `.playback` like
+/// full screen does.
+nonisolated enum GuidePreviewAudioSession: Equatable {
+    case mixWithOthers
+    case interruptOthers
+
+    init(isMuted: Bool) {
+        self = isMuted ? .mixWithOthers : .interruptOthers
     }
 }

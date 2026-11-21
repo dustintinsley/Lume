@@ -15,6 +15,9 @@
 import Foundation
 import OSLog
 import StoreKit
+#if os(visionOS)
+    import UIKit
+#endif
 
 @MainActor
 @Observable
@@ -162,7 +165,17 @@ final class PremiumManager {
         isWorking = true
         defer { isWorking = false }
         do {
-            let result = try await product.purchase()
+            #if os(visionOS)
+                // visionOS has to be told which window shows the payment sheet.
+                let scenes = UIApplication.shared.connectedScenes
+                guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first else {
+                    Logger.premium.error("Purchase failed: no window to show the payment sheet in")
+                    return false
+                }
+                let result = try await product.purchase(confirmIn: scene)
+            #else
+                let result = try await product.purchase()
+            #endif
             switch result {
             case let .success(verification):
                 guard case let .verified(transaction) = verification else {

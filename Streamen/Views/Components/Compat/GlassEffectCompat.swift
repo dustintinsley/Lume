@@ -27,19 +27,30 @@ extension View {
     /// of the tint colour so focus/emphasis stays readable.
     @ViewBuilder
     func glassEffectCompat(_ style: GlassEffectStyle = .regular, in shape: some Shape) -> some View {
-        if #available(iOS 26, tvOS 26, macOS 26, visionOS 26, *) {
-            glassEffect(style.resolvedGlass, in: shape)
-        } else {
+        #if os(visionOS)
+            // visionOS draws its own glass; Liquid Glass isn't available there.
             switch style {
             case let .tintedInteractive(color):
                 background(color, in: shape)
             case .regular, .regularInteractive:
                 background(.regularMaterial, in: shape)
             }
-        }
+        #else
+            if #available(iOS 26, tvOS 26, macOS 26, *) {
+                glassEffect(style.resolvedGlass, in: shape)
+            } else {
+                switch style {
+                case let .tintedInteractive(color):
+                    background(color, in: shape)
+                case .regular, .regularInteractive:
+                    background(.regularMaterial, in: shape)
+                }
+            }
+        #endif
     }
 }
 
+#if !os(visionOS)
 @available(iOS 26, tvOS 26, macOS 26, visionOS 26, *)
 private extension GlassEffectStyle {
     var resolvedGlass: Glass {
@@ -50,3 +61,4 @@ private extension GlassEffectStyle {
         }
     }
 }
+#endif
