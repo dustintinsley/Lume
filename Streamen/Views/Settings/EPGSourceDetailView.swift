@@ -5,7 +5,7 @@
 //  One EPG source's page, pushed from the TV Guide settings list the way a
 //  playlist's page is pushed from Playlists, and laid out to match it: the
 //  source's details with Edit… / Delete beside them, its options, and its
-//  refresh status. Only manual sources can be edited or deleted; a
+//  refresh status. Only manual sources can be edited; any can be deleted; a
 //  playlist-linked source is rebuilt from its playlist on every reconcile, so
 //  its page links to that playlist instead.
 //
@@ -40,17 +40,13 @@
                     readOnlySection
                 }
                 #if os(macOS)
-                    if source.isManual {
-                        macEditButtons
-                    }
+                    macEditButtons
                 #endif
                 optionsSection
                 statusSection
                 #if os(iOS)
-                    if source.isManual {
-                        Section {
-                            Button("Delete Source", role: .destructive) { showDeleteConfirmation = true }
-                        }
+                    Section {
+                        Button("Delete Source", role: .destructive) { showDeleteConfirmation = true }
                     }
                 #endif
             }
@@ -85,7 +81,7 @@
                 ) {
                     Button("Delete Source", role: .destructive) { deleteSource() }
                 } message: {
-                    Text("Guide data from this source is removed the next time the guide refreshes.")
+                    EPGSourceDeleteMessage(source: source)
                 }
         }
 
@@ -152,7 +148,7 @@
                             Button("Save") { saveChanges() }
                                 .keyboardShortcut(.defaultAction)
                                 .disabled(trimmedURL.isEmpty)
-                        } else {
+                        } else if source.isManual {
                             Button("Edit…") { startEditing() }
                         }
                     }
@@ -224,8 +220,7 @@
         }
 
         private func deleteSource() {
-            modelContext.delete(source)
-            try? modelContext.save()
+            EPGSourceReconciler.delete(source, in: modelContext)
             dismiss()
         }
     }

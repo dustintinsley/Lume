@@ -8,7 +8,11 @@
 //  deleted, that source is removed. Manual sources the user adds in EPG settings
 //  carry no `playlistID` and are never touched here.
 //
+//  A playlist's own source the user deleted stays deleted until that
+//  playlist's guide address changes (`delete(_:in:)`).
+//
 
+import CryptoKit
 import Foundation
 import OSLog
 import SwiftData
@@ -47,6 +51,9 @@ nonisolated enum EPGSourceReconciler {
             return true
         }
 
+        if existing == nil, isDismissed(playlistID: playlistID, url: desiredURL) {
+            return false
+        }
         if let existing {
             // Preserve the user's enabled choice; only refresh the derived fields.
             guard existing.name != sourceName(for: playlist) || existing.url != desiredURL else { return false }
@@ -60,8 +67,42 @@ nonisolated enum EPGSourceReconciler {
 
     /// Removes a playlist's linked EPG source. Called from `PlaylistDeletion`.
     static func remove(playlistID: UUID, in context: ModelContext) {
+        forgetDismissal(playlistID: playlistID)
         guard let source = linkedSource(playlistID: playlistID, in: context) else { return }
         context.delete(source)
+    }
+
+    // MARK: - Deleted by the user
+
+    private static let dismissedKey = "epg.dismissedPlaylistGuides"
+
+    /// The user deleted `source` in Settings › TV Guide. A playlist's own
+    /// source isn't recreated for the same guide address; a changed address
+    /// brings it back.
+    static func delete(_ source: EPGSource, in context: ModelContext) {
+        if let playlistID = source.playlistID {
+            var dismissed = UserDefaults.standard.dictionary(forKey: dismissedKey) as? [String: String] ?? [:]
+            dismissed[playlistID.uuidString] = fingerprint(source.url)
+            UserDefaults.standard.set(dismissed, forKey: dismissedKey)
+        }
+        context.delete(source)
+        try? context.save()
+    }
+
+    private static func isDismissed(playlistID: UUID, url: String) -> Bool {
+        let dismissed = UserDefaults.standard.dictionary(forKey: dismissedKey) as? [String: String] ?? [:]
+        return dismissed[playlistID.uuidString] == fingerprint(url)
+    }
+
+    private static func forgetDismissal(playlistID: UUID) {
+        var dismissed = UserDefaults.standard.dictionary(forKey: dismissedKey) as? [String: String] ?? [:]
+        guard dismissed.removeValue(forKey: playlistID.uuidString) != nil else { return }
+        UserDefaults.standard.set(dismissed, forKey: dismissedKey)
+    }
+
+    /// A guide URL can carry credentials, so only its hash is stored.
+    private static func fingerprint(_ url: String) -> String {
+        SHA256.hash(data: Data(url.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
     /// The XMLTV URL that should back `playlist`'s guide, or nil when it has none.

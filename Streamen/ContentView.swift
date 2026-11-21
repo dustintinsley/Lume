@@ -11,6 +11,12 @@ struct ContentView: View {
     @Query private var playlists: [Playlist]
 
     @AppStorage(ProfileSettings.askOnStartupKey) private var askOnStartup = ProfileSettings.askOnStartupDefault
+    /// False while the first-run setup wizard runs (see `SetupWizardSettings`).
+    @AppStorage(SetupWizardSettings.completedKey) private var setupCompleted = true
+    @State private var wizard = SetupWizardModel()
+    /// Every playlist sync. Owned here rather than by MainTabView so a playlist
+    /// added in the setup wizard starts downloading before the main UI shows.
+    @State private var autoSyncQueue = AutoSyncQueue()
 
     /// True while the launch-time "Who's watching?" chooser is on screen. Shown
     /// eagerly when the setting is on (so the main UI never flashes first), then
@@ -32,13 +38,18 @@ struct ContentView: View {
             // unavailable, errors, or times out, the gate opens and the form
             // shows as a fallback (see CloudSyncCoordinator). Before all of it,
             // a fresh install picks how to sync; sync stays Off until then.
-            if let cloudSync, cloudSync.status.isAwaitingBackendChoice {
+            // That choice is the setup wizard's first page; the wizard holds
+            // the screen until it finishes or is skipped.
+            if !setupCompleted {
+                SetupWizardView(wizard: wizard, coordinator: cloudSync, autoSyncQueue: autoSyncQueue)
+            } else if let cloudSync, cloudSync.status.isAwaitingBackendChoice {
                 SyncSetupView(coordinator: cloudSync)
             } else if !playlists.isEmpty {
                 if showStartupProfileChooser {
                     ProfileSelectionView(onComplete: dismissStartupProfileChooser)
                 } else {
-                    MainTabView()
+                    MainTabView(autoSyncQueue: autoSyncQueue)
+                        .playlistDuplicateAlert()
                 }
             } else if cloudSync?.status.isLaunchGateOpen ?? true {
                 LoginView()
@@ -69,6 +80,10 @@ struct ContentView: View {
         }
         .task(id: profileManager?.isReady) {
             resolveStartupProfileChooser()
+        }
+        .onChange(of: setupCompleted) { _, completed in
+            // Settings › About › Run Setup Again starts over on the first page.
+            if !completed { wizard.page = .first }
         }
     }
 

@@ -3,7 +3,8 @@
 //  Streamen
 //
 //  The tvOS Home settings pane: each Home row can be switched on or off and
-//  reordered with up / down controls. Mirrors the engine priority pane
+//  reordered with up / down controls. Its own view, so the setup wizard's
+//  Home page shows it too. Mirrors the engine priority pane
 //  (SettingsView+TVPlayer) and the iOS HomeLayoutSettingsView. The Top Shelf
 //  settings follow below (`TVTopShelfSettingsSection`).
 //
@@ -12,7 +13,18 @@ import SwiftUI
 
 #if os(tvOS)
 
-    extension SettingsView {
+    struct TVHomeLayoutPane: View {
+        /// The paywall of whoever shows the pane, so it never stacks a second one.
+        let presentPaywall: (PremiumFeature) -> Void
+
+        @AppStorage(RecommendationSettings.enabledKey) private var recommendationsEnabled = RecommendationSettings.enabledDefault
+        @AppStorage(HomeLayoutSettings.sectionOrderKey) private var homeSectionOrderRaw = ""
+        @AppStorage(HomeLayoutSettings.disabledSectionsKey) private var homeDisabledSectionsRaw = ""
+        @AppStorage(HomeLayoutSettings.enabledSectionsKey) private var homeEnabledSectionsRaw = ""
+        @AppStorage(HomeLayoutSettings.recentlyWatchedIncludesLiveTVKey)
+        private var homeRecentlyWatchedIncludesLiveTV = HomeLayoutSettings.recentlyWatchedIncludesLiveTVDefault
+        @State private var premium = PremiumManager.shared
+
         /// The user's resolved Home row order (falls back to the declaration
         /// order until they reorder). See `HomeLayoutSettings`.
         private var homeSections: [HomeSection] {
@@ -64,7 +76,7 @@ import SwiftUI
             homeSectionOrderRaw = HomeLayoutSettings.encode(HomeLayoutSettings.normalized(list))
         }
 
-        var tvHomeLayoutDetail: some View {
+        var body: some View {
             VStack(alignment: .leading, spacing: 8) {
                 TVSettingsSectionLabel("Sections")
 

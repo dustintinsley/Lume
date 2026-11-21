@@ -71,11 +71,20 @@ extension CloudSyncCoordinator {
     ///
     /// Off keeps the engine and the readers on the previous mirror and never
     /// reconciles. Switches queue behind each other.
-    func switchBackend(to target: SyncBackendSelection, cause: SyncBackendSwitchCause = .local) async throws {
+    ///
+    /// `carryingPlaylists` false leaves the previous source's playlists behind:
+    /// the ones its mirror holds are removed from this device before the union
+    /// merge, so they stay in that source only. Playlists added while sync was
+    /// Off aren't in any mirror, so they come along either way.
+    func switchBackend(
+        to target: SyncBackendSelection,
+        cause: SyncBackendSwitchCause = .local,
+        carryingPlaylists: Bool = true
+    ) async throws {
         let previous = switchTask
         let task = Task {
             await previous?.value
-            try await performSwitch(to: target, cause: cause)
+            try await performSwitch(to: target, cause: cause, carryingPlaylists: carryingPlaylists)
         }
         switchTask = Task { _ = try? await task.value }
         try await task.value
@@ -135,7 +144,11 @@ extension CloudSyncCoordinator {
         accountEndNotice = nil
     }
 
-    private func performSwitch(to target: SyncBackendSelection, cause: SyncBackendSwitchCause) async throws {
+    private func performSwitch(
+        to target: SyncBackendSelection,
+        cause: SyncBackendSwitchCause,
+        carryingPlaylists: Bool
+    ) async throws {
         guard target != selectedBackend else {
             settings.backend = target
             return
@@ -143,6 +156,9 @@ extension CloudSyncCoordinator {
         let origin = selectedBackend
         let next = try resolveBackend(for: target)
         await suspendPasses()
+        // Read before the target prepares its mirror: Streamen Cloud empties
+        // its own, which can also be the one being read (rejoining from Off).
+        let leftBehind = !carryingPlaylists && next.kind != nil ? await currentMirrorPlaylistIDs() : []
         let previous = backend
         previous.stop()
         if next.kind != nil, let targetMirror = next.mirrorContainer {
@@ -155,17 +171,59 @@ extension CloudSyncCoordinator {
                 throw error
             }
         }
+        for id in leftBehind {
+            try? await engine.deleteCatalogPlaylist(id: id)
+        }
         install(next)
         settings.backend = target
+        var offDeletions: [UUID] = []
         if let kind = next.kind, let targetMirror = next.mirrorContainer {
             await replaceEngine(mirrorContainer: targetMirror, namespace: kind, resettingShadow: true)
+            offDeletions = applyOffDeletions()
+            for id in offDeletions {
+                try? await engine.deletePlaylist(id: id)
+            }
         }
         resumePasses()
         Logger.sync.notice("Sync backend switched to \(target.rawValue, privacy: .public)")
         onBackendSwitched?(origin, target, cause)
         guard next.kind != nil else { return }
         await next.start()
+        for id in offDeletions {
+            await next.recordPlaylistDeletion(id: id)
+        }
         reconcile(reason: .queued, debounced: false)
+    }
+
+    // MARK: - Playlists across a switch
+
+    private static let offDeletionsKey = "sync.offDeletedPlaylistIDs"
+
+    /// A playlist deleted while sync was Off: Off writes no mirror, so the
+    /// deletion waits here and is applied when sync turns back on. Without
+    /// it, the next switch's union merge brings the playlist back.
+    func noteOffDeletion(of id: UUID) {
+        var ids = defaults.stringArray(forKey: Self.offDeletionsKey) ?? []
+        guard !ids.contains(id.uuidString) else { return }
+        ids.append(id.uuidString)
+        defaults.set(ids, forKey: Self.offDeletionsKey)
+    }
+
+    /// Takes the deletions made while Off, clearing them.
+    private func applyOffDeletions() -> [UUID] {
+        let ids = (defaults.stringArray(forKey: Self.offDeletionsKey) ?? []).compactMap(UUID.init(uuidString:))
+        defaults.removeObject(forKey: Self.offDeletionsKey)
+        return ids
+    }
+
+    /// The playlists the engine's current mirror holds: the outgoing source's
+    /// (with sync Off, the last source used).
+    private func currentMirrorPlaylistIDs() async -> [UUID] {
+        let container = mirrorContainer
+        return await Task.detached {
+            let rows = (try? ModelContext(container).fetch(FetchDescriptor<SyncedPlaylist>())) ?? []
+            return rows.map(\.id)
+        }.value
     }
 
     private func resolveBackend(for target: SyncBackendSelection) throws -> any SyncBackend {

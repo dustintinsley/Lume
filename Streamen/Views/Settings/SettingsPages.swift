@@ -79,54 +79,63 @@
     /// Trakt, Simkl and MDBList — whichever this build has credentials for. OpenSubtitles
     /// lives under Player.
     struct ConnectedServicesView: View {
+        var body: some View {
+            SettingsList {
+                ConnectedServicesSection()
+            }
+            .platformNavigationTitle("Connected Services")
+        }
+    }
+
+    /// The tracker services this build has credentials for, each a row that
+    /// pushes its page, so the list needs a navigation stack around it. Shared
+    /// with the setup wizard's Connected Services page.
+    struct ConnectedServicesSection: View {
         @State private var trakt = TraktService.shared
         @State private var simkl = SimklService.shared
         @State private var mdblist = MDBListService.shared
 
         var body: some View {
-            SettingsList {
-                Section {
-                    if trakt.isConfigured {
-                        NavigationLink {
-                            TraktIntegrationView()
-                        } label: {
-                            serviceLabel(
-                                "Trakt",
-                                systemImage: "arrow.trianglehead.2.clockwise.rotate.90.circle",
-                                status: trakt.isConnected ? trakt.username.map { "@\($0)" } ?? String(localized: "Connected") : nil
-                            )
-                        }
+            Section {
+                if trakt.isConfigured {
+                    NavigationLink {
+                        TraktIntegrationView()
+                    } label: {
+                        serviceLabel(
+                            "Trakt",
+                            systemImage: "arrow.trianglehead.2.clockwise.rotate.90.circle",
+                            status: trakt.isConnected ? trakt.username.map { "@\($0)" } ?? String(localized: "Connected") : nil
+                        )
                     }
-
-                    if simkl.isConfigured {
-                        NavigationLink {
-                            SimklIntegrationView()
-                        } label: {
-                            serviceLabel(
-                                "Simkl",
-                                systemImage: "arrow.trianglehead.2.clockwise.rotate.90.circle",
-                                status: simkl.isConnected ? simkl.username.map { "@\($0)" } ?? String(localized: "Connected") : nil
-                            )
-                        }
-                    }
-
-                    if mdblist.isConfigured {
-                        NavigationLink {
-                            MDBListIntegrationView()
-                        } label: {
-                            serviceLabel(
-                                "MDBList",
-                                systemImage: "arrow.trianglehead.2.clockwise.rotate.90.circle",
-                                status: mdblist.isConnected ? mdblist.username.map { "@\($0)" } ?? String(localized: "Connected") : nil
-                            )
-                        }
-                    }
-
-                } footer: {
-                    Text("Sync watched movies and episodes and show your Trakt, Simkl or MDBList watchlist on Home.")
                 }
+
+                if simkl.isConfigured {
+                    NavigationLink {
+                        SimklIntegrationView()
+                    } label: {
+                        serviceLabel(
+                            "Simkl",
+                            systemImage: "arrow.trianglehead.2.clockwise.rotate.90.circle",
+                            status: simkl.isConnected ? simkl.username.map { "@\($0)" } ?? String(localized: "Connected") : nil
+                        )
+                    }
+                }
+
+                if mdblist.isConfigured {
+                    NavigationLink {
+                        MDBListIntegrationView()
+                    } label: {
+                        serviceLabel(
+                            "MDBList",
+                            systemImage: "arrow.trianglehead.2.clockwise.rotate.90.circle",
+                            status: mdblist.isConnected ? mdblist.username.map { "@\($0)" } ?? String(localized: "Connected") : nil
+                        )
+                    }
+                }
+
+            } footer: {
+                Text("Sync watched movies and episodes and show your Trakt, Simkl or MDBList watchlist on Home.")
             }
-            .platformNavigationTitle("Connected Services")
         }
 
         private func serviceLabel(_ title: LocalizedStringKey, systemImage: String, status: String?) -> some View {

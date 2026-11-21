@@ -12,6 +12,22 @@ enum SyncSettingsPromptText {
         }
     }
 
+    /// The switch and leave choices: bring the previous source's playlists, or not.
+    private static let switchToICloudMessage: LocalizedStringResource = """
+    Bring the playlists from your previous sync source into iCloud, or switch without them. \
+    Without them, they’re removed from this device but stay in that source. \
+    Playlists added while sync was off always come along. Nothing is deleted from the cloud.
+    """
+    private static let switchToStreamenCloudMessage: LocalizedStringResource = """
+    Bring the playlists from your previous sync source into Streamen Cloud, or switch without them. \
+    Without them, they’re removed from this device but stay in that source. \
+    Playlists added while sync was off always come along. Nothing is deleted from the cloud.
+    """
+    private static let leaveForICloudPlaylistsNote: LocalizedStringResource = """
+    Bring this device’s Streamen Cloud playlists into iCloud, or leave without them. \
+    Without them, they’re removed from this device but stay in your Streamen Cloud account.
+    """
+
     static func title(_ prompt: SyncSettingsModel.Prompt) -> Text {
         switch prompt {
         case .switchTo(.icloud): Text("Switch to iCloud?")
@@ -26,10 +42,9 @@ enum SyncSettingsPromptText {
     static func message(_ prompt: SyncSettingsModel.Prompt, leaveTarget: SyncBackendSelection) -> Text {
         switch prompt {
         case .switchTo(.icloud):
-            Text("Your profiles, playlists and viewing on this device are merged with what’s in iCloud. Nothing is deleted.")
+            Text(switchToICloudMessage)
         case .switchTo(.streamencloud):
-            Text(verbatim: String(localized: "Your profiles, playlists and viewing on this device are merged with your Streamen Cloud account. Nothing is deleted.")
-                + "\n\n" + otherAppleDevicesNote)
+            Text(verbatim: String(localized: switchToStreamenCloudMessage) + "\n\n" + otherAppleDevicesNote)
         case .switchTo(.off):
             Text("Changes stay on this device until you turn sync back on. Nothing is deleted.")
         case .setUpStreamenCloud:
@@ -51,6 +66,7 @@ enum SyncSettingsPromptText {
     private static func leaveMessage(otherDeviceNames: [String], leaveTarget: SyncBackendSelection) -> String {
         let base = leaveTarget == .icloud
             ? String(localized: "Your Apple devices go back to iCloud. Your Streamen Cloud account and its data stay, so you can rejoin later.")
+            + "\n\n" + String(localized: leaveForICloudPlaylistsNote)
             : String(localized: "This device stops syncing. Your Streamen Cloud account and its data stay, so you can rejoin later.")
         guard !otherDeviceNames.isEmpty else { return base }
         let names = otherDeviceNames.formatted(.list(type: .and))

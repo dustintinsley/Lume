@@ -4,8 +4,27 @@
 
     /// Home screen layout settings (iOS / macOS): switch each Home row on or off
     /// and drag to reorder them. Each row still only appears on Home when it has
-    /// something to show. See `HomeLayoutSettings`.
+    /// something to show. See `HomeLayoutSettings`. The sections themselves are
+    /// `HomeLayoutSettingsSections`, which the setup wizard's Home page shows too.
     struct HomeLayoutSettingsView: View {
+        var body: some View {
+            SettingsList {
+                HomeLayoutSettingsSections()
+            }
+            .platformNavigationTitle("Home")
+            #if os(iOS)
+                // Keep the list permanently in edit mode so the rows are always
+                // draggable — no Edit button to enter reorder mode first (matches
+                // the Player Engines list). Toggles stay interactive in edit mode.
+                .environment(\.editMode, .constant(.active))
+            #endif
+        }
+    }
+
+    /// The Home layout's form sections: the rows with their switches and order,
+    /// then whether Recently Watched includes channels. On iOS the list around
+    /// them stays in edit mode so the rows are always draggable.
+    struct HomeLayoutSettingsSections: View {
         /// "For You" is the opt-in recommendations row; its toggle writes the same
         /// flag that gates the recommendation recompute on Home.
         @AppStorage(RecommendationSettings.enabledKey) private var recommendationsEnabled = RecommendationSettings.enabledDefault
@@ -27,7 +46,7 @@
         private static let premiumSections: Set<HomeSection> = [.forYou, .sports]
 
         var body: some View {
-            SettingsList {
+            Group {
                 Section {
                     ForEach(sections) { section in
                         Toggle(isOn: enabledBinding(for: section)) {
@@ -41,6 +60,9 @@
                 } footer: {
                     Text("Turn sections on or off and reorder them. Each appears on Home only when it has something to show. \"For You\" is built on-device from your library and what you watch.")
                 }
+                // On one section, not the group: a modifier on a group of
+                // sections lands on each of them.
+                .paywall(isPresented: $showPaywall, highlight: paywallHighlight)
 
                 Section {
                     Toggle("Include Live TV Channels", isOn: $recentlyWatchedIncludesLiveTV)
@@ -51,14 +73,6 @@
                     Text("Show channels you've watched alongside movies and series.")
                 }
             }
-            .platformNavigationTitle("Home")
-            #if os(iOS)
-                // Keep the list permanently in edit mode so the rows are always
-                // draggable — no Edit button to enter reorder mode first (matches
-                // the Player Engines list). Toggles stay interactive in edit mode.
-                .environment(\.editMode, .constant(.active))
-            #endif
-                .paywall(isPresented: $showPaywall, highlight: paywallHighlight)
         }
 
         @ViewBuilder

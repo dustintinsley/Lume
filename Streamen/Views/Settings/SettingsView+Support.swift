@@ -87,6 +87,12 @@ import SwiftUI
                         Label("Legal & Licenses", systemImage: "doc.text")
                     }
                 }
+
+                Button {
+                    SetupWizardSettings.runAgain()
+                } label: {
+                    Label("Run Setup Again", systemImage: "wand.and.stars")
+                }
             } header: {
                 Text("About")
             } footer: {

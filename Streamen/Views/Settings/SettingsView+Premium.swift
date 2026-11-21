@@ -67,11 +67,22 @@ extension SettingsView {
     /// Settings window always shows this page in its Streamen Pro tab, so the free
     /// plan gets its own status and the upgrade / restore actions here.
     struct PremiumPlanView: View {
+        var body: some View {
+            SettingsList {
+                PremiumPlanSections()
+            }
+            .platformNavigationTitle("Streamen Pro")
+        }
+    }
+
+    /// The plan with its upgrade / restore actions, then the features. Shared
+    /// with the setup wizard's Streamen Pro page.
+    struct PremiumPlanSections: View {
         @State private var premium = PremiumManager.shared
         @State private var showPaywall = false
 
         var body: some View {
-            SettingsList {
+            Group {
                 Section {
                     HStack(spacing: 12) {
                         Image(systemName: "crown")
@@ -114,6 +125,9 @@ extension SettingsView {
                         ManageSubscriptionRow()
                     }
                 }
+                // On one section, not the group: a modifier on a group of
+                // sections lands on each of them.
+                .paywall(isPresented: $showPaywall)
 
                 Section {
                     ForEach(PremiumFeature.available) { feature in
@@ -133,8 +147,6 @@ extension SettingsView {
                     Text(premium.isPremium ? "Included" : "Pro Features")
                 }
             }
-            .platformNavigationTitle("Streamen Pro")
-            .paywall(isPresented: $showPaywall)
         }
     }
 
@@ -216,12 +228,18 @@ extension SettingsView {
 
 #if os(tvOS)
 
-    extension SettingsView {
-        /// The tvOS Streamen Pro pane, across the pane's full width: status and
-        /// the upgrade / restore actions side by side, then the benefits in
-        /// two columns. Nothing below the actions can take focus, so focus
-        /// never scrolls the pane: it all has to fit on one screen.
-        var tvPremiumDetail: some View {
+    /// The tvOS Streamen Pro pane, across the pane's full width: status and
+    /// the upgrade / restore actions side by side, then the benefits in two
+    /// columns. Nothing below the actions can take focus, so focus never
+    /// scrolls the pane: it all has to fit on one screen. Its own view, so the
+    /// setup wizard's Streamen Pro page shows it too.
+    struct TVPremiumPane: View {
+        /// The paywall of whoever shows the pane, so it never stacks a second one.
+        let presentPaywall: (PremiumFeature?) -> Void
+
+        @State private var premium = PremiumManager.shared
+
+        var body: some View {
             VStack(alignment: .leading, spacing: 28) {
                 VStack(alignment: .leading, spacing: 8) {
                     TVSettingsSectionLabel("Streamen Pro")

@@ -14,14 +14,13 @@ import SwiftUI
 
     struct SportsSettingsView: View {
         @AppStorage(SportsSyncService.hideScoresKey) private var hideScores = false
-        @State private var sync = SportsSyncService.shared
         @State private var showingManageTeams = false
 
         var body: some View {
             Form {
                 teamsSection
                 scoresSection
-                refreshSection
+                SportsDataRefreshSection()
             }
             #if os(macOS)
             .formStyle(.grouped)
@@ -54,8 +53,14 @@ import SwiftUI
                 Text("Fixture cards and game details leave out scores and results, along with the match timeline and stats.")
             }
         }
+    }
 
-        private var refreshSection: some View {
+    /// Refresh Now with when sports last refreshed. Shared with the setup
+    /// wizard's Sports page.
+    struct SportsDataRefreshSection: View {
+        @State private var sync = SportsSyncService.shared
+
+        var body: some View {
             Section {
                 Button {
                     sync.syncNow()

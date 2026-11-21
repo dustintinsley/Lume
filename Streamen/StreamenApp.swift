@@ -49,6 +49,13 @@ struct StreamenApp: App {
             // can resume a Cast session, which may end before that task runs.
             CastService.shared.progressCommitter = CastProgressCommitter(container: catalog)
         #endif
+        // Before the coordinator, which stores the default backend for an
+        // install that predates the sync choice.
+        SetupWizardSettings.resolveAtLaunch(
+            hasStoredBackend: StreamenCloudSettings().hasStoredBackend,
+            playlistCount: (try? ModelContext(catalog).fetchCount(FetchDescriptor<Playlist>())) ?? 0,
+            isAutomatedRun: Self.isTestOrPreviewHost
+        )
         let coordinator = CloudSyncCoordinator(
             catalogContainer: catalog,
             cloudContainer: cloud,

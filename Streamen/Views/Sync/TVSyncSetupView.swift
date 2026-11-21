@@ -17,6 +17,8 @@
     struct TVSyncSetupView: View {
         let coordinator: CloudSyncCoordinator
         let model: SyncSetupModel
+        /// The setup wizard this is a page of: its bar follows the rows.
+        var wizard: SetupWizardModel?
 
         @FocusState private var focus: Target?
 
@@ -82,6 +84,11 @@
 
                 Text(SyncSetupText.footnote)
                     .tvSettingsSecondaryText()
+
+                if let wizard {
+                    SetupWizardNavBar(wizard: wizard) { choose(model.selection) }
+                        .padding(.top, 12)
+                }
             }
         }
 

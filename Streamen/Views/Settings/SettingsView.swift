@@ -168,16 +168,6 @@ struct SettingsView: View {
             case list, add
         }
 
-        /// Home layout preferences, shown in the Home category. Not `private`: read
-        /// by the SettingsView+TVHome extension (separate file). The iOS/macOS build
-        /// has its own `HomeLayoutSettingsView`, so these live in the tvOS block.
-        @AppStorage(RecommendationSettings.enabledKey) var recommendationsEnabled = RecommendationSettings.enabledDefault
-        @AppStorage(HomeLayoutSettings.sectionOrderKey) var homeSectionOrderRaw = ""
-        @AppStorage(HomeLayoutSettings.disabledSectionsKey) var homeDisabledSectionsRaw = ""
-        @AppStorage(HomeLayoutSettings.enabledSectionsKey) var homeEnabledSectionsRaw = ""
-        @AppStorage(HomeLayoutSettings.recentlyWatchedIncludesLiveTVKey)
-        var homeRecentlyWatchedIncludesLiveTV = HomeLayoutSettings.recentlyWatchedIncludesLiveTVDefault
-
         /// The user's ordered engine fallback list (migrates the legacy single-engine
         /// key on first read). The first entry is the primary engine. Not `private`:
         /// read by the SettingsView+TVPlayer extension (separate file).
@@ -548,7 +538,7 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 36) {
                     switch selectedCategory {
                     case .premium:
-                        tvPremiumDetail
+                        TVPremiumPane { presentPaywall($0) }
                     case .profiles:
                         TVProfilesSettingsView()
                     case .playlists:
@@ -564,7 +554,7 @@ struct SettingsView: View {
                     case .library:
                         tvLibraryDetail
                     case .home:
-                        tvHomeLayoutDetail
+                        TVHomeLayoutPane { presentPaywall($0) }
                     case .liveTV:
                         if showingRecordingServer {
                             TVRecordingServerSettingsView(route: $recordingServerRoute)

@@ -100,6 +100,13 @@ import SwiftUI
                         .padding(.horizontal, TVSettingsMetrics.rowHPadding)
                 }
 
+                VStack(alignment: .leading, spacing: 8) {
+                    TVSettingsSectionLabel("Setup")
+                    TVSettingsActionRow("Run Setup Again", systemImage: "wand.and.stars") {
+                        SetupWizardSettings.runAgain()
+                    }
+                }
+
                 TVLegalLicensesSection()
             }
         }

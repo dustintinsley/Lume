@@ -50,23 +50,7 @@ import SwiftUI
                 }
             }
             .platformNavigationTitle("Sync")
-            .alert(
-                model.alert?.title ?? "",
-                isPresented: $model.isAlertPresented,
-                presenting: model.alert
-            ) { _ in
-                Button("OK", role: .cancel) {}
-            } message: { alert in
-                Text(verbatim: alert.message)
-            }
-            .sheet(item: $model.sheet) { sheet in
-                switch sheet {
-                case .join: StreamenCloudPairingSheet(role: .join)
-                case .addDevice: StreamenCloudPairingSheet(role: .addDevice(code: nil))
-                case .restore: StreamenCloudRestoreSheet()
-                case let .recoveryKey(recoveryKey): StreamenCloudRecoveryKeyView(context: .created(recoveryKey: recoveryKey))
-                }
-            }
+            .syncSettingsFlows(model)
             .task { model.deviceName = coordinator.streamenCloudDeviceName }
             .onDisappear { model.commitDeviceName(using: coordinator) }
         }
@@ -74,35 +58,7 @@ import SwiftUI
         // MARK: Backend choice
 
         private var backendSection: some View {
-            Section {
-                Picker("Sync With", selection: Binding(
-                    get: { coordinator.selectedBackend },
-                    set: { model.request($0, using: coordinator) }
-                )) {
-                    ForEach(coordinator.availableBackends, id: \.self) { backend in
-                        Text(SyncSettingsPromptText.name(of: backend)).tag(backend)
-                    }
-                }
-                .pickerStyle(.inline)
-                .labelsHidden()
-                .disabled(model.isWorking)
-                .modifier(SyncPromptDialog(model: model, coordinator: coordinator) { prompt in
-                    switch prompt {
-                    case .switchTo, .setUpStreamenCloud: true
-                    case .leave, .deleteAccount: false
-                    }
-                })
-                if model.isWorking {
-                    HStack(spacing: 10) {
-                        ProgressView()
-                            .controlSize(.small)
-                        Text("Working…")
-                            .foregroundStyle(.secondary)
-                    }
-                }
-            } header: {
-                Text("Sync With")
-            }
+            SyncBackendPickerSection(coordinator: coordinator, model: model)
         }
 
         // MARK: iCloud
@@ -186,7 +142,7 @@ import SwiftUI
                     model.requestLeave(using: coordinator)
                 }
                 .modifier(SyncPromptDialog(model: model, coordinator: coordinator) { prompt in
-                    if case .leave = prompt { true } else { false }
+                    if case .leave = prompt { !model.leaveFromPicker } else { false }
                 })
                 Button("Delete Streamen Cloud Account", role: .destructive) {
                     model.prompt = .deleteAccount
@@ -203,6 +159,82 @@ import SwiftUI
                 CloudSyncStatusText.detail(for: status)
                     .foregroundStyle(.secondary)
             }
+        }
+    }
+
+    /// The Sync With picker: each change confirmed first, then made through
+    /// `SyncSettingsModel`. Shared by Settings › Sync and the setup wizard's
+    /// Sync page, so both switch backends the same way.
+    struct SyncBackendPickerSection: View {
+        let coordinator: CloudSyncCoordinator
+        let model: SyncSettingsModel
+
+        var body: some View {
+            Section {
+                Picker("Sync With", selection: Binding(
+                    get: { coordinator.selectedBackend },
+                    set: { model.request($0, using: coordinator) }
+                )) {
+                    ForEach(coordinator.availableBackends, id: \.self) { backend in
+                        Text(SyncSettingsPromptText.name(of: backend)).tag(backend)
+                    }
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+                .disabled(model.isWorking)
+                .modifier(SyncPromptDialog(model: model, coordinator: coordinator) { prompt in
+                    switch prompt {
+                    case .switchTo, .setUpStreamenCloud: true
+                    // Streamen Cloud → iCloud is a Leave; from the picker it
+                    // has to show here, where it was asked for.
+                    case .leave: model.leaveFromPicker
+                    case .deleteAccount: false
+                    }
+                })
+                if model.isWorking {
+                    HStack(spacing: 10) {
+                        ProgressView()
+                            .controlSize(.small)
+                        Text("Working…")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            } header: {
+                Text("Sync With")
+            }
+        }
+    }
+
+    extension View {
+        /// The failure alert and the Streamen Cloud sheets a `SyncSettingsModel`
+        /// asks for.
+        func syncSettingsFlows(_ model: SyncSettingsModel) -> some View {
+            modifier(SyncSettingsFlows(model: model))
+        }
+    }
+
+    private struct SyncSettingsFlows: ViewModifier {
+        @Bindable var model: SyncSettingsModel
+
+        func body(content: Content) -> some View {
+            content
+                .alert(
+                    model.alert?.title ?? "",
+                    isPresented: $model.isAlertPresented,
+                    presenting: model.alert
+                ) { _ in
+                    Button("OK", role: .cancel) {}
+                } message: { alert in
+                    Text(verbatim: alert.message)
+                }
+                .sheet(item: $model.sheet) { sheet in
+                    switch sheet {
+                    case .join: StreamenCloudPairingSheet(role: .join)
+                    case .addDevice: StreamenCloudPairingSheet(role: .addDevice(code: nil))
+                    case .restore: StreamenCloudRestoreSheet()
+                    case let .recoveryKey(recoveryKey): StreamenCloudRecoveryKeyView(context: .created(recoveryKey: recoveryKey))
+                    }
+                }
         }
     }
 
@@ -286,7 +318,10 @@ struct SyncSettingsPromptActions: View {
             if target == .off {
                 Button("Turn Off Sync", role: .destructive) { model.switchBackend(to: target, using: coordinator) }
             } else {
-                Button("Switch") { model.switchBackend(to: target, using: coordinator) }
+                Button("Switch and Bring Playlists") { model.switchBackend(to: target, using: coordinator) }
+                Button("Switch Without Playlists") {
+                    model.switchBackend(to: target, carryingPlaylists: false, using: coordinator)
+                }
             }
             Button("Cancel", role: .cancel) {}
         case .setUpStreamenCloud:
@@ -295,7 +330,14 @@ struct SyncSettingsPromptActions: View {
             Button("Restore from Recovery Key") { open(.restore) }
             Button("Cancel", role: .cancel) {}
         case .leave:
-            Button("Leave Streamen Cloud", role: .destructive) { model.leave(using: coordinator) }
+            if coordinator.streamenCloudLeaveTarget == .icloud {
+                Button("Leave and Bring Playlists") { model.leave(using: coordinator) }
+                Button("Leave Without Playlists", role: .destructive) {
+                    model.leave(carryingPlaylists: false, using: coordinator)
+                }
+            } else {
+                Button("Leave Streamen Cloud", role: .destructive) { model.leave(using: coordinator) }
+            }
             Button("Cancel", role: .cancel) {}
         case .deleteAccount:
             Button("Delete Account", role: .destructive) { model.deleteAccount(using: coordinator) }

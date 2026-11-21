@@ -510,11 +510,13 @@ final class CloudSyncCoordinator {
     /// integrity gate and resurrected from the surviving mirror (#136).
     /// Under Streamen Cloud the deletion also queues explicit tombstones, the only
     /// way a deletion reaches the server. With sync Off only the local catalog
-    /// changes: Off writes to no mirror.
+    /// changes: Off writes to no mirror, so the deletion is kept and applied
+    /// when sync turns back on (`noteOffDeletion`).
     func deletePlaylist(id: UUID) async {
         do {
             if backend.kind == nil {
                 try await engine.deleteCatalogPlaylist(id: id)
+                noteOffDeletion(of: id)
             } else {
                 try await engine.deletePlaylist(id: id)
             }

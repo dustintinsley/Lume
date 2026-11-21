@@ -15,20 +15,27 @@ import SwiftUI
 
 struct SyncSetupView: View {
     let coordinator: CloudSyncCoordinator
+    /// The setup wizard this is a page of: its bar replaces Continue.
+    /// Nil for the plain choice (UI tests run it with `-sync-setup`).
+    var wizard: SetupWizardModel?
 
-    @State private var model = SyncSetupModel(selection: StreamenCloudSettings.defaultBackend)
+    @State private var ownModel = SyncSetupModel(selection: StreamenCloudSettings.defaultBackend)
+
+    private var model: SyncSetupModel {
+        wizard?.sync ?? ownModel
+    }
 
     var body: some View {
         Group {
             #if os(tvOS)
-                TVSyncSetupView(coordinator: coordinator, model: model)
+                TVSyncSetupView(coordinator: coordinator, model: model, wizard: wizard)
             #else
-                SyncSetupStack(coordinator: coordinator, model: model)
+                SyncSetupStack(coordinator: coordinator, model: model, wizard: wizard)
             #endif
         }
         .alert(
             model.alert?.title ?? "",
-            isPresented: $model.isAlertPresented,
+            isPresented: Bindable(model).isAlertPresented,
             presenting: model.alert
         ) { _ in
             Button("OK", role: .cancel) {}
@@ -129,10 +136,11 @@ enum SyncSetupText {
     private struct SyncSetupStack: View {
         let coordinator: CloudSyncCoordinator
         @Bindable var model: SyncSetupModel
+        let wizard: SetupWizardModel?
 
         var body: some View {
             NavigationStack {
-                SyncSetupChoiceStep(coordinator: coordinator, model: model)
+                SyncSetupChoiceStep(coordinator: coordinator, model: model, wizard: wizard)
                     .navigationDestination(isPresented: $model.showsStreamenCloud) {
                         SyncSetupStreamenCloudStep(coordinator: coordinator, model: model)
                     }
@@ -159,6 +167,7 @@ enum SyncSetupText {
     private struct SyncSetupChoiceStep: View {
         let coordinator: CloudSyncCoordinator
         @Bindable var model: SyncSetupModel
+        let wizard: SetupWizardModel?
 
         var body: some View {
             SyncSetupPage {
@@ -182,30 +191,47 @@ enum SyncSetupText {
                 }
                 .disabled(model.isWorking)
             } bottomBar: {
-                VStack(spacing: 14) {
-                    Text(SyncSetupText.footnote)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                    Button {
-                        model.commit(using: coordinator)
-                    } label: {
-                        ZStack {
-                            Text("Continue")
-                                .opacity(model.isWorking ? 0 : 1)
-                            if model.isWorking {
-                                ProgressView()
-                            }
+                if let wizard {
+                    VStack(spacing: 0) {
+                        Text(SyncSetupText.footnote)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.bottom, 10)
+                        SetupWizardNavBar(wizard: wizard) {
+                            model.commit(using: coordinator)
                         }
-                        .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .disabled(model.isWorking)
-                    .keyboardShortcut(.defaultAction)
+                } else {
+                    continueBar
                 }
             }
             .syncSetupHidesNavigationBar()
+        }
+
+        private var continueBar: some View {
+            VStack(spacing: 14) {
+                Text(SyncSetupText.footnote)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                Button {
+                    model.commit(using: coordinator)
+                } label: {
+                    ZStack {
+                        Text("Continue")
+                            .opacity(model.isWorking ? 0 : 1)
+                        if model.isWorking {
+                            ProgressView()
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(model.isWorking)
+                .keyboardShortcut(.defaultAction)
+            }
         }
     }
 

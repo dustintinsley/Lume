@@ -42,6 +42,9 @@ final class SyncSettingsModel {
     var alert: Alert?
     var deviceName = ""
     private(set) var isWorking = false
+    /// The Leave confirmation was raised by the Sync With picker (Streamen
+    /// Cloud → iCloud) rather than the Leave button, so it anchors there.
+    private(set) var leaveFromPicker = false
 
     var isPromptPresented: Bool {
         get { prompt != nil }
@@ -62,7 +65,7 @@ final class SyncSettingsModel {
         case .streamencloud:
             prompt = coordinator.hasStreamenCloudAccount() ? .switchTo(.streamencloud) : .setUpStreamenCloud
         case .icloud where current == .streamencloud:
-            requestLeave(using: coordinator)
+            requestLeave(using: coordinator, fromPicker: true)
         case .icloud, .off:
             prompt = .switchTo(target)
         }
@@ -70,8 +73,9 @@ final class SyncSettingsModel {
 
     /// Looks up the Android devices on the account first, so the warning can
     /// name them. Unreachable, the warning goes without names.
-    func requestLeave(using coordinator: CloudSyncCoordinator) {
+    func requestLeave(using coordinator: CloudSyncCoordinator, fromPicker: Bool = false) {
         guard !isWorking else { return }
+        leaveFromPicker = fromPicker
         isWorking = true
         Task {
             let devices = await (try? coordinator.streamenCloudDevices()) ?? []
@@ -81,9 +85,10 @@ final class SyncSettingsModel {
         }
     }
 
-    func switchBackend(to target: SyncBackendSelection, using coordinator: CloudSyncCoordinator) {
+    /// `carryingPlaylists` false leaves the previous source's playlists behind.
+    func switchBackend(to target: SyncBackendSelection, carryingPlaylists: Bool = true, using coordinator: CloudSyncCoordinator) {
         run(failureTitle: "Couldn’t Switch Sync") {
-            try await coordinator.switchBackend(to: target)
+            try await coordinator.switchBackend(to: target, carryingPlaylists: carryingPlaylists)
         }
     }
 
@@ -94,9 +99,9 @@ final class SyncSettingsModel {
         }
     }
 
-    func leave(using coordinator: CloudSyncCoordinator) {
+    func leave(carryingPlaylists: Bool = true, using coordinator: CloudSyncCoordinator) {
         run(failureTitle: "Couldn’t Leave Streamen Cloud") {
-            try await coordinator.leaveStreamenCloud()
+            try await coordinator.leaveStreamenCloud(carryingPlaylists: carryingPlaylists)
         }
     }
 

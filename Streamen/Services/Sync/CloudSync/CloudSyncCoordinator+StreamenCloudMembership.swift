@@ -28,8 +28,10 @@ extension CloudSyncCoordinator {
     /// Leaves Streamen Cloud on this device: switches to `streamenCloudLeaveTarget`,
     /// then removes this device from the account's device list (best effort).
     /// The account, its data and the keychain identity stay.
-    func leaveStreamenCloud() async throws {
-        try await switchBackend(to: streamenCloudLeaveTarget)
+    /// `carryingPlaylists` false leaves the account's playlists behind (see
+    /// `switchBackend(to:cause:carryingPlaylists:)`).
+    func leaveStreamenCloud(carryingPlaylists: Bool = true) async throws {
+        try await switchBackend(to: streamenCloudLeaveTarget, carryingPlaylists: carryingPlaylists)
         await (try? streamenCloudBackend())?.leave()
     }
 

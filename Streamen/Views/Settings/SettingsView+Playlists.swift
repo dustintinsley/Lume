@@ -65,8 +65,9 @@ private struct PlaylistRowMenu: View {
     }
 }
 
-private extension View {
+extension View {
     /// The same confirmation the playlist's settings show before deleting it.
+    /// Also used by the setup wizard's Playlist page.
     func playlistDeleteConfirmation(
         _ playlist: Binding<Playlist?>,
         onDelete: @escaping (Playlist) -> Void
@@ -88,9 +89,10 @@ private extension View {
 }
 
 /// Deletes through the sync engine so the CloudKit mirror and shadow baseline
-/// go too (#136); previews have no coordinator and delete locally.
+/// go too (#136); previews have no coordinator and delete locally. Also used
+/// by the setup wizard's Playlist page.
 @MainActor
-private func deletePlaylist(_ playlist: Playlist, cloudSync: CloudSyncCoordinator?, context: ModelContext) {
+func deletePlaylist(_ playlist: Playlist, cloudSync: CloudSyncCoordinator?, context: ModelContext) {
     if let cloudSync {
         let id = playlist.id
         Task { await cloudSync.deletePlaylist(id: id) }

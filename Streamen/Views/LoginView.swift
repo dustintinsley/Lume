@@ -46,7 +46,7 @@ struct LoginView: View {
     var isModal = false
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.modelContext) var modelContext
 
     @State var sourceType: LoginSourceType = .xtream
 
@@ -78,6 +78,8 @@ struct LoginView: View {
     /// The slim diagnostics screen — the only way to send a report before a
     /// playlist exists, since Settings isn't reachable until then.
     @State var showDiagnostics = false
+    /// A playlist that would duplicate one already here, waiting for Add Anyway.
+    @State var duplicateCandidate: PlaylistDuplicateCandidate?
 
     private var isFormValid: Bool {
         switch sourceType {
@@ -109,11 +111,23 @@ struct LoginView: View {
     }
 
     var body: some View {
-        #if os(tvOS)
-            tvBody
-        #else
-            formBody
-        #endif
+        Group {
+            #if os(tvOS)
+                tvBody
+            #else
+                formBody
+            #endif
+        }
+        .alert(
+            "Duplicate Playlist",
+            isPresented: Binding(get: { duplicateCandidate != nil }, set: { if !$0 { duplicateCandidate = nil } }),
+            presenting: duplicateCandidate
+        ) { candidate in
+            Button("Add Anyway") { addAnyway(candidate) }
+            Button("Cancel", role: .cancel) { isLoading = false }
+        } message: { candidate in
+            Text("“\(candidate.existingName)” already uses this address, username and password.")
+        }
     }
 
     #if !os(tvOS)
@@ -468,7 +482,9 @@ struct LoginView: View {
         }
     }
 
-    func insertAndFinish(_ playlist: Playlist) {
+    /// Adds `playlist` once it's known not to duplicate another, or the user
+    /// chose to add it anyway (LoginView+Duplicates).
+    func insert(_ playlist: Playlist) {
         modelContext.insert(playlist)
         // Adding doesn't select it, so auto-sync needs telling that this one
         // syncs anyway — see `AutoSync.addedThisSession`.

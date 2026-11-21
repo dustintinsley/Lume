@@ -15,6 +15,18 @@
     import SwiftUI
 
     struct LiveTVSettingsView: View {
+        var body: some View {
+            SettingsList {
+                LiveTVSettingsSections()
+            }
+            .platformNavigationTitle("Live TV")
+        }
+    }
+
+    /// The Live TV page's form sections, shared with the setup wizard's Live
+    /// TV page. The Recording Server row pushes its page, so the list needs a
+    /// navigation stack around it.
+    struct LiveTVSettingsSections: View {
         @AppStorage(LiveTVLayoutMode.storageKey)
         private var layoutModeRaw = LiveTVLayoutMode.defaultMode.rawValue
         @AppStorage(GuideTimeSpan.storageKey)
@@ -71,7 +83,7 @@
         }
 
         var body: some View {
-            SettingsList {
+            Group {
                 Section {
                     Picker("Live TV Layout", selection: layoutMode) {
                         ForEach(LiveTVLayoutMode.allCases) { mode in
@@ -152,10 +164,11 @@
                 } footer: {
                     Text(RecordingServerSetup.intro)
                 }
+                // On one section, not the group: a modifier on a group of
+                // sections lands on each of them.
+                .recordingsLibrarySheet(isPresented: $showingRecordings)
+                .paywall(isPresented: $showPaywall, highlight: .recordingServer)
             }
-            .platformNavigationTitle("Live TV")
-            .recordingsLibrarySheet(isPresented: $showingRecordings)
-            .paywall(isPresented: $showPaywall, highlight: .recordingServer)
         }
 
         // MARK: - Recording

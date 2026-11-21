@@ -5,7 +5,9 @@
 //  Manages standalone EPG (TV guide) sources: add/remove custom XMLTV feeds,
 //  set how often the guide refreshes, and trigger a manual refresh. Sources
 //  created automatically for a playlist are listed here too — they can be
-//  enabled/disabled but not edited or deleted (they're managed by the playlist).
+//  turned off or deleted but not edited (they follow the playlist). A deleted
+//  one stays deleted until the playlist's guide address changes.
+//  Each row has a context menu (long press, right-click) like the playlists'.
 //  On iOS / macOS each source opens its own page, EPGSourceDetailView.
 //
 
@@ -19,6 +21,8 @@ struct EPGSettingsView: View {
     @AppStorage(SyncFrequency.epgStorageKey) private var freqRaw = SyncFrequency.epgDefaultValue.rawValue
 
     @State private var showingAdd = false
+    /// The source a row's context menu asked to delete, awaiting confirmation.
+    @State private var sourceToDelete: EPGSource?
     #if os(tvOS)
         @State private var addName = ""
         @State private var addURL = ""
@@ -32,16 +36,66 @@ struct EPGSettingsView: View {
     }
 
     var body: some View {
-        #if os(tvOS)
-            tvBody
-        #else
-            formBody
-        #endif
+        Group {
+            #if os(tvOS)
+                tvBody
+            #else
+                formBody
+            #endif
+        }
+        .alert(
+            sourceToDelete.map { Text("Delete \($0.name)?") } ?? Text(verbatim: ""),
+            isPresented: Binding(get: { sourceToDelete != nil }, set: { if !$0 { sourceToDelete = nil } }),
+            presenting: sourceToDelete
+        ) { source in
+            Button("Delete Source", role: .destructive) { delete(source) }
+            Button("Cancel", role: .cancel) {}
+        } message: { source in
+            EPGSourceDeleteMessage(source: source)
+        }
+    }
+
+    /// Turn Off / On, Sync at Startup and Delete, for a source row.
+    @ViewBuilder
+    private func sourceMenu(_ source: EPGSource) -> some View {
+        Button {
+            source.isEnabled.toggle()
+            try? modelContext.save()
+        } label: {
+            if source.isEnabled {
+                Label("Turn Off", systemImage: "eye.slash")
+            } else {
+                Label("Turn On", systemImage: "eye")
+            }
+        }
+        if source.isEnabled {
+            Button {
+                source.syncAtLaunch.toggle()
+                try? modelContext.save()
+            } label: {
+                if source.syncAtLaunch {
+                    Label("Don’t Sync at Startup", systemImage: "arrow.clockwise")
+                } else {
+                    Label("Sync at Startup", systemImage: "arrow.clockwise")
+                }
+            }
+        }
+        Divider()
+        Button(role: .destructive) {
+            sourceToDelete = source
+        } label: {
+            Label("Delete Source…", systemImage: "trash")
+        }
     }
 
     // MARK: - Actions
 
     private func addSource(name: String, url: String) {
+        Self.addManualSource(name: name, url: url, in: modelContext)
+    }
+
+    /// Adds a custom XMLTV source. Also used by the setup wizard's TV Guide page.
+    static func addManualSource(name: String, url: String, in context: ModelContext) {
         let trimmedURL = url.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedURL.isEmpty else { return }
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -49,13 +103,26 @@ struct EPGSettingsView: View {
             name: trimmedName.isEmpty ? String(localized: "Custom Guide") : trimmedName,
             url: trimmedURL
         )
-        modelContext.insert(source)
-        try? modelContext.save()
+        context.insert(source)
+        try? context.save()
     }
 
     private func delete(_ source: EPGSource) {
-        modelContext.delete(source)
-        try? modelContext.save()
+        EPGSourceReconciler.delete(source, in: modelContext)
+    }
+}
+
+/// What deleting a source does, under its confirmation. Shared with
+/// EPGSourceDetailView.
+struct EPGSourceDeleteMessage: View {
+    let source: EPGSource
+
+    var body: some View {
+        if source.isManual {
+            Text("Guide data from this source is removed the next time the guide refreshes.")
+        } else {
+            Text("Guide data from this source is removed the next time the guide refreshes. It stays deleted until the playlist’s guide address changes.")
+        }
     }
 }
 
@@ -90,10 +157,10 @@ struct EPGSettingsView: View {
                         } label: {
                             EPGSourceRow(source: source)
                         }
-                        .deleteDisabled(!source.isManual)
+                        .contextMenu { sourceMenu(source) }
                     }
                     .onDelete { offsets in
-                        for index in offsets where sources[index].isManual {
+                        for index in offsets {
                             delete(sources[index])
                         }
                     }
@@ -143,7 +210,7 @@ struct EPGSettingsView: View {
 
     /// A source's list row, laid out like a playlist's: name over a one-line
     /// subtitle, with its state at the trailing edge.
-    private struct EPGSourceRow: View {
+    struct EPGSourceRow: View {
         let source: EPGSource
 
         var body: some View {
@@ -181,7 +248,7 @@ struct EPGSettingsView: View {
     }
 
     /// A small sheet to add a manual XMLTV source.
-    private struct AddEPGSourceView: View {
+    struct AddEPGSourceView: View {
         @Environment(\.dismiss) private var dismiss
         @State private var name = ""
         @State private var url = ""
@@ -283,6 +350,7 @@ struct EPGSettingsView: View {
                     }
                 }
                 .buttonStyle(TVSettingsRowButtonStyle())
+                .contextMenu { sourceMenu(source) }
 
                 if source.isEnabled {
                     Button {
@@ -299,15 +367,13 @@ struct EPGSettingsView: View {
                     .fixedSize()
                 }
 
-                if source.isManual {
-                    Button {
-                        delete(source)
-                    } label: {
-                        Image(systemName: "trash")
-                    }
-                    .buttonStyle(TVContentIconButtonStyle())
-                    .accessibilityLabel("Delete \(source.name)")
+                Button {
+                    sourceToDelete = source
+                } label: {
+                    Image(systemName: "trash")
                 }
+                .buttonStyle(TVContentIconButtonStyle())
+                .accessibilityLabel("Delete \(source.name)")
             }
         }
 
