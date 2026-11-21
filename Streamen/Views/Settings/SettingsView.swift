@@ -107,6 +107,8 @@ struct SettingsView: View {
         /// The playlist a Playlists-pane row's context menu asked to sync. Not
         /// `private`: set by the SettingsView+Playlists extension.
         @State var syncingPlaylist: Playlist?
+        /// The playlist a row's context menu asked to delete, awaiting confirmation.
+        @State var playlistToDelete: Playlist?
         /// Whether Library's Categories & Channels is drilled into, replacing the
         /// whole detail pane (same reasoning as `selectedPlaylist`). Not
         /// `private`: set by the SettingsView+Library extension (separate file).

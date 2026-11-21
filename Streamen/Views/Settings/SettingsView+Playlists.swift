@@ -30,13 +30,15 @@ private extension [Playlist] {
 }
 
 /// A playlist row's context menu (right-click, long press, or a long press of
-/// the Siri Remote's select): Sync Now, and Enable / Disable without opening
-/// the playlist's settings. The playlist that has to stay enabled (see
-/// `[Playlist].mustStayEnabled`) offers Disable greyed out.
+/// the Siri Remote's select): Sync Now, Enable / Disable and Delete Playlist…
+/// without opening the playlist's settings. The playlist that has to stay
+/// enabled (see `[Playlist].mustStayEnabled`) offers Disable greyed out.
+/// Delete only asks; the list confirms with `playlistDeleteConfirmation`.
 private struct PlaylistRowMenu: View {
     let playlist: Playlist
     let mustStayEnabled: Bool
     let syncNow: () -> Void
+    let delete: () -> Void
 
     var body: some View {
         Button(action: syncNow) {
@@ -56,6 +58,44 @@ private struct PlaylistRowMenu: View {
                 Label("Enable", systemImage: "eye")
             }
         }
+        Divider()
+        Button(role: .destructive, action: delete) {
+            Label("Delete Playlist…", systemImage: "trash")
+        }
+    }
+}
+
+private extension View {
+    /// The same confirmation the playlist's settings show before deleting it.
+    func playlistDeleteConfirmation(
+        _ playlist: Binding<Playlist?>,
+        onDelete: @escaping (Playlist) -> Void
+    ) -> some View {
+        alert(
+            "Delete Playlist",
+            isPresented: Binding(
+                get: { playlist.wrappedValue != nil },
+                set: { if !$0 { playlist.wrappedValue = nil } }
+            ),
+            presenting: playlist.wrappedValue
+        ) { target in
+            Button("Cancel", role: .cancel) {}
+            Button("Delete", role: .destructive) { onDelete(target) }
+        } message: { _ in
+            Text("All synced content for this playlist will also be removed.")
+        }
+    }
+}
+
+/// Deletes through the sync engine so the CloudKit mirror and shadow baseline
+/// go too (#136); previews have no coordinator and delete locally.
+@MainActor
+private func deletePlaylist(_ playlist: Playlist, cloudSync: CloudSyncCoordinator?, context: ModelContext) {
+    if let cloudSync {
+        let id = playlist.id
+        Task { await cloudSync.deletePlaylist(id: id) }
+    } else {
+        withAnimation { PlaylistDeletion.delete(playlist, in: context) }
     }
 }
 
@@ -71,7 +111,8 @@ private struct PlaylistRowMenu: View {
         @State private var premium = PremiumManager.shared
         @State private var showingAddPlaylist = false
         @State private var showPaywall = false
-        /// The playlist a row's context menu asked to sync.
+        /// The playlist a row's context menu asked to delete, awaiting confirmation.
+        @State private var playlistToDelete: Playlist?
 
         /// Whether a new playlist can be added for free (first playlist always free).
         private var canAddPlaylist: Bool {
@@ -97,6 +138,9 @@ private struct PlaylistRowMenu: View {
             .paywall(isPresented: $showPaywall, highlight: .multiplePlaylists)
             .sheet(isPresented: $showingAddPlaylist) {
                 LoginView(isModal: true)
+            }
+            .playlistDeleteConfirmation($playlistToDelete) {
+                deletePlaylist($0, cloudSync: cloudSync, context: modelContext)
             }
         }
 
@@ -152,8 +196,10 @@ private struct PlaylistRowMenu: View {
                     .contextMenu {
                         PlaylistRowMenu(
                             playlist: playlist,
-                            mustStayEnabled: playlists.mustStayEnabled(playlist)
-                        ) { syncNow(playlist) }
+                            mustStayEnabled: playlists.mustStayEnabled(playlist),
+                            syncNow: { syncNow(playlist) },
+                            delete: { playlistToDelete = playlist }
+                        )
                     }
                 }
                 .onDelete(perform: deletePlaylists)
@@ -272,6 +318,9 @@ private struct PlaylistRowMenu: View {
             }
             .fullScreenCover(item: $syncingPlaylist) { _ in
                 SyncActivityView()
+            }
+            .playlistDeleteConfirmation($playlistToDelete) {
+                deletePlaylist($0, cloudSync: cloudSync, context: modelContext)
             }
         }
 
@@ -394,15 +443,17 @@ private struct PlaylistRowMenu: View {
                 .contextMenu {
                     PlaylistRowMenu(
                         playlist: playlist,
-                        mustStayEnabled: playlists.mustStayEnabled(playlist)
-                    ) {
-                        if playlists.isLocked(playlist) {
-                            presentPaywall(.multiplePlaylists)
-                        } else {
-                            autoSyncQueue?.sync(playlist, context: modelContext)
-                            syncingPlaylist = playlist
-                        }
-                    }
+                        mustStayEnabled: playlists.mustStayEnabled(playlist),
+                        syncNow: {
+                            if playlists.isLocked(playlist) {
+                                presentPaywall(.multiplePlaylists)
+                            } else {
+                                autoSyncQueue?.sync(playlist, context: modelContext)
+                                syncingPlaylist = playlist
+                            }
+                        },
+                        delete: { playlistToDelete = playlist }
+                    )
                 }
 
                 Button {
