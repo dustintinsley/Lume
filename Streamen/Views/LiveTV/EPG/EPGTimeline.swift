@@ -217,7 +217,7 @@ enum EPGGridBuilder {
             return EPGChannelRow(
                 id: stream.id,
                 stream: stream,
-                name: stream.name,
+                name: NamePrefixCleaner.display(stream.name),
                 logoURL: URL(string: stream.streamIcon ?? ""),
                 catchupCapable: PlayableMedia.isCatchupCapable(stream: stream),
                 archiveDays: PlayableMedia.guideArchiveWindowDays(for: stream),

@@ -27,16 +27,29 @@ struct LiveBadge: View {
     }
 }
 
-/// "✓ FT" in a grey capsule — the live badge's shape and weight, without the
-/// red, so a finished game reads as settled rather than as an alert.
+/// "✓ Final" in a grey capsule — the live badge's shape and weight, without
+/// the red, so a finished game reads as settled rather than as an alert.
+/// Soccer, rugby and Australian football say "FT" (full time) instead, their
+/// own convention; elsewhere, notably US sports, "Final" is what fans expect.
 struct EndedBadge: View {
     var fontSize: CGFloat = 11
+    /// The fixture's sport, as `SportsFixture.sport` reads it ("soccer", "basketball").
+    var sport: String = ""
+
+    /// Sports whose finished games read "FT".
+    static func saysFullTime(_ sport: String) -> Bool {
+        sport == "soccer" || sport.hasPrefix("rugby") || sport == "australian-football"
+    }
 
     var body: some View {
         StatusCapsule(fontSize: fontSize, tint: .secondary) {
             Image(systemName: "checkmark")
                 .font(.system(size: fontSize * 0.7, weight: .bold))
-            Text("FT")
+            if Self.saysFullTime(sport) {
+                Text("FT")
+            } else {
+                Text("Final")
+            }
         }
         .accessibilityLabel(Text("Final"))
     }

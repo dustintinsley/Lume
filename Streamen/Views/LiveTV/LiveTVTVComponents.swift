@@ -33,6 +33,9 @@
         @State private var epgByChannel: [String: ChannelEPG] = [:]
         /// Observed so the EPG lookup refreshes when a guide import finishes.
         @State private var epgSync = EPGSyncService.shared
+        @AppStorage(ChannelGuideFilter.onlyWithGuideKey) private var onlyWithGuide = ChannelGuideFilter.onlyWithGuideDefault
+        /// Guide channel ids with listings, for Only Channels with Guide; nil until looked up.
+        @State private var channelsWithGuide: Set<String>?
         /// How many channels are currently rendered. Grows by a page as the list
         /// nears its end so a large category loads lazily instead of all at once.
         @State private var visibleCount = LiveChannelQuery.pageSize
@@ -60,7 +63,8 @@
         }
 
         var body: some View {
-            let channels = scopedStreams
+            let scoped = scopedStreams
+            let channels = ChannelGuideFilter.apply(scoped, enabled: onlyWithGuide, withGuide: channelsWithGuide)
             let visible = Array(channels.prefix(visibleCount))
             ScrollView {
                 LazyVStack(spacing: 14) {
@@ -105,6 +109,9 @@
             .task(id: "\(channels.count)-\(visible.count)-\(epgSync.isSyncing)") {
                 await loadEPG(for: visible)
             }
+            .task(id: "\(onlyWithGuide)-\(scoped.count)-\(epgSync.isSyncing)") {
+                await refreshGuideFilter(scoped)
+            }
             .alert("Clear Recently Watched", isPresented: $confirmingClear) {
                 Button("Clear", role: .destructive) { clearRecentlyWatched() }
                 Button("Cancel", role: .cancel) {}
@@ -126,6 +133,22 @@
                     .padding(.vertical, 20)
             }
             .buttonStyle(TVCardButtonStyle(focusScale: 1.02))
+        }
+
+        /// Looks up which of `channels` the guide has listings for, when the
+        /// Only Channels with Guide setting is on.
+        private func refreshGuideFilter(_ channels: [LiveStream]) async {
+            guard onlyWithGuide else {
+                channelsWithGuide = nil
+                return
+            }
+            let ids = Array(Set(channels.compactMap(\.epgChannelId).filter { !$0.isEmpty }))
+            let container = modelContext.container
+            let found = await Task.detached(priority: .userInitiated) {
+                ChannelGuideFilter.channelsWithListings(container: container, channelIds: ids, now: Date())
+            }.value
+            guard !Task.isCancelled else { return }
+            channelsWithGuide = found
         }
 
         private func loadEPG(for channels: [LiveStream]) async {
@@ -184,7 +207,7 @@
                     logo
 
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(stream.name)
+                        Text(verbatim: NamePrefixCleaner.display(stream.name))
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(primaryColor)
                             .lineLimit(1)

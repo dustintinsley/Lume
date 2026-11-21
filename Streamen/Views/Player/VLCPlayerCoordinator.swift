@@ -33,6 +33,8 @@ final class VLCPlayerCoordinator: NSObject, ObservableObject {
     /// to decide whether a failure is an initial-load failure (eligible for
     /// engine fallback) or a mid-stream drop.
     @Published private(set) var hasStartedPlayback = false
+    /// Seconds the subtitles are shifted (`SubtitleDelayAdjusting`).
+    @Published var subtitleDelay: Double = 0
 
     /// Invoked when the stream can't be started: a hard `.error` before the
     /// first frame, or no frame at all within `startupTimeout`. The engine view
@@ -589,5 +591,13 @@ extension VLCPlayerCoordinator: VLCDrawable, VLCPictureInPictureDrawable, VLCPic
 
     func isMediaPlaying() -> Bool {
         mediaPlayer.isPlaying
+    }
+}
+
+extension VLCPlayerCoordinator: SubtitleDelayAdjusting {
+    /// libvlc shifts the subtitles it draws itself (microseconds).
+    func setSubtitleDelay(_ seconds: Double) {
+        subtitleDelay = seconds
+        mediaPlayer.currentVideoSubTitleDelay = Int(seconds * 1_000_000)
     }
 }

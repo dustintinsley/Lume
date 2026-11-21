@@ -26,6 +26,8 @@
         @Published private(set) var isPipActive = false
         /// Follows the route: the PiP layer comes and goes with the session.
         @Published private(set) var isPipSupported = false
+        /// Seconds the subtitles are shifted (`SubtitleDelayAdjusting`).
+        @Published private(set) var subtitleDelay: Double = 0
         /// Active subtitle cue text, on its own observable so a cue change
         /// invalidates only the subtitle leaf, never every overlay observing
         /// this coordinator (see `StreamenEngineCoordinator.subtitleCues`).
@@ -188,6 +190,9 @@
             hasPendingCarriedSubtitle = trackCarry.subtitle != nil
             session?.prepareForReplacement()
             currentMedia = media
+            // The engine keeps its subtitle shift across loads; a new item
+            // starts with its own timing.
+            setSubtitleDelay(0)
             registerLogSecrets(for: media)
             reportedFailure = false
             isPauseRequested = false
@@ -582,6 +587,13 @@
             case .dolbyVision: self = .dolbyVision
             @unknown default: return nil
             }
+        }
+    }
+
+    extension AetherEngineCoordinator: SubtitleDelayAdjusting {
+        func setSubtitleDelay(_ seconds: Double) {
+            subtitleDelay = seconds
+            session?.setSubtitleDelay(seconds)
         }
     }
 

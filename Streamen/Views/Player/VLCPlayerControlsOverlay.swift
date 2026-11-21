@@ -347,6 +347,9 @@ import VLCKit
                             playerCheckmarkLabel(verbatim: track.trackName, checked: track.isSelectedExclusively)
                         }
                     }
+                    if hasSelection {
+                        SubtitleTimingMenuSection(adjuster: coordinator, delay: coordinator.subtitleDelay, onAction: onResetHideTimer)
+                    }
                     if let onSearchSubtitles {
                         Divider()
                         Button {

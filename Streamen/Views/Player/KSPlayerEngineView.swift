@@ -351,6 +351,8 @@ struct KSPlayerEngineView: View {
                 // The host swapped the stream (KSPlayer reloads its URL
                 // automatically). Reset local scrubbing / panel state.
                 isSeeking = false
+                // A new item starts with its own subtitle timing.
+                coordinator.subtitleModel.subtitleDelay = 0
                 seekPosition = 0
                 isPanelOpen = false
                 hasStartedPlayback = false

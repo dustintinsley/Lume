@@ -69,6 +69,10 @@ struct SettingsView: View {
         var groupDuplicateTitles = LibrarySettings.groupDuplicateTitlesDefault
         @AppStorage(SportsSyncService.tabEnabledKey) var sportsTabEnabled = SportsSyncService.tabEnabledDefault
         @AppStorage(LibrarySettings.hideEmptyTabsKey) var hideEmptyTabs = LibrarySettings.hideEmptyTabsDefault
+        /// Not `private`: the Open On row in SettingsView+Library (tvOS).
+        @AppStorage(StartupTab.storageKey) var startupTabRaw = StartupTab.defaultValue.rawValue
+        /// Not `private`: the Hide Country Prefixes row in SettingsView+Library (tvOS).
+        @AppStorage(NamePrefixCleaner.enabledKey) var hidesCountryPrefixes = NamePrefixCleaner.enabledDefault
         /// Not `private`: read by the SettingsView+AutoSync extension (separate file).
         @AppStorage(SyncFrequency.storageKey) var syncFrequencyRaw: String = SyncFrequency.defaultValue.rawValue
 

@@ -60,6 +60,8 @@ import SwiftUI
         /// the overlay updated exactly when the list or selection changes.
         @State private var subtitleTracks: [any SubtitleInfo] = []
         @State private var selectedSubtitle: (any SubtitleInfo)?
+        /// Mirror of `SubtitleModel.subtitleDelay`, which KSPlayer doesn't publish.
+        @State private var subtitleDelay: Double = 0
 
         var body: some View {
             ZStack {
@@ -79,6 +81,7 @@ import SwiftUI
             }
             .task(id: media.id) {
                 isFavorite = PlayerFavorites.isFavorite(for: media.contentRef, in: modelContext)
+                subtitleDelay = coordinator.subtitleModel.subtitleDelay
             }
             .onReceive(coordinator.subtitleModel.$subtitleInfos) { subtitleTracks = $0 }
             .onReceive(coordinator.subtitleModel.$selectedSubtitleInfo) { selectedSubtitle = $0 }
@@ -366,6 +369,15 @@ import SwiftUI
                             playerCheckmarkLabel(verbatim: track.name, checked: selectedSubtitle?.subtitleID == track.subtitleID)
                         }
                     }
+                    if hasSelection {
+                        SubtitleTimingMenuSection(
+                            adjuster: KSSubtitleDelayAdapter(model: coordinator.subtitleModel),
+                            delay: subtitleDelay
+                        ) {
+                            subtitleDelay = coordinator.subtitleModel.subtitleDelay
+                            onResetHideTimer()
+                        }
+                    }
                     if let onSearchSubtitles {
                         Divider()
                         Button {
@@ -499,3 +511,22 @@ import SwiftUI
         }
     }
 #endif
+
+/// KSPlayer shifts the cues it hands its subtitle overlay by
+/// `SubtitleModel.subtitleDelay` (seconds, positive = later).
+@MainActor
+final class KSSubtitleDelayAdapter: SubtitleDelayAdjusting {
+    let model: SubtitleModel
+
+    init(model: SubtitleModel) {
+        self.model = model
+    }
+
+    var subtitleDelay: Double {
+        model.subtitleDelay
+    }
+
+    func setSubtitleDelay(_ seconds: Double) {
+        model.subtitleDelay = seconds
+    }
+}

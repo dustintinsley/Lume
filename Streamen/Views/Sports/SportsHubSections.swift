@@ -30,15 +30,28 @@ struct SportsFixtureGroup: Identifiable {
 
     /// Groups fixtures by calendar day, newest header first, for the Upcoming
     /// list. Each group's title is Today / Tomorrow / a "weekday, d MMM" line.
-    static func byDay(_ fixtures: [SportsFixture], calendar: Calendar = .current) -> [SportsFixtureGroup] {
+    /// One group per day, each in display order. `putsFirst` lifts the
+    /// fixtures it picks (the followed teams' games) to the top of their day.
+    static func byDay(
+        _ fixtures: [SportsFixture],
+        calendar: Calendar = .current,
+        putsFirst: ((SportsFixture) -> Bool)? = nil
+    ) -> [SportsFixtureGroup] {
         let grouped = Dictionary(grouping: fixtures) { calendar.startOfDay(for: $0.startDate) }
+        let order: (SportsFixture, SportsFixture) -> Bool = { lhs, rhs in
+            if let putsFirst {
+                let lhsFirst = putsFirst(lhs)
+                if lhsFirst != putsFirst(rhs) { return lhsFirst }
+            }
+            return SportsFixture.displayOrder(lhs, rhs)
+        }
         return grouped.keys.sorted().map { day in
             SportsFixtureGroup(
                 id: ISO8601DateFormatter.dayKey(day),
                 title: Self.dayLabel(day, calendar: calendar),
                 logoURL: nil,
                 leagueId: nil,
-                fixtures: (grouped[day] ?? []).sorted(by: SportsFixture.displayOrder),
+                fixtures: (grouped[day] ?? []).sorted(by: order),
                 isGroupedByDay: true
             )
         }
