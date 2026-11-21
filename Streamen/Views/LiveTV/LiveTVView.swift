@@ -253,7 +253,7 @@ struct LiveTVView: View {
         }
     #endif
 
-    #if os(macOS)
+    #if os(macOS) || os(visionOS)
         private func macOSLayout(groups: [LiveTVSectionGroup], displayed: LiveTVSection?) -> some View {
             HStack(spacing: 0) {
                 if showsCategorySidebar {

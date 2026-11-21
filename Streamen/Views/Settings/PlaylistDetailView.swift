@@ -303,7 +303,7 @@ struct PlaylistDetailView: View {
             Section(connectionSectionTitle) {
                 TextField("Name", text: $editName)
                 TextField(serverURLFieldTitle, text: $editServerURL)
-                #if os(iOS)
+                #if os(iOS) || os(visionOS)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.URL)
                 #endif
@@ -311,7 +311,7 @@ struct PlaylistDetailView: View {
                     .textContentType(.URL)
                 if isM3U {
                     TextField("EPG URL (optional)", text: $editEPGURL)
-                    #if os(iOS)
+                    #if os(iOS) || os(visionOS)
                         .textInputAutocapitalization(.never)
                         .keyboardType(.URL)
                     #endif
@@ -319,12 +319,12 @@ struct PlaylistDetailView: View {
                         .textContentType(.URL)
                 } else if isStalker {
                     TextField("MAC Address", text: $editMacAddress)
-                    #if os(iOS)
+                    #if os(iOS) || os(visionOS)
                         .textInputAutocapitalization(.characters)
                     #endif
                         .autocorrectionDisabled()
                     TextField("Username (optional)", text: $editUsername)
-                    #if os(iOS)
+                    #if os(iOS) || os(visionOS)
                         .textInputAutocapitalization(.never)
                     #endif
                         .autocorrectionDisabled()
@@ -333,7 +333,7 @@ struct PlaylistDetailView: View {
                         .textContentType(.password)
                 } else if isWebDAV {
                     TextField("Username (optional)", text: $editUsername)
-                    #if os(iOS)
+                    #if os(iOS) || os(visionOS)
                         .textInputAutocapitalization(.never)
                     #endif
                         .autocorrectionDisabled()
@@ -342,7 +342,7 @@ struct PlaylistDetailView: View {
                         .textContentType(.password)
                 } else {
                     TextField("Username", text: $editUsername)
-                    #if os(iOS)
+                    #if os(iOS) || os(visionOS)
                         .textInputAutocapitalization(.never)
                     #endif
                         .autocorrectionDisabled()

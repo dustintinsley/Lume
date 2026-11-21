@@ -29,7 +29,7 @@ import SwiftUI
                     .textContentType(.name)
 
                 TextField("e.g. http://192.168.1.10:8096", text: $serverURL)
-                #if os(iOS)
+                #if os(iOS) || os(visionOS)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.URL)
                 #endif
@@ -37,7 +37,7 @@ import SwiftUI
                     .textContentType(.URL)
 
                 TextField("Username (optional)", text: $username)
-                #if os(iOS)
+                #if os(iOS) || os(visionOS)
                     .textInputAutocapitalization(.never)
                 #endif
                     .autocorrectionDisabled()

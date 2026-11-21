@@ -37,6 +37,9 @@
             // the button would be inert. Show it only on the AVPlayer engine.
             #if os(macOS)
                 if player != nil { picker }
+            #elseif os(visionOS)
+                // No AirPlay route picker on visionOS.
+                EmptyView()
             #else
                 picker
             #endif
@@ -61,7 +64,18 @@
         }
     }
 
-    #if canImport(UIKit)
+    #if os(visionOS)
+        /// visionOS has no AirPlay route picker; callers get an empty view.
+        struct AirPlayRoutePicker: View {
+            var player: AVPlayer?
+            var rowLabel: String?
+
+            var body: some View {
+                EmptyView()
+            }
+        }
+
+    #elseif canImport(UIKit)
         /// The system AirPlay route picker. With a `rowLabel` it draws no icon
         /// and is only the tap target over a row that draws its own label;
         /// VoiceOver reads it as one button with that label.

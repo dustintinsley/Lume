@@ -27,7 +27,7 @@ import SwiftUI
                     .textContentType(.name)
 
                 TextField("e.g. http://example.com:8080", text: $serverURL)
-                #if os(iOS)
+                #if os(iOS) || os(visionOS)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.URL)
                 #endif
@@ -35,7 +35,7 @@ import SwiftUI
                     .textContentType(.URL)
 
                 TextField("Username", text: $username)
-                #if os(iOS)
+                #if os(iOS) || os(visionOS)
                     .textInputAutocapitalization(.never)
                 #endif
                     .autocorrectionDisabled()
@@ -68,7 +68,7 @@ import SwiftUI
                     .textContentType(.name)
 
                 TextField("e.g. http://example.com/playlist.m3u", text: $m3uURL)
-                #if os(iOS)
+                #if os(iOS) || os(visionOS)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.URL)
                 #endif
@@ -78,7 +78,7 @@ import SwiftUI
                 Button("Choose Local File…") { showFileImporter = true }
 
                 TextField("EPG URL (optional)", text: $epgURL)
-                #if os(iOS)
+                #if os(iOS) || os(visionOS)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.URL)
                 #endif
@@ -112,7 +112,7 @@ import SwiftUI
                     .textContentType(.name)
 
                 TextField("e.g. http://example.com:8080/c/", text: $portalURL)
-                #if os(iOS)
+                #if os(iOS) || os(visionOS)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.URL)
                 #endif
@@ -121,7 +121,7 @@ import SwiftUI
 
                 HStack {
                     TextField("MAC Address", text: $macAddress)
-                    #if os(iOS)
+                    #if os(iOS) || os(visionOS)
                         .textInputAutocapitalization(.characters)
                     #endif
                         .autocorrectionDisabled()
@@ -135,7 +135,7 @@ import SwiftUI
                 }
 
                 TextField("Username (optional)", text: $username)
-                #if os(iOS)
+                #if os(iOS) || os(visionOS)
                     .textInputAutocapitalization(.never)
                 #endif
                     .autocorrectionDisabled()

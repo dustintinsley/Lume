@@ -127,7 +127,7 @@
             Section("Source") {
                 TextField("Name", text: $editName)
                 TextField("XMLTV URL", text: $editURL)
-                #if os(iOS)
+                #if os(iOS) || os(visionOS)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.URL)
                 #endif
