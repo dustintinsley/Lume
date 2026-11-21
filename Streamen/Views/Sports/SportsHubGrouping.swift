@@ -85,13 +85,17 @@ struct SportsHubGrouping {
     func groups(for fixtures: [SportsFixture]) -> [SportsFixtureGroup] {
         if segment == .upcoming {
             // Each day leads with the followed teams' games, as Today's
-            // "My Teams" band does, then the rest by kickoff.
+            // "My Teams" band does, by start time; then the rest by kickoff.
             let putsFirst: ((SportsFixture) -> Bool)? = followedTeamKeys.isEmpty ? nil : { involvesFollowedTeam($0) }
             return SportsFixtureGroup.byDay(fixtures, putsFirst: putsFirst)
         }
         // Within a section `SportsFixture.displayOrder` already puts live games
         // first, upcoming next and finished last.
         if case let .league(leagueId) = scope {
+            // The followed teams' games lead the league, by start time.
+            let fixtures = followedTeamKeys.isEmpty
+                ? fixtures
+                : fixtures.sorted(by: SportsFixture.followedFirstOrder(involvesFollowedTeam))
             // The header carries the crest the cards drop, same as a league
             // cluster under My Teams; no chevron, since the hub is already scoped.
             let logoURL = fixtures.first?.leagueLogoURL ?? SportsCatalog.league(id: leagueId)?.logoURL
@@ -104,7 +108,9 @@ struct SportsHubGrouping {
 
     private func byMyTeamsAndLeague(_ fixtures: [SportsFixture]) -> [SportsFixtureGroup] {
         var groups: [SportsFixtureGroup] = []
+        // Every game here involves a followed team, so they run by start time.
         let mine = fixtures.filter(involvesFollowedTeam)
+            .sorted(by: SportsFixture.followedFirstOrder { _ in true })
         if !mine.isEmpty {
             groups.append(SportsFixtureGroup(
                 id: "myTeams",

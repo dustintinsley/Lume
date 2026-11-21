@@ -149,6 +149,21 @@ nonisolated extension SportsFixture {
         return lhs.id < rhs.id
     }
 
+    /// The order of a list that leads with the followed teams' games: those
+    /// first, by start time (whether live, upcoming or finished), then the
+    /// rest in `displayOrder`.
+    static func followedFirstOrder(
+        _ isFollowed: @escaping (SportsFixture) -> Bool
+    ) -> (SportsFixture, SportsFixture) -> Bool {
+        { lhs, rhs in
+            let lhsFollowed = isFollowed(lhs)
+            if lhsFollowed != isFollowed(rhs) { return lhsFollowed }
+            guard lhsFollowed else { return displayOrder(lhs, rhs) }
+            if lhs.startDate != rhs.startDate { return lhs.startDate < rhs.startDate }
+            return lhs.id < rhs.id
+        }
+    }
+
     /// 0 live, 1 upcoming (or postponed), 2 finished — the coarse key of `displayOrder`.
     var displayStatusRank: Int {
         switch status.state {

@@ -107,7 +107,7 @@ struct LeagueDetailView: View {
         } else if isF1 {
             ForEach(fixtures) { weekendCard($0) }
         } else if segment == .upcoming {
-            ForEach(SportsFixtureGroup.byDay(fixtures)) { group in
+            ForEach(upcomingGroups(fixtures)) { group in
                 dayGroup(group)
             }
         } else {
@@ -218,9 +218,28 @@ struct LeagueDetailView: View {
 
     private var visibleFixtures: [SportsFixture] {
         let range = SportsHubView.dateRange(for: segment, now: Date())
+        let order = followsAnyTeam ? SportsFixture.followedFirstOrder(involvesFollowedTeam) : SportsFixture.displayOrder
         return snapshotFixtures
             .filter { range.contains($0.startDate) }
-            .sorted(by: SportsFixture.displayOrder)
+            .sorted(by: order)
+    }
+
+    /// Upcoming, by day, each day leading with the followed teams' games.
+    private func upcomingGroups(_ fixtures: [SportsFixture]) -> [SportsFixtureGroup] {
+        let putsFirst: ((SportsFixture) -> Bool)? = followsAnyTeam ? { involvesFollowedTeam($0) } : nil
+        return SportsFixtureGroup.byDay(fixtures, putsFirst: putsFirst)
+    }
+
+    /// Whether any followed team plays in this league; their games then lead
+    /// each list, by start time.
+    private var followsAnyTeam: Bool {
+        snapshotFixtures.contains(where: involvesFollowedTeam)
+    }
+
+    private func involvesFollowedTeam(_ fixture: SportsFixture) -> Bool {
+        if let home = fixture.home, follows.isFollowing(home.team.id) { return true }
+        if let away = fixture.away, follows.isFollowing(away.team.id) { return true }
+        return false
     }
 
     // MARK: - Background wash

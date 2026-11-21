@@ -38,13 +38,7 @@ struct SportsFixtureGroup: Identifiable {
         putsFirst: ((SportsFixture) -> Bool)? = nil
     ) -> [SportsFixtureGroup] {
         let grouped = Dictionary(grouping: fixtures) { calendar.startOfDay(for: $0.startDate) }
-        let order: (SportsFixture, SportsFixture) -> Bool = { lhs, rhs in
-            if let putsFirst {
-                let lhsFirst = putsFirst(lhs)
-                if lhsFirst != putsFirst(rhs) { return lhsFirst }
-            }
-            return SportsFixture.displayOrder(lhs, rhs)
-        }
+        let order = putsFirst.map(SportsFixture.followedFirstOrder) ?? SportsFixture.displayOrder
         return grouped.keys.sorted().map { day in
             SportsFixtureGroup(
                 id: ISO8601DateFormatter.dayKey(day),
