@@ -75,6 +75,8 @@ struct SettingsView: View {
         /// Routes the switch through the blocking overlay (see PlaylistSwitchModel).
         /// Not `private`: read by the SettingsView+Playlists extension.
         @Environment(PlaylistSwitchModel.self) var playlistSwitch: PlaylistSwitchModel?
+        /// Runs a playlist's Sync Now behind the app (SettingsView+Playlists).
+        @Environment(AutoSyncQueue.self) var autoSyncQueue: AutoSyncQueue?
         /// Carries the page another surface (the quick-switch overlay) asked
         /// Settings to open on.
         @Environment(DeepLinkRouter.self) private var router: DeepLinkRouter?
