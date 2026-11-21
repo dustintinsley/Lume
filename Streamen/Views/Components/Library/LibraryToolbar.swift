@@ -185,6 +185,22 @@ private struct LibrarySyncMenu: View {
     @Environment(\.modelContext) private var modelContext
 
     var body: some View {
+        // A toolbar `Menu` draws only an image or text for its label, so the
+        // progress ring would vanish inside one. While a sync runs the control
+        // is a plain button instead, which draws the ring and opens the sheet,
+        // just as the menu's tap did then.
+        if autoSyncQueue?.running != nil {
+            Button {
+                showingSync = true
+            } label: {
+                LibrarySyncLabel()
+            }
+        } else {
+            syncMenu
+        }
+    }
+
+    private var syncMenu: some View {
         Menu {
             Button {
                 startSync(refreshingGuide: true)
