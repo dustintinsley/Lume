@@ -222,18 +222,41 @@
 
         private var airPlaySection: some View {
             Section {
-                ZStack {
+                if cast.isAirPlayActive {
+                    // iOS gives apps no way to end an AirPlay route, so the row
+                    // that stops it opens the system picker, where the viewer
+                    // picks this device; the footer says so.
                     Label {
-                        Text(Strings.airPlayRow)
+                        Text(Strings.airPlayPlayingOn(cast.airPlayRouteName))
                     } icon: {
                         Image(systemName: "airplayvideo")
+                            .foregroundStyle(.tint)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityHidden(true)
-                    AirPlayRoutePicker(rowLabel: String(localized: Strings.airPlayRow))
+                    pickerRow(Strings.airPlayStop, systemImage: "iphone")
+                } else {
+                    pickerRow(Strings.airPlayRow, systemImage: "airplayvideo")
                 }
             } header: {
                 Text("AirPlay")
+            } footer: {
+                if cast.isAirPlayActive {
+                    Text(Strings.airPlayStopHint)
+                }
+            }
+        }
+
+        /// A row that opens the system AirPlay picker. The picker draws no icon
+        /// of its own here; it is the tap target over the row's label.
+        private func pickerRow(_ title: LocalizedStringResource, systemImage: String) -> some View {
+            ZStack {
+                Label {
+                    Text(title)
+                } icon: {
+                    Image(systemName: systemImage)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityHidden(true)
+                AirPlayRoutePicker(rowLabel: String(localized: title))
             }
         }
     }
@@ -272,5 +295,31 @@
             defaultValue: "AirPlay…",
             comment: "Player › Cast sheet: row that opens the system AirPlay device picker."
         )
+        static let airPlayStop = LocalizedStringResource(
+            "player.cast.sheet.airplay-stop",
+            defaultValue: "Stop AirPlay…",
+            comment: "Player › Cast sheet: row shown while AirPlay is on. It opens the system AirPlay picker, where the viewer picks this device to stop AirPlay."
+        )
+        static let airPlayStopHint = LocalizedStringResource(
+            "player.cast.sheet.airplay-stop-hint",
+            defaultValue: "To stop AirPlay, choose your iPhone or iPad in the list that opens. It may be called “iPhone Speaker”, but the video comes back too.",
+            comment: "Player › Cast sheet: footer under the AirPlay rows while AirPlay is on, explaining how to bring playback back to the device."
+        )
+
+        /// "Playing on <TV>", or "Playing on AirPlay" when iOS reports no name.
+        static func airPlayPlayingOn(_ name: String?) -> LocalizedStringResource {
+            guard let name else {
+                return LocalizedStringResource(
+                    "player.cast.sheet.airplay-playing",
+                    defaultValue: "Playing on AirPlay",
+                    comment: "Player › Cast sheet: status row while AirPlay is on and iOS reports no device name."
+                )
+            }
+            return LocalizedStringResource(
+                "player.cast.sheet.airplay-playing-on",
+                defaultValue: "Playing on \(name)",
+                comment: "Player › Cast sheet: status row while AirPlay is on. The argument is the AirPlay TV or speaker's name."
+            )
+        }
     }
 #endif

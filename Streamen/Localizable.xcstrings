@@ -73695,6 +73695,366 @@
         }
       }
     },
+    "player.cast.sheet.airplay-playing" : {
+      "comment" : "Player › Cast sheet: status row while AirPlay is on and iOS reports no device name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التشغيل عبر AirPlay"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird über AirPlay abgespielt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playing on AirPlay"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduciendo por AirPlay"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture via AirPlay"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In riproduzione su AirPlay"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlayで再生中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlay로 재생 중"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speelt af via AirPlay"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odtwarzanie przez AirPlay"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduzindo via AirPlay"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Воспроизводится через AirPlay"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlay ile oynatılıyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在通过隔空播放播放"
+          }
+        }
+      }
+    },
+    "player.cast.sheet.airplay-playing-on" : {
+      "comment" : "Player › Cast sheet: status row while AirPlay is on. The argument is the AirPlay TV or speaker's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التشغيل على %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird auf %@ abgespielt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playing on %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduciendo en %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture sur %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In riproduzione su %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@で再生中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@에서 재생 중"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speelt af op %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odtwarzanie na %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproduzindo em %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Воспроизводится на %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ üzerinde oynatılıyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在 %@ 上播放"
+          }
+        }
+      }
+    },
+    "player.cast.sheet.airplay-stop" : {
+      "comment" : "Player › Cast sheet: row shown while AirPlay is on. It opens the system AirPlay picker, where the viewer picks this device to stop AirPlay.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف AirPlay…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlay beenden …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop AirPlay…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detener AirPlay…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter AirPlay…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interrompi AirPlay…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlayを停止…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlay 중단…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlay stoppen…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatrzymaj AirPlay…"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar AirPlay…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановить AirPlay…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlay'i Durdur…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止隔空播放…"
+          }
+        }
+      }
+    },
+    "player.cast.sheet.airplay-stop-hint" : {
+      "comment" : "Player › Cast sheet: footer under the AirPlay rows while AirPlay is on, explaining how to bring playback back to the device.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لإيقاف AirPlay، اختر iPhone أو iPad من القائمة التي تظهر. قد يظهر باسم «سماعة iPhone»، لكن الفيديو يعود أيضًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um AirPlay zu beenden, wähle in der Liste, die sich öffnet, dein iPhone oder iPad aus. Es heißt dort eventuell „iPhone-Lautsprecher“, aber auch das Video kommt zurück."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To stop AirPlay, choose your iPhone or iPad in the list that opens. It may be called “iPhone Speaker”, but the video comes back too."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para detener AirPlay, elige tu iPhone o iPad en la lista que se abre. Puede aparecer como “Altavoz del iPhone”, pero el vídeo también vuelve."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour arrêter AirPlay, choisissez votre iPhone ou iPad dans la liste qui s’ouvre. Il peut s’appeler « Haut-parleur de l’iPhone », mais la vidéo revient aussi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per interrompere AirPlay, scegli il tuo iPhone o iPad nell’elenco che si apre. Potrebbe chiamarsi “Altoparlante iPhone”, ma torna anche il video."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlayを停止するには、表示されるリストでiPhoneまたはiPadを選択してください。「iPhoneのスピーカー」と表示されることがありますが、ビデオも戻ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlay를 중단하려면 열리는 목록에서 iPhone 또는 iPad를 선택하세요. ‘iPhone 스피커’라고 표시될 수 있지만 비디오도 함께 돌아옵니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies je iPhone of iPad in de lijst die opent om AirPlay te stoppen. Er kan ‘iPhone-luidspreker’ staan, maar ook de video komt terug."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aby zatrzymać AirPlay, wybierz swój iPhone lub iPad na liście, która się otworzy. Może nazywać się „Głośnik iPhone’a”, ale wideo też wróci."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para parar o AirPlay, escolha seu iPhone ou iPad na lista que se abre. Pode aparecer como “Alto‑falante do iPhone”, mas o vídeo também volta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы остановить AirPlay, выберите свой iPhone или iPad в открывшемся списке. Он может называться «Динамик iPhone», но видео тоже вернётся."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlay'i durdurmak için açılan listede iPhone'unuzu veya iPad'inizi seçin. “iPhone Hoparlörü” olarak görünebilir, ancak video da geri gelir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要停止隔空播放，请在打开的列表中选择你的 iPhone 或 iPad。它可能显示为“iPhone 扬声器”，但视频也会一起回来。"
+          }
+        }
+      }
+    },
     "player.cast.sheet.chromecast" : {
       "comment" : "Player › Cast sheet: header above the list of Chromecast devices.",
       "extractionState" : "manual",
