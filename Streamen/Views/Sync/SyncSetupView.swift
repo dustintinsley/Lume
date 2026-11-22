@@ -170,7 +170,7 @@ enum SyncSetupText {
         let wizard: SetupWizardModel?
 
         var body: some View {
-            SyncSetupPage {
+            SyncSetupPage(constrainsBar: wizard == nil) {
                 SyncSetupHeader(
                     systemImage: "arrow.trianglehead.2.clockwise.rotate.90.icloud.fill",
                     title: SyncSetupText.title,
@@ -197,6 +197,7 @@ enum SyncSetupText {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
+                            .padding(.horizontal, 20)
                             .padding(.bottom, 10)
                         SetupWizardNavBar(wizard: wizard) {
                             model.commit(using: coordinator)
@@ -280,6 +281,9 @@ enum SyncSetupText {
 
     /// A centred, width-capped scrolling page with a pinned bottom bar.
     private struct SyncSetupPage<Content: View, BottomBar: View>: View {
+        /// Off for the setup wizard's bar, which spans the screen like it does
+        /// on every other wizard page.
+        var constrainsBar = true
         @ViewBuilder let content: Content
         @ViewBuilder let bottomBar: BottomBar
 
@@ -298,12 +302,16 @@ enum SyncSetupText {
                 .frame(maxWidth: .infinity)
             }
             .scrollBounceBehavior(.basedOnSize)
-            .safeAreaInset(edge: .bottom) {
-                bottomBar
-                    .frame(maxWidth: Self.maxWidth)
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 12)
-                    .frame(maxWidth: .infinity)
+            .safeAreaInset(edge: .bottom, spacing: constrainsBar ? nil : 0) {
+                if constrainsBar {
+                    bottomBar
+                        .frame(maxWidth: Self.maxWidth)
+                        .padding(.horizontal, 20)
+                        .padding(.bottom, 12)
+                        .frame(maxWidth: .infinity)
+                } else {
+                    bottomBar
+                }
             }
         }
     }

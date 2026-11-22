@@ -24,8 +24,8 @@ struct SetupWizardProgress: View {
     let page: SetupWizardPage
 
     var body: some View {
-        HStack(spacing: 12) {
-            HStack(spacing: 6) {
+        HStack(spacing: 10) {
+            HStack(spacing: 5) {
                 ForEach(SetupWizardPage.allCases) { item in
                     Capsule()
                         .fill(item.number <= page.number ? AnyShapeStyle(.tint) : AnyShapeStyle(.quaternary))
@@ -40,6 +40,8 @@ struct SetupWizardProgress: View {
             #endif
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
+                .lineLimit(1)
+                .fixedSize()
         }
         .animation(.snappy, value: page)
         .accessibilityElement(children: .ignore)
@@ -127,22 +129,27 @@ struct SetupWizardNavBar: View {
             }
             .padding(.horizontal, TVSettingsMetrics.rowHPadding)
         #else
-            VStack(spacing: 12) {
+            // The progress gets its own row: beside the buttons, a long Next
+            // title ("Continue Without Syncing") squeezed "Step 3 of 12" into
+            // a column of single letters on a phone.
+            VStack(spacing: 10) {
                 SetupWizardDownloadStatus()
+                SetupWizardProgress(page: wizard.page)
                 HStack(spacing: 12) {
                     Button(SetupWizardText.back) { wizard.goBack() }
                         .buttonStyle(.bordered)
                         .disabled(!wizard.canGoBack)
                         .opacity(wizard.page.previous == nil ? 0 : 1)
                         .accessibilityHidden(wizard.page.previous == nil)
+                        .layoutPriority(1)
 
-                    Spacer(minLength: 8)
-                    SetupWizardProgress(page: wizard.page)
-                    Spacer(minLength: 8)
+                    Spacer(minLength: 12)
 
                     Button(action: next) {
                         ZStack {
                             Text(nextTitle)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.75)
                                 .opacity(isBusy ? 0 : 1)
                             if isBusy {
                                 ProgressView()
