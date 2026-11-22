@@ -335,7 +335,7 @@ struct FavoriteManagementView: View {
             .settingsBackButton()
             #endif
             .navigationTitle("Favorites")
-            #if os(iOS)
+            #if os(iOS) || os(visionOS)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {

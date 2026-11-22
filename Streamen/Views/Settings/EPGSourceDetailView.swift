@@ -44,7 +44,7 @@
                 #endif
                 optionsSection
                 statusSection
-                #if os(iOS)
+                #if os(iOS) || os(visionOS)
                     Section {
                         Button("Delete Source", role: .destructive) { showDeleteConfirmation = true }
                     }
@@ -55,7 +55,7 @@
             .settingsBackButton()
             #endif
             .navigationTitle(source.name)
-            #if os(iOS)
+            #if os(iOS) || os(visionOS)
                 .toolbar {
                     if source.isManual {
                         ToolbarItem(placement: .primaryAction) {

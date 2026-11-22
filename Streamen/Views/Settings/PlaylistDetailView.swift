@@ -188,7 +188,7 @@ struct PlaylistDetailView: View {
             .settingsBackButton()
             #endif
             .navigationTitle(playlist.name)
-            #if os(iOS)
+            #if os(iOS) || os(visionOS)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .primaryAction) {

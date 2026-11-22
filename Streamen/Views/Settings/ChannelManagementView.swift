@@ -176,7 +176,7 @@ struct ChannelManagementView: View {
                 .navigationBarTitleDisplayMode(.inline)
             #endif
                 .toolbar {
-                    #if os(iOS)
+                    #if os(iOS) || os(visionOS)
                         ToolbarItem(placement: .topBarTrailing) {
                             EditButton()
                         }
