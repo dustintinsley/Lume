@@ -239,6 +239,12 @@ import SwiftUI
                         }
                     }
 
+                    if syncState != .syncing, let message = autoSyncQueue?.lastError(for: playlist.id) {
+                        Text(verbatim: message)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                    }
+
                     if let lastSync = syncState.lastSyncDate {
                         TVSettingsValueRow("Last Synced") {
                             Text(lastSync, style: .relative)

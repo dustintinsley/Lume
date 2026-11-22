@@ -4,7 +4,7 @@ import SwiftUI
 struct PlaylistDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    @Environment(AutoSyncQueue.self) private var autoSyncQueue: AutoSyncQueue?
+    @Environment(AutoSyncQueue.self) var autoSyncQueue: AutoSyncQueue?
     @Environment(CloudSyncCoordinator.self) private var cloudSync: CloudSyncCoordinator?
     @Bindable var playlist: Playlist
     /// Held here rather than read inside `playlist.syncState` so changing the
@@ -399,6 +399,10 @@ struct PlaylistDetailView: View {
                         Text(statusLabel)
                             .foregroundStyle(syncState.tint)
                     }
+                }
+
+                if syncState != .syncing, let message = autoSyncQueue?.lastError(for: playlist.id) {
+                    Text(verbatim: message).font(.footnote).foregroundStyle(.secondary).textSelection(.enabled)
                 }
 
                 if let lastSync = syncState.lastSyncDate {

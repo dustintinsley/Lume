@@ -93,6 +93,11 @@ final class AutoSyncQueue {
     /// has seen it (`acknowledgeRecent`).
     private(set) var recent: FinishedSync?
 
+    /// Each playlist's last failure message this session, until one of its
+    /// syncs succeeds. Unlike `recent`, seeing it doesn't clear it, so a
+    /// playlist's settings can say why its last sync failed.
+    private(set) var lastErrors: [UUID: String] = [:]
+
     /// The playlist `recent` was about, kept for Try Again.
     @ObservationIgnored private var recentPlaylist: Playlist?
 
@@ -108,6 +113,11 @@ final class AutoSyncQueue {
     /// UI tests seed a fake playlist; an automatic sync can never succeed
     /// against the stub server, so only manual ones run there.
     private let isAutomaticDisabled = CommandLine.arguments.contains("-ui-testing")
+
+    /// Why `playlistID`'s last sync failed, if it did this session.
+    func lastError(for playlistID: UUID) -> String? {
+        lastErrors[playlistID]
+    }
 
     /// Whether anything is queued or running.
     var isBusy: Bool {
@@ -215,6 +225,7 @@ final class AutoSyncQueue {
         if let recent, !playlistIDs.contains(recent.job.id) {
             clearRecent()
         }
+        lastErrors = lastErrors.filter { playlistIDs.contains($0.key) }
     }
 
     /// The viewer has seen how the last sync ended.
@@ -264,6 +275,7 @@ final class AutoSyncQueue {
             task = nil
             running = nil
             if !wasStopped {
+                lastErrors[entry.job.id] = errorMessage
                 recent = FinishedSync(job: entry.job, progress: progress, errorMessage: errorMessage)
                 recentPlaylist = entry.playlist
             }
