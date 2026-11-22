@@ -2,8 +2,10 @@ import AppKit
 
 // Generates every Streamen app icon asset from the vector logo in Logo.swift:
 // the primary icon (Streamen.icon, SVG layer), an alternate iOS icon set per
-// colourway at every size, the picker / Dock artwork, and the tvOS layered
-// icons and Top Shelf banners. To add or change a colourway, edit `variants`
+// colourway at every size, the picker / Dock artwork, the tvOS layered
+// icons and Top Shelf banners, and the visionOS layered icon (StreamenVision).
+// Icon Composer files don't cover visionOS, so it builds from its own solid
+// image stack (ASSETCATALOG_COMPILER_APPICON_NAME[sdk=xros*]). To add or change a colourway, edit `variants`
 // here and the matching case in AppIconChoice (AppIconSettings.swift), and
 // list any new set in ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES.
 //
@@ -247,6 +249,34 @@ for (name, w, file) in [("Top Shelf Image", 1920, "topshelf"), ("Top Shelf Image
         ["idiom": "tv", "scale": "2x", "filename": "\(file)_2x.png"],
     ], "info": info], to: "\(dir)/Contents.json")
 }
+
+// MARK: - visionOS layered icon
+
+/// visionOS's app icon: a solid image stack of 1024 × 1024 layers, shown in a
+/// circle with depth. The back layer is opaque; the logo floats above it.
+func writeVisionIcon(_ dir: String, v: Variant) {
+    resetDir(dir)
+    let layers: [(name: String, render: () -> CGContext)] = [
+        ("Front", {
+            let ctx = makeContext(width: 1024, height: 1024, opaque: false)
+            Logo.draw(in: ctx, rect: CGRect(x: 0, y: 0, width: 1024, height: 1024), color: v.logo.cg, fraction: 0.52)
+            return ctx
+        }),
+        ("Back", { tvBack(v, width: 1024, height: 1024, glow: 0.14) }),
+    ]
+    writeJSON(["info": info, "layers": layers.map { ["filename": "\($0.name).solidimagestacklayer"] }],
+              to: "\(dir)/Contents.json")
+    for layer in layers {
+        let ldir = "\(dir)/\(layer.name).solidimagestacklayer"
+        let file = "\(layer.name.lowercased()).png"
+        writeJSON(["info": info], to: "\(ldir)/Contents.json")
+        writePNG(layer.render(), to: "\(ldir)/Content.imageset/\(file)")
+        writeJSON(["images": [["idiom": "vision", "scale": "2x", "filename": file]], "info": info],
+                  to: "\(ldir)/Content.imageset/Contents.json")
+    }
+}
+
+writeVisionIcon("\(assets)/StreamenVision.solidimagestack", v: midnight)
 
 // Previews for review.
 writePNG(topShelf(midnight, width: 2320, height: 720), to: "\(previewDir)/topshelf-wide.png")

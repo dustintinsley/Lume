@@ -1,5 +1,5 @@
 #!/bin/bash
-# Re-renders every app icon asset (iOS, macOS, tvOS) from the vector logo in
+# Re-renders every app icon asset (iOS, macOS, tvOS, visionOS) from the vector logo in
 # Scripts/icons/. Writes straight into Streamen/Assets.xcassets and
 # Streamen/Streamen.icon, and leaves review previews (the Top Shelf banner and
 # the tvOS icon) in a temp folder it prints at the end.

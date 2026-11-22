@@ -135,3 +135,32 @@ extension SettingsView {
         }
     #endif
 }
+
+#if !os(tvOS)
+    extension View {
+        /// A Done button for the Settings sheet on visionOS, where a sheet
+        /// can't be swiped away. iPhone and iPad swipe it down instead.
+        @ViewBuilder
+        func settingsSheetDoneButton() -> some View {
+            #if os(visionOS)
+                modifier(SettingsSheetDoneButton())
+            #else
+                self
+            #endif
+        }
+    }
+
+    #if os(visionOS)
+        private struct SettingsSheetDoneButton: ViewModifier {
+            @Environment(\.dismiss) private var dismiss
+
+            func body(content: Content) -> some View {
+                content.toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { dismiss() }
+                    }
+                }
+            }
+        }
+    #endif
+#endif

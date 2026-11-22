@@ -227,6 +227,7 @@ struct SettingsView: View {
                     AboutSection()
                 }
                 .platformNavigationTitle("Settings")
+                .settingsSheetDoneButton()
                 .navigationDestination(for: SettingsRoute.self) { SettingsRouteDestination(route: $0) }
                 .paywall(isPresented: $showPaywall, highlight: paywallHighlight)
             }

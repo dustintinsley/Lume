@@ -71,14 +71,12 @@ struct HeroInfo: View {
             NavigationLink(value: movie) {
                 detailsLabel(fullWidth: fullWidth)
             }
-            .buttonStyle(.bordered)
-            .tint(.white)
+            .heroDetailsButtonStyle()
         } else if let series = hero.series {
             NavigationLink(value: series) {
                 detailsLabel(fullWidth: fullWidth)
             }
-            .buttonStyle(.bordered)
-            .tint(.white)
+            .heroDetailsButtonStyle()
         }
     }
 
@@ -86,5 +84,19 @@ struct HeroInfo: View {
         Label("Details", systemImage: "info.circle")
             .fontWeight(.semibold)
             .frame(maxWidth: fullWidth ? .infinity : nil)
+    }
+}
+
+private extension View {
+    /// Bordered and tinted white over the hero art. visionOS leaves out the
+    /// white tint: there it turns the glass fill near-white, and the white
+    /// label on it can't be read.
+    func heroDetailsButtonStyle() -> some View {
+        #if os(visionOS)
+            buttonStyle(.bordered)
+        #else
+            buttonStyle(.bordered)
+                .tint(.white)
+        #endif
     }
 }
