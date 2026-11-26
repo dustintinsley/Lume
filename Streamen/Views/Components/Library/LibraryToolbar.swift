@@ -137,20 +137,12 @@ private struct LibrarySyncButton: View {
     /// says whether it did. A failed sync is left for the sheet to show, with
     /// its own Try Again.
     private func startIfIdle() -> Bool {
-        guard let autoSyncQueue, !autoSyncQueue.isBusy, autoSyncQueue.recentFailure() == nil else { return false }
-        if scope.isCombined {
-            autoSyncQueue.enqueueManualMembers(
-                scope: scope,
-                playlists: playlists,
-                frequency: SyncFrequency.resolve(syncFrequencyRaw),
-                context: modelContext
-            )
-        } else if let playlist = playlists.primaryMember(of: scope) {
-            autoSyncQueue.sync(playlist, context: modelContext)
-        } else {
-            return false
-        }
-        return true
+        autoSyncQueue?.syncOnScreenIfIdle(
+            scope: scope,
+            playlists: playlists,
+            frequency: SyncFrequency.resolve(syncFrequencyRaw),
+            context: modelContext
+        ) ?? false
     }
 }
 
