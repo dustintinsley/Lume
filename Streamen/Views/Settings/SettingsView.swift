@@ -58,9 +58,6 @@ struct SettingsView: View {
         var showNextEpisodeButton = PlayerSettings.Playback.showNextEpisodeButtonDefault
         @AppStorage(PlayerSettings.Playback.showSkipIntroButtonKey)
         var showSkipIntroButton = PlayerSettings.Playback.showSkipIntroButtonDefault
-        /// Comma-separated preferred languages, empty meaning no preference (see `PreferredLanguageList`).
-        @AppStorage(PlayerSettings.Language.preferredAudioLanguagesKey)
-        var preferredAudioLanguagesRaw = PlayerSettings.Language.preferredAudioLanguagesDefault
         @AppStorage(PlayerSettings.StreamInfo.detailLevelKey)
         var streamInfoDetailLevelRaw = PlayerSettings.StreamInfo.detailLevelDefault.rawValue
         /// Not `private`: read by the SettingsView+Library extension (separate file).
@@ -69,6 +66,8 @@ struct SettingsView: View {
         @AppStorage(LibrarySettings.groupDuplicateTitlesKey)
         var groupDuplicateTitles = LibrarySettings.groupDuplicateTitlesDefault
         @AppStorage(SportsSyncService.tabEnabledKey) var sportsTabEnabled = SportsSyncService.tabEnabledDefault
+        @AppStorage(TabLayoutSettings.orderKey) var tabOrderRaw = ""
+        @AppStorage(TabLayoutSettings.homeEnabledKey) var homeTabEnabled = TabLayoutSettings.homeEnabledDefault
         /// Not `private`: read by the SettingsView+AutoSync extension (separate file).
         @AppStorage(SyncFrequency.storageKey) var syncFrequencyRaw: String = SyncFrequency.defaultValue.rawValue
 
@@ -152,10 +151,6 @@ struct SettingsView: View {
         /// `selectedEngineOptions`). Not `private`: read by the
         /// SettingsView+TVPlayer extension (separate file).
         @State var preferredLanguagePane: PreferredLanguagePane?
-
-        enum PreferredLanguagePane {
-            case list, add
-        }
 
         /// Home layout preferences, shown in the Home category. Not `private`: read
         /// by the SettingsView+TVHome extension (separate file). The iOS/macOS build

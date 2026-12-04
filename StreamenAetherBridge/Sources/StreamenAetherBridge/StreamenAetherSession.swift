@@ -493,6 +493,7 @@ public final class StreamenAetherSession {
             sharedOutputRole: request.isSecondaryOutput ? .secondary : .primary
         )
         options.httpHeaders = request.httpHeaders
+        options.preferredSubtitleLanguages = request.preferredSubtitleLanguages
         options.maxConcurrentSourceRequests = request.maxConcurrentSourceRequests
         options.liveStartupGraceSeconds = request.liveStartupGraceSeconds
         options.sessionCacheByteBudget = request.sessionCacheByteBudget

@@ -35,6 +35,9 @@ struct StreamenApp: App {
     init() {
         // First, so the launch marker precedes anything the setup below logs.
         DiagnosticSession.start()
+        if CommandLine.arguments.contains("-ui-testing") {
+            UITestLaunchReset.resetDeviceTabLayout()
+        }
         let (catalog, cloud) = Self.makeModelContainers()
         catalogContainer = catalog
         cloudContainer = cloud
@@ -429,6 +432,10 @@ struct StreamenApp: App {
 
                     // A Mac rarely reaches `.background`, so also trim at launch.
                     ImageDiskCache.shared.trimInBackground()
+
+                    // Playlist and guide downloads a sync left in `tmp/` when
+                    // the process died under it.
+                    Task { await SyncTempFiles.removeAbandoned() }
 
                     // Segment caches a killed process left in `tmp/`, up to
                     // 2 GiB each on builds before the budget in `AetherLoadPlan`.
