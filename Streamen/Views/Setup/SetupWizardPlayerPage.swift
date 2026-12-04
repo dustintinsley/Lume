@@ -101,7 +101,7 @@ struct SetupPlayerPage: View {
                 NavigationStack {
                     Group {
                         switch sheet {
-                        case .audioLanguages: PreferredLanguageListView()
+                        case .audioLanguages: PreferredLanguageListView(kind: .audio)
                         case .subtitleStyle: SubtitleStyleSettingsView()
                         case .engines: PlayerEnginesView()
                         }

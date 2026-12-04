@@ -106,6 +106,7 @@ final class StreamenEngineCoordinator: NSObject, ObservableObject {
     private(set) var session: PlayerSession?
     private var pipBridge: PictureInPictureBridge?
     private(set) var mediaInfo: MediaInfo?
+    private(set) var languageOptions = PlayerLanguageOptions(preferredAudioLanguages: [])
     private var currentMedia: PlayableMedia?
     private var eventTask: Task<Void, Never>?
     private var tickTask: Task<Void, Never>?
@@ -382,8 +383,8 @@ final class StreamenEngineCoordinator: NSObject, ObservableObject {
         // engine keeps the container's own selection. A carried audio pick goes
         // first, so the next episode and a stall recovery reopen in the
         // language the viewer chose.
-        let languages = PlayerLanguageOptions.load()
-        configuration.preferredAudioLanguages = trackCarry.audioLanguages(over: languages.preferredAudioLanguages)
+        languageOptions = PlayerLanguageOptions.load()
+        configuration.preferredAudioLanguages = trackCarry.audioLanguages(over: languageOptions.preferredAudioLanguages)
         // Subtitling untranslated dialogue is Streamen's rule, not the engine's —
         // the same one `AVPlayerCoordinator+Languages` applies on AVFoundation.
         // Never against a viewer who turned subtitles off.

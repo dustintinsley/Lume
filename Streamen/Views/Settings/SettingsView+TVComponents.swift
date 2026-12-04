@@ -189,6 +189,40 @@ import SwiftUI
             return String(localized: "Never")
         }
     }
+
+    extension PreferredLanguageKind {
+        /// The row in the Player pane that opens the list.
+        var listDrillIn: TVSettingsDrillIn {
+            switch self {
+            case .audio: .audioLanguages
+            case .subtitle: .subtitleLanguages
+            }
+        }
+
+        /// The list's Add Language row.
+        var addDrillIn: TVSettingsDrillIn {
+            switch self {
+            case .audio: .addLanguage
+            case .subtitle: .addSubtitleLanguage
+            }
+        }
+    }
+
+    extension SettingsView {
+        /// Which preferred-language pane is drilled into: a kind's ordered
+        /// list, or its add picker one level deeper.
+        enum PreferredLanguagePane: Hashable {
+            case list(PreferredLanguageKind)
+            case add(PreferredLanguageKind)
+
+            var kind: PreferredLanguageKind {
+                switch self {
+                case let .list(kind), let .add(kind): kind
+                }
+            }
+        }
+    }
+
 #endif
 
 #Preview("Empty") {

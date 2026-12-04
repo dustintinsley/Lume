@@ -57,9 +57,6 @@ struct SettingsView: View {
         var showNextEpisodeButton = PlayerSettings.Playback.showNextEpisodeButtonDefault
         @AppStorage(PlayerSettings.Playback.showSkipIntroButtonKey)
         var showSkipIntroButton = PlayerSettings.Playback.showSkipIntroButtonDefault
-        /// Comma-separated preferred languages, empty meaning no preference (see `PreferredLanguageList`).
-        @AppStorage(PlayerSettings.Language.preferredAudioLanguagesKey)
-        var preferredAudioLanguagesRaw = PlayerSettings.Language.preferredAudioLanguagesDefault
         @AppStorage(PlayerSettings.StreamInfo.detailLevelKey)
         var streamInfoDetailLevelRaw = PlayerSettings.StreamInfo.detailLevelDefault.rawValue
         /// Not `private`: read by the SettingsView+Library extension (separate file).
@@ -73,6 +70,8 @@ struct SettingsView: View {
         @AppStorage(StartupTab.storageKey) var startupTabRaw = StartupTab.defaultValue.rawValue
         /// Not `private`: the Hide Country Prefixes row in SettingsView+Library (tvOS).
         @AppStorage(NamePrefixCleaner.enabledKey) var hidesCountryPrefixes = NamePrefixCleaner.enabledDefault
+        @AppStorage(TabLayoutSettings.orderKey) var tabOrderRaw = ""
+        @AppStorage(TabLayoutSettings.homeEnabledKey) var homeTabEnabled = TabLayoutSettings.homeEnabledDefault
         /// Not `private`: read by the SettingsView+AutoSync extension (separate file).
         @AppStorage(SyncFrequency.storageKey) var syncFrequencyRaw: String = SyncFrequency.defaultValue.rawValue
 
@@ -163,10 +162,6 @@ struct SettingsView: View {
         /// `selectedEngineOptions`). Not `private`: read by the
         /// SettingsView+TVPlayer extension (separate file).
         @State var preferredLanguagePane: PreferredLanguagePane?
-
-        enum PreferredLanguagePane {
-            case list, add
-        }
 
         /// The user's ordered engine fallback list (migrates the legacy single-engine
         /// key on first read). The first entry is the primary engine. Not `private`:

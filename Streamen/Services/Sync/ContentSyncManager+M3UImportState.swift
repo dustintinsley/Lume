@@ -60,6 +60,10 @@ final nonisolated class M3UImportState {
     /// from it, so a group the provider adds mid-file lands at its file
     /// position instead of after every group the playlist already had.
     var categoryFileOrder: [String: [String]] = [:]
+    /// URL hash → hash of the (group, name) that URL first appeared under,
+    /// for `M3UIdentity.liveId`. Held as hashes for the same reason as the
+    /// seen-sets.
+    var liveFirstOccurrences: [UInt64: UInt64] = [:]
 
     /// First error hit inside a batch; aborts the remaining batches.
     var firstError: Error?

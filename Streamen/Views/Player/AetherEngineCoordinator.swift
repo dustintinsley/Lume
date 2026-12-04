@@ -122,6 +122,11 @@
         /// waits for the engine to list the stream's tracks, which can come
         /// after `load` returns.
         var hasPendingCarriedSubtitle = false
+        /// The language preferences read for the current load.
+        private(set) var languageOptions = PlayerLanguageOptions(preferredAudioLanguages: [])
+        /// This load's forced-subtitle check is still to run; see
+        /// `AetherEngineCoordinator+ForcedSubtitles`.
+        var awaitsForcedSubtitleCheck = false
         /// The sidecar subtitle file loaded from the OpenSubtitles search. A
         /// load forgets runtime tracks, so it is listed again after each one.
         private var externalSubtitle: ExternalSubtitle?
@@ -208,6 +213,7 @@
                 streamFailed(.unsupported)
                 return
             }
+            languageOptions = PlayerLanguageOptions.load()
             let plan = AetherLoadPlan.make(options: .load(), context: loadContext(for: media))
             applyAudioLevel()
             let waitsForStandardLiveJoin = plan.isLive && plan.liveJoinProfile == .standard
@@ -223,17 +229,8 @@
                 do {
                     try await session.load(request)
                     guard generation == self.loadGeneration else { return }
-                    self.restoreExternalSubtitle(on: session)
-                    if self.playbackRate != 1 {
-                        session.setRate(self.playbackRate)
-                    }
-                    if !self.isEmbedded {
-                        if let pictureInPicture = self.pictureInPicture {
-                            pictureInPicture.refresh()
-                        } else {
-                            self.pictureInPicture = self.makePictureInPicture(for: session)
-                        }
-                    }
+                    self.attachLoadedSession(session)
+                    self.awaitsForcedSubtitleCheck = true
                     self.publishMedia()
                 } catch is CancellationError {
                     // A newer load or a teardown superseded this one.
@@ -242,6 +239,20 @@
                     guard generation == self.loadGeneration else { return }
                     self.engineFailed(error as? StreamenAetherFailure)
                 }
+            }
+        }
+
+        /// Post-load wiring: subtitle restore, rate and Picture in Picture.
+        private func attachLoadedSession(_ session: StreamenAetherSession) {
+            restoreExternalSubtitle(on: session)
+            if playbackRate != 1 {
+                session.setRate(playbackRate)
+            }
+            guard !isEmbedded else { return }
+            if let pictureInPicture {
+                pictureInPicture.refresh()
+            } else {
+                pictureInPicture = makePictureInPicture(for: session)
             }
         }
 
@@ -294,6 +305,7 @@
             hasStartedPlayback = false
             subtitleCues.clear()
             externalSubtitleTrackID = nil
+            awaitsForcedSubtitleCheck = false
         }
 
         // MARK: Transport
@@ -336,6 +348,7 @@
             let index = id.flatMap(Int.init)
             isExternalSubtitleSelected = index != nil && index == externalSubtitleTrackID
             hasPendingCarriedSubtitle = false
+            awaitsForcedSubtitleCheck = false
             trackCarry.subtitle = carriedSubtitle(forTrackID: index)
             session?.selectSubtitleTrack(id: index)
             if index == nil {
@@ -394,9 +407,10 @@
                 isLive: media.isLive,
                 isHLSSource: AetherLoadContext.isHLS(media.url),
                 httpHeaders: media.httpHeaders,
-                preferredAudioLanguages: trackCarry.audioLanguages(
-                    over: PlayerLanguageOptions.load().preferredAudioLanguages
-                ),
+                preferredAudioLanguages: trackCarry.audioLanguages(over: languageOptions.preferredAudioLanguages),
+                preferredSubtitleLanguages: trackCarry.subtitle == nil
+                    ? SubtitleAutoSelect.preferredLanguages(for: languageOptions, isEmbedded: isEmbedded, isLive: media.isLive)
+                    : [],
                 isEmbedded: isEmbedded
             )
         }
@@ -453,6 +467,7 @@
         func publishMedia() {
             guard let session else { return }
             applyCarriedSubtitle(on: session)
+            applyForcedSubtitle(on: session)
             let audio = session.audioTracks
             reportAudioCodecs(audio)
             preferAudioChannels(of: audio.first { $0.id == session.activeAudioTrackID } ?? audio.first)

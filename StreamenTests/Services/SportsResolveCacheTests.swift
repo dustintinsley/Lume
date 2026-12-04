@@ -16,6 +16,10 @@ import Testing
 @MainActor
 struct SportsResolveCacheTests {
     private let leagueId = "espn:soccer/ger.1"
+    /// Each test gets its own cache (a fresh suite instance per test). The
+    /// shared one holds a single generation, so any Sports resolve running in
+    /// parallel replaced it between a test's first and second call.
+    private let cache = SportsChannelResolver.ResolveCache()
 
     private func makeContainer() throws -> ModelContainer {
         let url = FileManager.default.temporaryDirectory

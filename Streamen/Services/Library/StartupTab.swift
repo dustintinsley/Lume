@@ -42,6 +42,17 @@ nonisolated enum StartupTab: String, CaseIterable, Identifiable {
         defaults.string(forKey: storageKey).flatMap(StartupTab.init(rawValue:)) ?? defaultValue
     }
 
+    /// The tab to open on: the Open On choice once the viewer has made one,
+    /// otherwise the first tab in their order (Settings › Library › Tabs).
+    /// A tab that isn't shown falls back in `MainTabView`.
+    @MainActor
+    static func launchTab(defaults: UserDefaults = .standard) -> AppTab {
+        if defaults.string(forKey: storageKey) != nil {
+            return current(in: defaults).appTab
+        }
+        return TabLayoutSettings.storedLandingTab(defaults: defaults)
+    }
+
     /// The next choice, for tvOS's cycling settings row.
     var next: StartupTab {
         let all = Self.allCases

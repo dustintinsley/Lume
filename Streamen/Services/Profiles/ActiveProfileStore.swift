@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// The id of the currently active profile, persisted in `UserDefaults`.
 ///
@@ -9,9 +10,36 @@ import Foundation
 nonisolated enum ActiveProfileStore {
     static let key = "profiles.activeProfileID.v1"
 
+    /// A private active profile for the task tree that binds it, read and
+    /// written in place of `UserDefaults`.
+    ///
+    /// Only tests bind one: Swift Testing runs suites in parallel, and a suite
+    /// that switches the global profile otherwise moves it under every other
+    /// suite whose reconcile or ranking reads it. Never bound in the app.
+    final class Scope: Sendable {
+        fileprivate let value: Mutex<UUID?>
+
+        init(_ initial: UUID? = nil) {
+            value = Mutex(initial)
+        }
+    }
+
+    @TaskLocal static var scope: Scope?
+
     static var current: UUID? {
-        get { current(in: .standard) }
-        set { setCurrent(newValue, in: .standard) }
+        get {
+            if let scope {
+                return scope.value.withLock { $0 }
+            }
+            return current(in: .standard)
+        }
+        set {
+            if let scope {
+                scope.value.withLock { $0 = newValue }
+            } else {
+                setCurrent(newValue, in: .standard)
+            }
+        }
     }
 
     /// The active profile as `defaults` holds it. The sync engine reads it from

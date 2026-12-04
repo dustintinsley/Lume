@@ -155,8 +155,9 @@ nonisolated enum SportsChannelResolver {
     /// isolation; the hub passes the active viewer's restriction so a child
     /// profile never sees a locked category's channel. `picks` is read once, up
     /// front, into a `Sendable` snapshot so no `UserDefaults`-bearing value has
-    /// to cross into the detached task. `cache` is for tests, which need one
-    /// of their own: the shared cache holds a single generation.
+    /// to cross into the detached task. `cache` is the process-wide one; tests
+    /// that assert on caching pass their own, since it holds one generation and
+    /// any other resolve running in parallel replaces it.
     nonisolated static func resolve(
         container: ModelContainer,
         fixtures: [SportsFixture],

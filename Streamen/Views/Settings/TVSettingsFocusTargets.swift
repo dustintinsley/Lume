@@ -25,6 +25,7 @@
         case contentManagement
         case recordingServer
         case audioLanguages, addLanguage
+        case subtitleLanguages, addSubtitleLanguage
         case subtitleStyle, openSubtitles, philipsHue
         case engines
         case engineOptions(PlayerEngineKind)
