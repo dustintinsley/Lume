@@ -1,5 +1,5 @@
 <!--
-Thanks for contributing to Streamen! Please read CONTRIBUTING.md if you haven't yet.
+Thanks for contributing to Streyma! Please read CONTRIBUTING.md if you haven't yet.
 Title: Conventional Commits, e.g. `feat(player): add a sleep timer` or `fix(sync): keep the cursor after a failed pull`.
 Keep the PR to one purpose. Delete the sections and comments that don't apply.
 -->
@@ -24,7 +24,7 @@ Keep the PR to one purpose. Delete the sections and comments that don't apply.
 <!-- Check only what you actually did. For anything unchecked or not applicable, say why on the same line. -->
 
 - [ ] Builds clean:
-- [ ] Tests pass (`StreamenTests`, plus `StreamenUITests` if you touched a flow):
+- [ ] Tests pass (`StreymaTests`, plus `StreymaUITests` if you touched a flow):
 - [ ] Pre-commit hooks pass (SwiftFormat, SwiftLint `--strict`, String Catalog normalization)
 - [ ] Tests added — or skipped:
 - [ ] UI verified on a simulator or device — or n/a:
