@@ -44,7 +44,7 @@
         }
 
         @Test func `a jellyfin token inside its authorization header is registered`() {
-            let value = #"MediaBrowser Client="Streamen", Device="Apple TV", Token="jfTokenABC""#
+            let value = #"MediaBrowser Client="Streyma", Device="Apple TV", Token="jfTokenABC""#
             #expect(secrets("https://jf.example/Videos/1/stream", headers: ["Authorization": value]).contains("jfTokenABC"))
         }
 

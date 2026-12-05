@@ -27,8 +27,8 @@ struct StreymaCloudContainerTests {
         #expect(configuration.cloudKitContainerIdentifier == nil)
 
         let names = entityNames(container)
-        #expect(names.contains("StreymaCloudRecordState"))
-        #expect(names.contains("StreymaCloudSyncMeta"))
+        #expect(names.contains("StreamenCloudRecordState"))
+        #expect(names.contains("StreamenCloudSyncMeta"))
         #expect(names.contains("SyncedPlaylist"))
         #expect(names.contains("SyncedLiveTVPreferences"))
         #expect(!names.contains("SyncedBackendChoice"))
@@ -37,8 +37,8 @@ struct StreymaCloudContainerTests {
     @Test func `the iCloud mirror carries the backend choice and no bookkeeping`() throws {
         let names = try entityNames(makeICloudMirrorTestContainer(extraModels: [SyncedBackendChoice.self]))
         #expect(names.contains("SyncedBackendChoice"))
-        #expect(!names.contains("StreymaCloudRecordState"))
-        #expect(!names.contains("StreymaCloudSyncMeta"))
+        #expect(!names.contains("StreamenCloudRecordState"))
+        #expect(!names.contains("StreamenCloudSyncMeta"))
     }
 
     @Test func `history purge refuses both mirrors`() throws {

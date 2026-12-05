@@ -62,7 +62,7 @@ actor StreymaCloudTransport {
 
     /// The `ModelContext.author` of every transport write, so a history reader
     /// can tell sync writes from the app's own.
-    nonisolated static let contextAuthor = "StreymaCloudTransport"
+    nonisolated static let contextAuthor = "StreamenCloudTransport" // written into SwiftData history; keep it
 
     /// `container` is the Streyma Cloud mirror (`StreymaApp.makeStreymaCloudContainer`),
     /// which carries the bookkeeping models too. `serverURL` is the server
