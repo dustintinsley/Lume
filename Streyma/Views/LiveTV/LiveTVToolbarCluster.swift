@@ -54,7 +54,6 @@ extension View {
         let openMultiView: () -> Void
 
         @State private var store = RecordingServerStore.shared
-        @State private var premium = PremiumManager.shared
         @State private var showingRecordings = false
         @State private var showingPaywall = false
         /// Written only when the width crosses `crampedBelowWidth`, so a live
@@ -202,17 +201,18 @@ extension View {
                     showingPaywall = true
                 }
             } label: {
-                Label("Recordings", systemImage: store.isUnlocked ? "recordingtape" : "crown")
+                Label("Recordings", systemImage: "recordingtape")
             }
         }
 
-        /// `openMultiView` raises Multi-View's paywall without Streyma Pro; the
-        /// crown says so up front, as on the Recordings button.
+        /// `openMultiView` raises Multi-View's paywall without Streyma Pro.
+        /// Both buttons keep their own symbols when locked: two crowns side
+        /// by side looked like duplicate Pro buttons.
         private var multiViewButton: some View {
             Button {
                 openMultiView()
             } label: {
-                Label("Multi-View", systemImage: premium.isPremium ? "rectangle.split.2x2" : "crown")
+                Label("Multi-View", systemImage: "rectangle.split.2x2")
             }
         }
     }
