@@ -71,13 +71,13 @@ enum PremiumFeature: String, CaseIterable, Identifiable {
             LocalizedStringResource(
                 "premium.chromecast.title",
                 defaultValue: "Chromecast",
-                comment: "Streamen Pro feature title: send playback to a Chromecast."
+                comment: "Streyma Pro feature title: send playback to a Chromecast."
             )
         case .hueSync:
             LocalizedStringResource(
                 "premium.hueSync.title",
                 defaultValue: "Philips Hue Sync",
-                comment: "Streamen Pro feature title: Philips Hue lights follow the picture on Apple TV."
+                comment: "Streyma Pro feature title: Philips Hue lights follow the picture on Apple TV."
             )
         }
     }
@@ -93,18 +93,18 @@ enum PremiumFeature: String, CaseIterable, Identifiable {
         case .multiView: "Watch up to four live channels side by side. Each tile can come from a different playlist, which helps if your provider allows only one connection per account."
         case .guidePreview: "Preview the focused channel right in the TV Guide."
         case .sportsHub: "Follow your leagues and teams — fixtures, live scores, standings and one tap to the channel that's carrying the game."
-        case .recordingServer: "Record live TV and schedule shows from the guide on your own StreamenDVR or Dispatcharr server, then watch them on every device."
+        case .recordingServer: "Record live TV and schedule shows from the guide on your own StreymaDVR or Dispatcharr server, then watch them on every device."
         case .chromecast:
             LocalizedStringResource(
                 "premium.chromecast.subtitle",
-                defaultValue: "Send live TV, movies and episodes from your iPhone or iPad to a Chromecast and control them from Streamen.",
-                comment: "Streamen Pro feature description: casting from iPhone or iPad to a Chromecast on the same network."
+                defaultValue: "Send live TV, movies and episodes from your iPhone or iPad to a Chromecast and control them from Streyma.",
+                comment: "Streyma Pro feature description: casting from iPhone or iPad to a Chromecast on the same network."
             )
         case .hueSync:
             LocalizedStringResource(
                 "premium.hueSync.subtitle",
                 defaultValue: "Let the lamps of a Philips Hue entertainment area follow the colors of what you watch on Apple TV.",
-                comment: "Streamen Pro feature description: Hue lights synced to the picture during playback on Apple TV."
+                comment: "Streyma Pro feature description: Hue lights synced to the picture during playback on Apple TV."
             )
         }
     }

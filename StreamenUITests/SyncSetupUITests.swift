@@ -20,22 +20,22 @@ final class SyncSetupUITests: XCTestCase {
 
     func testOffersEveryBackendWithICloudSelected() {
         XCTAssertTrue(app.staticTexts["Sync Your Library"].waitForExistence(timeout: 10))
-        for name in ["iCloud", "Streamen Cloud", "Don’t Sync"] {
+        for name in ["iCloud", "Streyma Cloud", "Don’t Sync"] {
             XCTAssertTrue(option(name).exists, "Sync option \(name) is missing")
         }
         XCTAssertTrue(option("iCloud").isSelected)
-        XCTAssertFalse(option("Streamen Cloud").isSelected)
+        XCTAssertFalse(option("Streyma Cloud").isSelected)
         XCTAssertTrue(app.buttons["Continue"].exists)
     }
 
     func testStreamenCloudOpensItsAccountStepAndBacksOut() {
-        XCTAssertTrue(option("Streamen Cloud").waitForExistence(timeout: 10))
-        option("Streamen Cloud").tap()
-        XCTAssertTrue(option("Streamen Cloud").isSelected)
+        XCTAssertTrue(option("Streyma Cloud").waitForExistence(timeout: 10))
+        option("Streyma Cloud").tap()
+        XCTAssertTrue(option("Streyma Cloud").isSelected)
         app.buttons["Continue"].tap()
 
         for name in ["Create New Account", "Join with a Code", "Restore from Recovery Key"] {
-            XCTAssertTrue(option(name).waitForExistence(timeout: 10), "Streamen Cloud option \(name) is missing")
+            XCTAssertTrue(option(name).waitForExistence(timeout: 10), "Streyma Cloud option \(name) is missing")
         }
         // No other Apple device chose Streamen Cloud in a UI-test run.
         XCTAssertFalse(option("Use Your Existing Account").exists)
@@ -47,8 +47,8 @@ final class SyncSetupUITests: XCTestCase {
     /// Every card on the Streamen Cloud step must take a click: on macOS an empty
     /// bottom inset once swallowed them all.
     func testStreamenCloudStepOptionOpensItsFlow() {
-        XCTAssertTrue(option("Streamen Cloud").waitForExistence(timeout: 10))
-        option("Streamen Cloud").tap()
+        XCTAssertTrue(option("Streyma Cloud").waitForExistence(timeout: 10))
+        option("Streyma Cloud").tap()
         app.buttons["Continue"].tap()
 
         XCTAssertTrue(option("Join with a Code").waitForExistence(timeout: 10))

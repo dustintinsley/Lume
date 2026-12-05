@@ -24,8 +24,8 @@ private extension [Playlist] {
     /// news is that they're locked, not that no more can be added.
     var freePlanFooter: Text {
         count > 1
-            ? Text("Free includes one playlist, the first one added. Upgrade to Streamen Pro to use the others.")
-            : Text("Free includes one playlist. Upgrade to Streamen Pro to add more.")
+            ? Text("Free includes one playlist, the first one added. Upgrade to Streyma Pro to use the others.")
+            : Text("Free includes one playlist. Upgrade to Streyma Pro to add more.")
     }
 }
 

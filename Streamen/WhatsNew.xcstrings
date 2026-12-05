@@ -167,85 +167,85 @@
         }
       }
     },
-    "What’s New in Streamen" : {
+    "What’s New in Streyma" : {
       "comment" : "Headline of the sheet shown once after an update.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ما الجديد في Streamen"
+            "value" : "ما الجديد في Streyma"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neu in Streamen"
+            "value" : "Neu in Streyma"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Novedades de Streamen"
+            "value" : "Novedades de Streyma"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nouveautés de Streamen"
+            "value" : "Nouveautés de Streyma"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Novità di Streamen"
+            "value" : "Novità di Streyma"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamenの新機能"
+            "value" : "Streymaの新機能"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen의 새로운 기능"
+            "value" : "Streyma의 새로운 기능"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nieuw in Streamen"
+            "value" : "Nieuw in Streyma"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Co nowego w Streamen"
+            "value" : "Co nowego w Streyma"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Novidades do Streamen"
+            "value" : "Novidades do Streyma"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Что нового в Streamen"
+            "value" : "Что нового в Streyma"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen’daki Yenilikler"
+            "value" : "Streyma’daki Yenilikler"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen 新功能"
+            "value" : "Streyma 新功能"
           }
         }
       }
@@ -1067,85 +1067,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مرحبًا بك في Streamen"
+            "value" : "مرحبًا بك في Streyma"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Willkommen bei Streamen"
+            "value" : "Willkommen bei Streyma"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welcome to Streamen"
+            "value" : "Welcome to Streyma"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Te damos la bienvenida a Streamen"
+            "value" : "Te damos la bienvenida a Streyma"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bienvenue dans Streamen"
+            "value" : "Bienvenue dans Streyma"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Benvenuto in Streamen"
+            "value" : "Benvenuto in Streyma"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamenへようこそ"
+            "value" : "Streymaへようこそ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen에 오신 것을 환영합니다"
+            "value" : "Streyma에 오신 것을 환영합니다"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welkom bij Streamen"
+            "value" : "Welkom bij Streyma"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Witaj w Streamen"
+            "value" : "Witaj w Streyma"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Boas-vindas ao Streamen"
+            "value" : "Boas-vindas ao Streyma"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добро пожаловать в Streamen"
+            "value" : "Добро пожаловать в Streyma"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen’a Hoş Geldiniz"
+            "value" : "Streyma’ya Hoş Geldiniz"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "欢迎使用 Streamen"
+            "value" : "欢迎使用 Streyma"
           }
         }
       }
@@ -1697,85 +1697,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen يتحدث الآن الفرنسية والإسبانية والإيطالية والبرتغالية واليابانية والكورية والصينية."
+            "value" : "Streyma يتحدث الآن الفرنسية والإسبانية والإيطالية والبرتغالية واليابانية والكورية والصينية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen gibt es jetzt auf Französisch, Spanisch, Italienisch, Portugiesisch, Japanisch, Koreanisch und Chinesisch."
+            "value" : "Streyma gibt es jetzt auf Französisch, Spanisch, Italienisch, Portugiesisch, Japanisch, Koreanisch und Chinesisch."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen now speaks French, Spanish, Italian, Portuguese, Japanese, Korean and Chinese."
+            "value" : "Streyma now speaks French, Spanish, Italian, Portuguese, Japanese, Korean and Chinese."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen ya está disponible en francés, español, italiano, portugués, japonés, coreano y chino."
+            "value" : "Streyma ya está disponible en francés, español, italiano, portugués, japonés, coreano y chino."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen est désormais disponible en français, espagnol, italien, portugais, japonais, coréen et chinois."
+            "value" : "Streyma est désormais disponible en français, espagnol, italien, portugais, japonais, coréen et chinois."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen è ora disponibile in francese, spagnolo, italiano, portoghese, giapponese, coreano e cinese."
+            "value" : "Streyma è ora disponibile in francese, spagnolo, italiano, portoghese, giapponese, coreano e cinese."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamenがフランス語、スペイン語、イタリア語、ポルトガル語、日本語、韓国語、中国語に対応しました。"
+            "value" : "Streymaがフランス語、スペイン語、イタリア語、ポルトガル語、日本語、韓国語、中国語に対応しました。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen을 이제 프랑스어, 스페인어, 이탈리아어, 포르투갈어, 일본어, 한국어, 중국어로 사용할 수 있습니다."
+            "value" : "Streyma를 이제 프랑스어, 스페인어, 이탈리아어, 포르투갈어, 일본어, 한국어, 중국어로 사용할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen spreekt nu Frans, Spaans, Italiaans, Portugees, Japans, Koreaans en Chinees."
+            "value" : "Streyma spreekt nu Frans, Spaans, Italiaans, Portugees, Japans, Koreaans en Chinees."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen mówi teraz po francusku, hiszpańsku, włosku, portugalsku, japońsku, koreańsku i chińsku."
+            "value" : "Streyma mówi teraz po francusku, hiszpańsku, włosku, portugalsku, japońsku, koreańsku i chińsku."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Streamen agora fala francês, espanhol, italiano, português, japonês, coreano e chinês."
+            "value" : "O Streyma agora fala francês, espanhol, italiano, português, japonês, coreano e chinês."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen теперь говорит по-французски, по-испански, по-итальянски, по-португальски, по-японски, по-корейски и по-китайски."
+            "value" : "Streyma теперь говорит по-французски, по-испански, по-итальянски, по-португальски, по-японски, по-корейски и по-китайски."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen artık Fransızca, İspanyolca, İtalyanca, Portekizce, Japonca, Korece ve Çince konuşuyor."
+            "value" : "Streyma artık Fransızca, İspanyolca, İtalyanca, Portekizce, Japonca, Korece ve Çince konuşuyor."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen 现已支持法语、西班牙语、意大利语、葡萄牙语、日语、韩语和中文。"
+            "value" : "Streyma 现已支持法语、西班牙语、意大利语、葡萄牙语、日语、韩语和中文。"
           }
         }
       }
@@ -4577,85 +4577,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أصبح Streamen Pro اشتراكًا شهريًا يمكنك إدارته أو إلغاؤه في الإعدادات. عمليات الشراء مدى الحياة تبقى كما هي."
+            "value" : "أصبح Streyma Pro اشتراكًا شهريًا يمكنك إدارته أو إلغاؤه في الإعدادات. عمليات الشراء مدى الحياة تبقى كما هي."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro ist jetzt ein Monatsabo, das du in den Einstellungen verwalten oder kündigen kannst. Lebenslange Freischaltungen bleiben, wie sie sind."
+            "value" : "Streyma Pro ist jetzt ein Monatsabo, das du in den Einstellungen verwalten oder kündigen kannst. Lebenslange Freischaltungen bleiben, wie sie sind."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro is now a monthly subscription you can manage or cancel in Settings. Lifetime unlocks stay as they are."
+            "value" : "Streyma Pro is now a monthly subscription you can manage or cancel in Settings. Lifetime unlocks stay as they are."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro es ahora una suscripción mensual que puedes gestionar o cancelar en Ajustes. Las compras de por vida no cambian."
+            "value" : "Streyma Pro es ahora una suscripción mensual que puedes gestionar o cancelar en Ajustes. Las compras de por vida no cambian."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro devient un abonnement mensuel que vous pouvez gérer ou résilier dans Réglages. Les achats à vie restent inchangés."
+            "value" : "Streyma Pro devient un abonnement mensuel que vous pouvez gérer ou résilier dans Réglages. Les achats à vie restent inchangés."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro è ora un abbonamento mensile che puoi gestire o annullare in Impostazioni. Gli sblocchi a vita restano invariati."
+            "value" : "Streyma Pro è ora un abbonamento mensile che puoi gestire o annullare in Impostazioni. Gli sblocchi a vita restano invariati."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Proが月額サブスクリプションになり、設定で管理・解約できます。買い切りで購入済みの方はそのままご利用いただけます。"
+            "value" : "Streyma Proが月額サブスクリプションになり、設定で管理・解約できます。買い切りで購入済みの方はそのままご利用いただけます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro가 이제 설정에서 관리하거나 취소할 수 있는 월간 구독입니다. 평생 이용권은 그대로 유지됩니다."
+            "value" : "Streyma Pro가 이제 설정에서 관리하거나 취소할 수 있는 월간 구독입니다. 평생 이용권은 그대로 유지됩니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro is nu een maandabonnement dat je in Instellingen kunt beheren of opzeggen. Levenslange ontgrendelingen blijven zoals ze zijn."
+            "value" : "Streyma Pro is nu een maandabonnement dat je in Instellingen kunt beheren of opzeggen. Levenslange ontgrendelingen blijven zoals ze zijn."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro to teraz miesięczna subskrypcja, którą można zarządzać lub anulować w Ustawieniach. Dożywotnie odblokowania pozostają bez zmian."
+            "value" : "Streyma Pro to teraz miesięczna subskrypcja, którą można zarządzać lub anulować w Ustawieniach. Dożywotnie odblokowania pozostają bez zmian."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Streamen Pro agora é uma assinatura mensal que você pode gerenciar ou cancelar nos Ajustes. Desbloqueios vitalícios continuam como estão."
+            "value" : "O Streyma Pro agora é uma assinatura mensal que você pode gerenciar ou cancelar nos Ajustes. Desbloqueios vitalícios continuam como estão."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro теперь ежемесячная подписка, которой можно управлять или отменить в Настройках. Пожизненные покупки остаются в силе."
+            "value" : "Streyma Pro теперь ежемесячная подписка, которой можно управлять или отменить в Настройках. Пожизненные покупки остаются в силе."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro artık Ayarlar’dan yönetebileceğiniz veya iptal edebileceğiniz aylık bir abonelik. Ömür boyu kilit açmalar olduğu gibi kalıyor."
+            "value" : "Streyma Pro artık Ayarlar’dan yönetebileceğiniz veya iptal edebileceğiniz aylık bir abonelik. Ömür boyu kilit açmalar olduğu gibi kalıyor."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro 现为月度订阅，可在“设置”中管理或取消。终身解锁保持不变。"
+            "value" : "Streyma Pro 现为月度订阅，可在“设置”中管理或取消。终身解锁保持不变。"
           }
         }
       }
@@ -4667,85 +4667,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro شهريًا"
+            "value" : "Streyma Pro شهريًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro monatlich"
+            "value" : "Streyma Pro monatlich"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monthly Streamen Pro"
+            "value" : "Monthly Streyma Pro"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro mensual"
+            "value" : "Streyma Pro mensual"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro au mois"
+            "value" : "Streyma Pro au mois"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro mensile"
+            "value" : "Streyma Pro mensile"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Proの月額プラン"
+            "value" : "Streyma Proの月額プラン"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "월간 Streamen Pro"
+            "value" : "월간 Streyma Pro"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro per maand"
+            "value" : "Streyma Pro per maand"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro co miesiąc"
+            "value" : "Streyma Pro co miesiąc"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro mensal"
+            "value" : "Streyma Pro mensal"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro помесячно"
+            "value" : "Streyma Pro помесячно"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aylık Streamen Pro"
+            "value" : "Aylık Streyma Pro"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Pro 月度订阅"
+            "value" : "Streyma Pro 月度订阅"
           }
         }
       }
@@ -6557,85 +6557,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يختار Streamen مسار الصوت بلغتك المفضلة."
+            "value" : "يختار Streyma مسار الصوت بلغتك المفضلة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen wählt die Tonspur in deiner bevorzugten Sprache."
+            "value" : "Streyma wählt die Tonspur in deiner bevorzugten Sprache."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen picks the audio track in your preferred language."
+            "value" : "Streyma picks the audio track in your preferred language."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen elige la pista de audio en tu idioma preferido."
+            "value" : "Streyma elige la pista de audio en tu idioma preferido."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen choisit la piste audio dans votre langue préférée."
+            "value" : "Streyma choisit la piste audio dans votre langue préférée."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen sceglie la traccia audio nella tua lingua preferita."
+            "value" : "Streyma sceglie la traccia audio nella tua lingua preferita."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamenが優先言語の音声トラックを選びます。"
+            "value" : "Streymaが優先言語の音声トラックを選びます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen이 선호하는 언어의 오디오 트랙을 선택합니다."
+            "value" : "Streyma가 선호하는 언어의 오디오 트랙을 선택합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen kiest het audiospoor in je voorkeurstaal."
+            "value" : "Streyma kiest het audiospoor in je voorkeurstaal."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen wybiera ścieżkę dźwiękową w preferowanym języku."
+            "value" : "Streyma wybiera ścieżkę dźwiękową w preferowanym języku."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Streamen escolhe a faixa de áudio no seu idioma preferido."
+            "value" : "O Streyma escolhe a faixa de áudio no seu idioma preferido."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen выбирает аудиодорожку на предпочитаемом вами языке."
+            "value" : "Streyma выбирает аудиодорожку на предпочитаемом вами языке."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen, tercih ettiğiniz dildeki ses parçasını seçer."
+            "value" : "Streyma, tercih ettiğiniz dildeki ses parçasını seçer."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen 会选择你偏好语言的音轨。"
+            "value" : "Streyma 会选择你偏好语言的音轨。"
           }
         }
       }
@@ -8267,85 +8267,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مع عدة قوائم تشغيل، ينتظر Streamen القائمة التي تشاهدها فقط."
+            "value" : "مع عدة قوائم تشغيل، ينتظر Streyma القائمة التي تشاهدها فقط."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bei mehreren Playlists wartet Streamen nur auf die, die du gerade schaust."
+            "value" : "Bei mehreren Playlists wartet Streyma nur auf die, die du gerade schaust."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "With several playlists, Streamen waits only for the one you’re watching."
+            "value" : "With several playlists, Streyma waits only for the one you’re watching."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con varias listas, Streamen solo espera a la que estás viendo."
+            "value" : "Con varias listas, Streyma solo espera a la que estás viendo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avec plusieurs playlists, Streamen n’attend que celle que vous regardez."
+            "value" : "Avec plusieurs playlists, Streyma n’attend que celle que vous regardez."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con più playlist, Streamen aspetta solo quella che stai guardando."
+            "value" : "Con più playlist, Streyma aspetta solo quella che stai guardando."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "複数のプレイリストがある場合、Streamenは視聴中のプレイリストだけを待ちます。"
+            "value" : "複数のプレイリストがある場合、Streymaは視聴中のプレイリストだけを待ちます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "재생목록이 여러 개라도 Streamen은 시청 중인 재생목록만 기다립니다."
+            "value" : "재생목록이 여러 개라도 Streyma는 시청 중인 재생목록만 기다립니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Met meerdere playlists wacht Streamen alleen op de lijst waarnaar je kijkt."
+            "value" : "Met meerdere playlists wacht Streyma alleen op de lijst waarnaar je kijkt."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przy kilku playlistach Streamen czeka tylko na tę, którą oglądasz."
+            "value" : "Przy kilku playlistach Streyma czeka tylko na tę, którą oglądasz."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Com várias playlists, o Streamen espera só pela que você está assistindo."
+            "value" : "Com várias playlists, o Streyma espera só pela que você está assistindo."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если плейлистов несколько, Streamen ждет только тот, который вы смотрите."
+            "value" : "Если плейлистов несколько, Streyma ждет только тот, который вы смотрите."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Birden fazla oynatma listesi varken Streamen yalnızca izlediğiniz listeyi bekler."
+            "value" : "Birden fazla oynatma listesi varken Streyma yalnızca izlediğiniz listeyi bekler."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "有多个播放列表时，Streamen 只等待你正在观看的那个。"
+            "value" : "有多个播放列表时，Streyma 只等待你正在观看的那个。"
           }
         }
       }
@@ -8627,85 +8627,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يعد Streamen يُغلق في الخلفية."
+            "value" : "لم يعد Streyma يُغلق في الخلفية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen wird im Hintergrund nicht mehr beendet."
+            "value" : "Streyma wird im Hintergrund nicht mehr beendet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen no longer gets closed in the background."
+            "value" : "Streyma no longer gets closed in the background."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen ya no se cierra en segundo plano."
+            "value" : "Streyma ya no se cierra en segundo plano."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen n’est plus fermé en arrière-plan."
+            "value" : "Streyma n’est plus fermé en arrière-plan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen non viene più chiusa in background."
+            "value" : "Streyma non viene più chiusa in background."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamenがバックグラウンドで終了しなくなりました。"
+            "value" : "Streymaがバックグラウンドで終了しなくなりました。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen이 더 이상 백그라운드에서 종료되지 않습니다."
+            "value" : "Streyma가 더 이상 백그라운드에서 종료되지 않습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen wordt niet meer op de achtergrond afgesloten."
+            "value" : "Streyma wordt niet meer op de achtergrond afgesloten."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen nie jest już zamykane w tle."
+            "value" : "Streyma nie jest już zamykane w tle."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Streamen não é mais fechado em segundo plano."
+            "value" : "O Streyma não é mais fechado em segundo plano."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen больше не закрывается в фоне."
+            "value" : "Streyma больше не закрывается в фоне."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen artık arka planda kapatılmıyor."
+            "value" : "Streyma artık arka planda kapatılmıyor."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen 在后台不再被关闭。"
+            "value" : "Streyma 在后台不再被关闭。"
           }
         }
       }
@@ -8717,85 +8717,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "التحديث يتخطى ما لم يتغير، ويبقى Streamen سريع الاستجابة أثناء المزامنة."
+            "value" : "التحديث يتخطى ما لم يتغير، ويبقى Streyma سريع الاستجابة أثناء المزامنة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktualisierungen überspringen Unverändertes, und Streamen reagiert auch während der Synchronisierung flüssig."
+            "value" : "Aktualisierungen überspringen Unverändertes, und Streyma reagiert auch während der Synchronisierung flüssig."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refreshes skip what hasn’t changed, and Streamen stays responsive while it syncs."
+            "value" : "Refreshes skip what hasn’t changed, and Streyma stays responsive while it syncs."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las actualizaciones omiten lo que no ha cambiado y Streamen sigue respondiendo mientras sincroniza."
+            "value" : "Las actualizaciones omiten lo que no ha cambiado y Streyma sigue respondiendo mientras sincroniza."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les actualisations ignorent ce qui n’a pas changé, et Streamen reste réactif pendant la synchro."
+            "value" : "Les actualisations ignorent ce qui n’a pas changé, et Streyma reste réactif pendant la synchro."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gli aggiornamenti saltano ciò che non è cambiato e Streamen resta reattivo durante la sincronizzazione."
+            "value" : "Gli aggiornamenti saltano ciò che non è cambiato e Streyma resta reattivo durante la sincronizzazione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "更新時は変更のない部分をスキップし、同期中もStreamenがスムーズに動作します。"
+            "value" : "更新時は変更のない部分をスキップし、同期中もStreymaがスムーズに動作します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "새로 고칠 때 바뀌지 않은 항목은 건너뛰고, 동기화 중에도 Streamen이 빠르게 반응합니다."
+            "value" : "새로 고칠 때 바뀌지 않은 항목은 건너뛰고, 동기화 중에도 Streyma가 빠르게 반응합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bij het vernieuwen wordt overgeslagen wat niet is veranderd, en Streamen blijft vlot tijdens het synchroniseren."
+            "value" : "Bij het vernieuwen wordt overgeslagen wat niet is veranderd, en Streyma blijft vlot tijdens het synchroniseren."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odświeżanie pomija to, co się nie zmieniło, a Streamen działa płynnie podczas synchronizacji."
+            "value" : "Odświeżanie pomija to, co się nie zmieniło, a Streyma działa płynnie podczas synchronizacji."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As atualizações pulam o que não mudou, e o Streamen continua ágil durante a sincronização."
+            "value" : "As atualizações pulam o que não mudou, e o Streyma continua ágil durante a sincronização."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При обновлении пропускается то, что не изменилось, а Streamen не тормозит во время синхронизации."
+            "value" : "При обновлении пропускается то, что не изменилось, а Streyma не тормозит во время синхронизации."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yenilemeler değişmeyenleri atlar ve Streamen eşzamanlama sırasında hızlı yanıt vermeye devam eder."
+            "value" : "Yenilemeler değişmeyenleri atlar ve Streyma eşzamanlama sırasında hızlı yanıt vermeye devam eder."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "刷新时会跳过未更改的内容，同步期间 Streamen 依然反应灵敏。"
+            "value" : "刷新时会跳过未更改的内容，同步期间 Streyma 依然反应灵敏。"
           }
         }
       }
@@ -12227,85 +12227,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen يتحدث العربية الآن، بتخطيط من اليمين إلى اليسار."
+            "value" : "Streyma يتحدث العربية الآن، بتخطيط من اليمين إلى اليسار."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen spricht jetzt Arabisch, mit einem Layout von rechts nach links."
+            "value" : "Streyma spricht jetzt Arabisch, mit einem Layout von rechts nach links."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen now speaks Arabic, with a right-to-left layout."
+            "value" : "Streyma now speaks Arabic, with a right-to-left layout."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen ahora habla árabe, con un diseño de derecha a izquierda."
+            "value" : "Streyma ahora habla árabe, con un diseño de derecha a izquierda."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen parle désormais arabe, avec une mise en page de droite à gauche."
+            "value" : "Streyma parle désormais arabe, avec une mise en page de droite à gauche."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen ora parla arabo, con un layout da destra a sinistra."
+            "value" : "Streyma ora parla arabo, con un layout da destra a sinistra."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamenがアラビア語に対応し、右から左へのレイアウトで表示されます。"
+            "value" : "Streymaがアラビア語に対応し、右から左へのレイアウトで表示されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이제 Streamen을 오른쪽에서 왼쪽으로 쓰는 레이아웃과 함께 아랍어로 사용할 수 있습니다."
+            "value" : "이제 Streyma를 오른쪽에서 왼쪽으로 쓰는 레이아웃과 함께 아랍어로 사용할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen spreekt nu Arabisch, met een indeling van rechts naar links."
+            "value" : "Streyma spreekt nu Arabisch, met een indeling van rechts naar links."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen mówi teraz po arabsku, z układem od prawej do lewej."
+            "value" : "Streyma mówi teraz po arabsku, z układem od prawej do lewej."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Streamen agora fala árabe, com layout da direita para a esquerda."
+            "value" : "O Streyma agora fala árabe, com layout da direita para a esquerda."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen теперь говорит по-арабски, с интерфейсом справа налево."
+            "value" : "Streyma теперь говорит по-арабски, с интерфейсом справа налево."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen artık sağdan sola düzeniyle Arapça konuşuyor."
+            "value" : "Streyma artık sağdan sola düzeniyle Arapça konuşuyor."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen 现已支持阿拉伯语，并采用从右到左的布局。"
+            "value" : "Streyma 现已支持阿拉伯语，并采用从右到左的布局。"
           }
         }
       }
@@ -13847,85 +13847,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختر iCloud أو Streamen Cloud أو بدون مزامنة عند إعداد Streamen."
+            "value" : "اختر iCloud أو Streyma Cloud أو بدون مزامنة عند إعداد Streyma."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle beim Einrichten von Streamen iCloud, Streamen Cloud oder keine Synchronisierung."
+            "value" : "Wähle beim Einrichten von Streyma iCloud, Streyma Cloud oder keine Synchronisierung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pick iCloud, Streamen Cloud or no sync when you set up Streamen."
+            "value" : "Pick iCloud, Streyma Cloud or no sync when you set up Streyma."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige iCloud, Streamen Cloud o ninguna sincronización al configurar Streamen."
+            "value" : "Elige iCloud, Streyma Cloud o ninguna sincronización al configurar Streyma."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez iCloud, Streamen Cloud ou aucune synchro lors de la configuration de Streamen."
+            "value" : "Choisissez iCloud, Streyma Cloud ou aucune synchro lors de la configuration de Streyma."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegli iCloud, Streamen Cloud o nessuna sincronizzazione quando configuri Streamen."
+            "value" : "Scegli iCloud, Streyma Cloud o nessuna sincronizzazione quando configuri Streyma."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamenの設定時に、iCloud、Streamen Cloud、同期なしから選べます。"
+            "value" : "Streymaの設定時に、iCloud、Streyma Cloud、同期なしから選べます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen을 설정할 때 iCloud, Streamen Cloud 또는 동기화 안 함을 선택하세요."
+            "value" : "Streyma를 설정할 때 iCloud, Streyma Cloud 또는 동기화 안 함을 선택하세요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kies iCloud, Streamen Cloud of geen synchronisatie als je Streamen instelt."
+            "value" : "Kies iCloud, Streyma Cloud of geen synchronisatie als je Streyma instelt."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podczas konfiguracji Streamen wybierz iCloud, Streamen Cloud lub brak synchronizacji."
+            "value" : "Podczas konfiguracji Streyma wybierz iCloud, Streyma Cloud lub brak synchronizacji."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolha iCloud, Streamen Cloud ou nenhuma sincronização ao configurar o Streamen."
+            "value" : "Escolha iCloud, Streyma Cloud ou nenhuma sincronização ao configurar o Streyma."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При настройке Streamen выберите iCloud, Streamen Cloud или работу без синхронизации."
+            "value" : "При настройке Streyma выберите iCloud, Streyma Cloud или работу без синхронизации."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen’u kurarken iCloud’u, Streamen Cloud’u veya eşzamanlamamayı seçin."
+            "value" : "Streyma’yı kurarken iCloud’u, Streyma Cloud’u veya eşzamanlamamayı seçin."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设置 Streamen 时，可选择 iCloud、Streamen Cloud 或不同步。"
+            "value" : "设置 Streyma 时，可选择 iCloud、Streyma Cloud 或不同步。"
           }
         }
       }
@@ -14027,85 +14027,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "طريقة خاصة للمزامنة إلى جانب iCloud، تعمل أيضًا مع Streamen على Android."
+            "value" : "طريقة خاصة للمزامنة إلى جانب iCloud، تعمل أيضًا مع Streyma على Android."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine private Art zu synchronisieren neben iCloud, die auch mit Streamen auf Android funktioniert."
+            "value" : "Eine private Art zu synchronisieren neben iCloud, die auch mit Streyma auf Android funktioniert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A private way to sync next to iCloud, which also works with Streamen on Android."
+            "value" : "A private way to sync next to iCloud, which also works with Streyma on Android."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una forma privada de sincronizar junto a iCloud, que también funciona con Streamen en Android."
+            "value" : "Una forma privada de sincronizar junto a iCloud, que también funciona con Streyma en Android."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une synchronisation privée en plus d’iCloud, qui fonctionne aussi avec Streamen sur Android."
+            "value" : "Une synchronisation privée en plus d’iCloud, qui fonctionne aussi avec Streyma sur Android."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un modo privato di sincronizzare accanto a iCloud, che funziona anche con Streamen su Android."
+            "value" : "Un modo privato di sincronizzare accanto a iCloud, che funziona anche con Streyma su Android."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloudと並ぶプライベートな同期方法で、Android版Streamenでも使えます。"
+            "value" : "iCloudと並ぶプライベートな同期方法で、Android版Streymaでも使えます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud 외에 프라이버시를 지키는 또 다른 동기화 방법으로, Android용 Streamen에서도 사용할 수 있습니다."
+            "value" : "iCloud 외에 프라이버시를 지키는 또 다른 동기화 방법으로, Android용 Streyma에서도 사용할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een privémanier om te synchroniseren naast iCloud, die ook werkt met Streamen op Android."
+            "value" : "Een privémanier om te synchroniseren naast iCloud, die ook werkt met Streyma op Android."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prywatny sposób synchronizacji obok iCloud, który działa też z Streamen na Androidzie."
+            "value" : "Prywatny sposób synchronizacji obok iCloud, który działa też z Streyma na Androidzie."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uma forma privada de sincronizar além do iCloud, que também funciona com o Streamen no Android."
+            "value" : "Uma forma privada de sincronizar além do iCloud, que também funciona com o Streyma no Android."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приватная синхронизация в дополнение к iCloud, которая работает и с Streamen на Android."
+            "value" : "Приватная синхронизация в дополнение к iCloud, которая работает и с Streyma на Android."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud’un yanında, Android’deki Streamen ile de çalışan gizli bir eşzamanlama yolu."
+            "value" : "iCloud’un yanında, Android’deki Streyma ile de çalışan gizli bir eşzamanlama yolu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud 之外的另一种私密同步方式，也适用于 Android 版 Streamen。"
+            "value" : "iCloud 之外的另一种私密同步方式，也适用于 Android 版 Streyma。"
           }
         }
       }
@@ -14117,85 +14117,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen Cloud"
+            "value" : "Streyma Cloud"
           }
         }
       }
@@ -15737,37 +15737,37 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "شاهد ما يُعرض الآن فورًا. إذا كنت قد اخترت تخطيط القائمة من قبل، فسيحتفظ به Streamen."
+            "value" : "شاهد ما يُعرض الآن فورًا. إذا كنت قد اخترت تخطيط القائمة من قبل، فسيحتفظ به Streyma."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sieh sofort, was läuft. Wenn du zuvor das Listenlayout gewählt hast, behält Streamen es bei."
+            "value" : "Sieh sofort, was läuft. Wenn du zuvor das Listenlayout gewählt hast, behält Streyma es bei."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See what’s on right away. If you chose the list layout before, Streamen keeps it."
+            "value" : "See what’s on right away. If you chose the list layout before, Streyma keeps it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consulta al instante qué están emitiendo. Si antes elegiste la vista de lista, Streamen la conserva."
+            "value" : "Consulta al instante qué están emitiendo. Si antes elegiste la vista de lista, Streyma la conserva."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voyez tout de suite ce qui passe. Si vous aviez choisi la présentation en liste, Streamen la conserve."
+            "value" : "Voyez tout de suite ce qui passe. Si vous aviez choisi la présentation en liste, Streyma la conserve."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vedi subito cosa c’è in onda. Se avevi scelto il layout a elenco, Streamen lo mantiene."
+            "value" : "Vedi subito cosa c’è in onda. Se avevi scelto il layout a elenco, Streyma lo mantiene."
           }
         },
         "ja" : {
@@ -15785,37 +15785,37 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zie meteen wat er te zien is. Als je eerder de lijstweergave koos, behoudt Streamen die."
+            "value" : "Zie meteen wat er te zien is. Als je eerder de lijstweergave koos, behoudt Streyma die."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Od razu zobacz, co jest nadawane. Jeśli wcześniej wybrano układ listy, Streamen go zachowa."
+            "value" : "Od razu zobacz, co jest nadawane. Jeśli wcześniej wybrano układ listy, Streyma go zachowa."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Veja na hora o que está passando. Se você já tinha escolhido o layout de lista, o Streamen o mantém."
+            "value" : "Veja na hora o que está passando. Se você já tinha escolhido o layout de lista, o Streyma o mantém."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сразу видно, что идёт в эфире. Если вы раньше выбрали вид списка, Streamen его сохранит."
+            "value" : "Сразу видно, что идёт в эфире. Если вы раньше выбрали вид списка, Streyma его сохранит."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yayında ne olduğunu hemen görün. Daha önce liste düzenini seçtiyseniz Streamen bunu korur."
+            "value" : "Yayında ne olduğunu hemen görün. Daha önce liste düzenini seçtiyseniz Streyma bunu korur."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "立即查看正在播出的节目。如果你之前选择了列表布局，Streamen 会保留它。"
+            "value" : "立即查看正在播出的节目。如果你之前选择了列表布局，Streyma 会保留它。"
           }
         }
       }
@@ -15917,85 +15917,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen متوفر الآن بالهولندية والبولندية والروسية والتركية."
+            "value" : "Streyma متوفر الآن بالهولندية والبولندية والروسية والتركية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen gibt es jetzt auf Niederländisch, Polnisch, Russisch und Türkisch."
+            "value" : "Streyma gibt es jetzt auf Niederländisch, Polnisch, Russisch und Türkisch."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen is now available in Dutch, Polish, Russian and Turkish."
+            "value" : "Streyma is now available in Dutch, Polish, Russian and Turkish."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen ya está disponible en neerlandés, polaco, ruso y turco."
+            "value" : "Streyma ya está disponible en neerlandés, polaco, ruso y turco."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen est désormais disponible en néerlandais, polonais, russe et turc."
+            "value" : "Streyma est désormais disponible en néerlandais, polonais, russe et turc."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen è ora disponibile in olandese, polacco, russo e turco."
+            "value" : "Streyma è ora disponibile in olandese, polacco, russo e turco."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamenがオランダ語、ポーランド語、ロシア語、トルコ語に対応しました。"
+            "value" : "Streymaがオランダ語、ポーランド語、ロシア語、トルコ語に対応しました。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen을 이제 네덜란드어, 폴란드어, 러시아어, 터키어로 사용할 수 있습니다."
+            "value" : "Streyma를 이제 네덜란드어, 폴란드어, 러시아어, 터키어로 사용할 수 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen is nu beschikbaar in het Nederlands, Pools, Russisch en Turks."
+            "value" : "Streyma is nu beschikbaar in het Nederlands, Pools, Russisch en Turks."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen jest teraz dostępne po niderlandzku, polsku, rosyjsku i turecku."
+            "value" : "Streyma jest teraz dostępne po niderlandzku, polsku, rosyjsku i turecku."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Streamen agora está disponível em holandês, polonês, russo e turco."
+            "value" : "O Streyma agora está disponível em holandês, polonês, russo e turco."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen теперь доступен на нидерландском, польском, русском и турецком языках."
+            "value" : "Streyma теперь доступен на нидерландском, польском, русском и турецком языках."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen artık Felemenkçe, Lehçe, Rusça ve Türkçe olarak kullanılabilir."
+            "value" : "Streyma artık Felemenkçe, Lehçe, Rusça ve Türkçe olarak kullanılabilir."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen 现已支持荷兰语、波兰语、俄语和土耳其语。"
+            "value" : "Streyma 现已支持荷兰语、波兰语、俄语和土耳其语。"
           }
         }
       }
@@ -16817,85 +16817,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يمكن لـ Streamen تشغيل الترجمات باللغات التي تختارها عندما يتوفر البث عليها. تجد ذلك في الإعدادات › المشغّل."
+            "value" : "يمكن لـ Streyma تشغيل الترجمات باللغات التي تختارها عندما يتوفر البث عليها. تجد ذلك في الإعدادات › المشغّل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen kann Untertitel in den Sprachen deiner Wahl einschalten, wenn ein Stream sie hat. Zu finden unter Einstellungen › Player."
+            "value" : "Streyma kann Untertitel in den Sprachen deiner Wahl einschalten, wenn ein Stream sie hat. Zu finden unter Einstellungen › Player."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen can turn on subtitles in the languages you choose when a stream has them. Find it in Settings › Player."
+            "value" : "Streyma can turn on subtitles in the languages you choose when a stream has them. Find it in Settings › Player."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen puede activar subtítulos en los idiomas que elijas cuando una emisión los tiene. Está en Ajustes › Reproductor."
+            "value" : "Streyma puede activar subtítulos en los idiomas que elijas cuando una emisión los tiene. Está en Ajustes › Reproductor."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen peut activer les sous-titres dans les langues de votre choix quand un flux en propose. Rendez-vous dans Réglages › Lecteur."
+            "value" : "Streyma peut activer les sous-titres dans les langues de votre choix quand un flux en propose. Rendez-vous dans Réglages › Lecteur."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen può attivare i sottotitoli nelle lingue che scegli quando uno stream li offre. Trovi tutto in Impostazioni › Lettore."
+            "value" : "Streyma può attivare i sottotitoli nelle lingue che scegli quando uno stream li offre. Trovi tutto in Impostazioni › Lettore."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ストリームに字幕があれば、選んだ言語の字幕をStreamenが自動でオンにします。設定 › プレーヤーから設定できます。"
+            "value" : "ストリームに字幕があれば、選んだ言語の字幕をStreymaが自動でオンにします。設定 › プレーヤーから設定できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "스트림에 자막이 있으면 Streamen이 선택한 언어의 자막을 켜 줍니다. 설정 › 플레이어에서 찾아보세요."
+            "value" : "스트림에 자막이 있으면 Streyma가 선택한 언어의 자막을 켜 줍니다. 설정 › 플레이어에서 찾아보세요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen kan ondertiteling aanzetten in de talen die je kiest als een stream die heeft. Je vindt het in Instellingen › Speler."
+            "value" : "Streyma kan ondertiteling aanzetten in de talen die je kiest als een stream die heeft. Je vindt het in Instellingen › Speler."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen może włączać napisy w wybranych przez Ciebie językach, gdy strumień je zawiera. Znajdziesz to w Ustawienia › Odtwarzacz."
+            "value" : "Streyma może włączać napisy w wybranych przez Ciebie językach, gdy strumień je zawiera. Znajdziesz to w Ustawienia › Odtwarzacz."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Streamen pode ativar legendas nos idiomas que escolher quando uma transmissão as tiver. Encontra isto em Ajustes › Player."
+            "value" : "O Streyma pode ativar legendas nos idiomas que escolher quando uma transmissão as tiver. Encontra isto em Ajustes › Player."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen может включать субтитры на выбранных вами языках, если они есть в потоке. Ищите в разделе «Настройки» › «Плеер»."
+            "value" : "Streyma может включать субтитры на выбранных вами языках, если они есть в потоке. Ищите в разделе «Настройки» › «Плеер»."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Streamen, bir yayında varsa seçtiğiniz dillerde altyazıları açabilir. Ayarlar › Oynatıcı’da bulabilirsiniz."
+            "value" : "Streyma, bir yayında varsa seçtiğiniz dillerde altyazıları açabilir. Ayarlar › Oynatıcı’da bulabilirsiniz."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "当串流提供字幕时，Streamen 可以自动打开你所选语言的字幕。可在“设置 › 播放器”中找到。"
+            "value" : "当串流提供字幕时，Streyma 可以自动打开你所选语言的字幕。可在“设置 › 播放器”中找到。"
           }
         }
       }

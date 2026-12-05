@@ -28,7 +28,7 @@ nonisolated enum RecordingActionError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .premiumRequired:
-            String(localized: "Recording requires Streamen Pro.")
+            String(localized: "Recording requires Streyma Pro.")
         case .notPaired:
             String(localized: "Pair a recording server in Settings to record live TV.")
         case .unsupportedSource:
@@ -40,7 +40,7 @@ nonisolated enum RecordingActionError: LocalizedError, Equatable {
         case .programmeNotUpcoming:
             String(localized: "This program has already started.")
         case .streamUnavailable:
-            String(localized: "Streamen couldn't get a stream address for this channel.")
+            String(localized: "Streyma couldn't get a stream address for this channel.")
         case let .server(error):
             error.errorDescription
         }

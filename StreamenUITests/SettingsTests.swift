@@ -76,7 +76,7 @@ final class SettingsTests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(syncRow), "Sync row never appeared")
         syncRow.tap()
         XCTAssertTrue(app.navigationBars["Sync"].waitForExistence(timeout: 10), "Settings › Sync did not open")
-        for choice in ["iCloud", "Streamen Cloud", "Off"] {
+        for choice in ["iCloud", "Streyma Cloud", "Off"] {
             XCTAssertTrue(
                 app.collectionViews.buttons[choice].waitForExistence(timeout: 10),
                 "Sync choice \(choice) is missing"

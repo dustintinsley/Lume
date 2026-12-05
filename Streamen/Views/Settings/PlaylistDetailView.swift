@@ -74,7 +74,7 @@ struct PlaylistDetailView: View {
         isLocked
             ? LocalizedStringResource(
                 "playlist.status.locked",
-                defaultValue: "Requires Streamen Pro",
+                defaultValue: "Requires Streyma Pro",
                 comment: "Status of a playlist the free plan can't use: it includes only the first playlist added."
             )
             : syncState.statusLabel
@@ -423,7 +423,7 @@ struct PlaylistDetailView: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                     if playlist.syncEnabled {
-                        Text("Sync at Startup syncs this playlist each time Streamen opens on this device, even when it isn't due.")
+                        Text("Sync at Startup syncs this playlist each time Streyma opens on this device, even when it isn't due.")
                     }
                     if isStalker {
                         // The portal serves ~14 items per request with no bulk

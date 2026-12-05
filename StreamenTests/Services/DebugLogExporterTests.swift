@@ -20,8 +20,8 @@ struct DebugLogExporterTests {
         let exporter = DebugLogExporter(metadata: sampleMetadata())
         let text = exporter.header(now: Date(timeIntervalSince1970: 0)).joined(separator: "\n")
 
-        #expect(text.contains("Streamen Diagnostic Report"))
-        #expect(text.contains("App: Streamen 1.2.3 (build 42)"))
+        #expect(text.contains("Streyma Diagnostic Report"))
+        #expect(text.contains("App: Streyma 1.2.3 (build 42)"))
         #expect(text.contains("Platform: iOS Version 26.4 (Build 23A340)"))
         #expect(text.contains("Device: iPhone17,1"))
         #expect(text.contains("Player engines: KSPlayer › VLCKit › AVPlayer"))
@@ -79,11 +79,11 @@ struct DebugLogExporterSyncTests {
         status.lastReconcile = Date(timeIntervalSince1970: 1_700_000_000)
         status.lastError = StreamenCloudErrorDescription.message(for: StreamenCloudError.quotaExceeded)
         let lines = DebugLogExporter.cloudSyncLines(status, streamenCloudServer: .staging)
-        #expect(lines.first == "Backend: Streamen Cloud · server: staging")
+        #expect(lines.first == "Backend: Streyma Cloud · server: staging")
         #expect(lines.contains("State: uploading 2 of 5"))
         #expect(lines.contains("Initial sync done: yes"))
         #expect(lines.contains { $0.hasPrefix("Last sync: ") && $0 != "Last sync: never" })
-        #expect(lines.contains("Last error: Streamen Cloud storage is full. New changes stay on this device."))
+        #expect(lines.contains("Last error: Streyma Cloud storage is full. New changes stay on this device."))
     }
 
     @Test func `off names only the backend`() {
@@ -135,7 +135,7 @@ struct DebugLogExporterSyncTests {
         let exporter = Self.exporter(journal: journal, defaults: defaults, visibleProblem: "Authorization: \(authorizationHeader)")
         let report = await exporter.makeReport()
         let summary = exporter.compactSummary(maxLength: 10000)
-        #expect(report.contains("Backend: Streamen Cloud · server: custom"))
+        #expect(report.contains("Backend: Streyma Cloud · server: custom"))
         #expect(report.contains("Bearer <redacted>"))
 
         let secrets = [

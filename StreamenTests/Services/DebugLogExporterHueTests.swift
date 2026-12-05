@@ -48,7 +48,7 @@ struct DebugLogExporterHueTests {
             let described = LogRedaction.describe(error)
             #expect(described.hasPrefix("HueSyncError: "))
             #expect(!described.contains("NSError"))
-            #expect(!described.contains("Streamen."))
+            #expect(!described.contains("Streyma."))
         }
     }
 

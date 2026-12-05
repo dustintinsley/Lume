@@ -34,7 +34,7 @@
             case .system: "System"
             case .feedback: "Feedback"
             case .profiles: "Profiles"
-            case .premium: "Streamen Pro"
+            case .premium: "Streyma Pro"
             case .about: "About"
             }
         }

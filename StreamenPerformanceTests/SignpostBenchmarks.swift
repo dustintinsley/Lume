@@ -157,7 +157,7 @@ final class SignpostBenchmarks: XCTestCase {
                     let joining = try StreamenApp.makeStreamenCloudContainer(isStoredInMemoryOnly: true)
                     try await StreamenCloudTransport(client: feed, container: joining, rootKey: rootKey, accountId: "acct-perf").pull()
                 } catch {
-                    XCTFail("Streamen Cloud transport failed: \(error)")
+                    XCTFail("Streyma Cloud transport failed: \(error)")
                 }
                 finished.fulfill()
             }

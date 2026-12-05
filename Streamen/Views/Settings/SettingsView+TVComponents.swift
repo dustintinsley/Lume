@@ -75,7 +75,7 @@ import SwiftUI
                             .background(.tint.opacity(0.12), in: .rect(cornerRadius: 14, style: .continuous))
 
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Streamen")
+                            Text("Streyma")
                                 .font(.system(size: 26, weight: .semibold))
                             Text("Version \(SupportInfo.appVersion)")
                                 .font(.system(size: 20))

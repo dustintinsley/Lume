@@ -28,7 +28,7 @@
                     .pickerStyle(.inline)
                     .labelsHidden()
                 } footer: {
-                    Text("Follow the device appearance, or keep Streamen always in Dark or Light Mode.")
+                    Text("Follow the device appearance, or keep Streyma always in Dark or Light Mode.")
                 }
 
                 #if os(iOS) || os(macOS)

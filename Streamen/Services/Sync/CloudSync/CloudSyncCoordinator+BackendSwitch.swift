@@ -114,7 +114,7 @@ extension CloudSyncCoordinator {
             do {
                 return try makeStreamenCloudBackend()
             } catch {
-                Logger.sync.error("Streamen Cloud store failed to open at launch: \(error)")
+                Logger.sync.error("Streyma Cloud store failed to open at launch: \(error)")
                 return fallback
             }
         }
@@ -129,7 +129,7 @@ extension CloudSyncCoordinator {
         do {
             try await switchBackend(to: accountEndTarget(for: reason))
         } catch {
-            Logger.sync.error("Leaving Streamen Cloud failed: \(error)")
+            Logger.sync.error("Leaving Streyma Cloud failed: \(error)")
         }
         accountEndNotice = StreamenCloudAccountEndNotice(reason: reason, resultingBackend: selectedBackend)
     }

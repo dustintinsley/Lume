@@ -60,7 +60,7 @@ final class SyncSetupModel {
 
     /// Joins the account the user's other Apple devices sync with; no code needed.
     func joinOfferedAccount(using coordinator: CloudSyncCoordinator) {
-        run(failureTitle: "Couldn’t Join Streamen Cloud") {
+        run(failureTitle: "Couldn’t Join Streyma Cloud") {
             try await coordinator.joinOfferedStreamenCloudAccount()
             coordinator.finishBackendChoice()
         }

@@ -15,7 +15,7 @@ final class WhatsNewUITests: XCTestCase {
     func testSheetShowsOnceTheBrowseUIIsUpAndContinueDismissesIt() {
         let continueButton = app.buttons["whatsNew.continue"]
         XCTAssertTrue(continueButton.waitForExistence(timeout: 15))
-        XCTAssertTrue(app.staticTexts["What’s New in Streamen"].exists)
+        XCTAssertTrue(app.staticTexts["What’s New in Streyma"].exists)
 
         continueButton.tap()
         XCTAssertTrue(continueButton.waitForNonExistence(timeout: 5))

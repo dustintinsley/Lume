@@ -160,7 +160,7 @@ actor StreamenCloudTransport {
         } catch StreamenCloudError.resyncRequired {
             // PROTOCOL.md §6.3: the snapshot drops every synced record it no
             // longer lists, unless it changed here since it last synced.
-            Logger.sync.notice("Streamen Cloud cursor is past the tombstone horizon: full resync")
+            Logger.sync.notice("Streyma Cloud cursor is past the tombstone horizon: full resync")
             page = try await request { try await client.allChanges(since: 0, limit: StreamenCloudAPI.maxChangesLimit) }
             isSnapshot = true
             update(meta, \.historyToken, to: nil)
@@ -171,7 +171,7 @@ actor StreamenCloudTransport {
         }
         let records = page.records.count
         let skipped = result.skippedRecords
-        Logger.sync.info("Streamen Cloud pull: \(records) records, \(skipped) skipped")
+        Logger.sync.info("Streyma Cloud pull: \(records) records, \(skipped) skipped")
         if result.mirrorChanged {
             await postMirrorDidChange()
         }
@@ -190,7 +190,7 @@ actor StreamenCloudTransport {
         let nextSeq = try await request { try await client.account() }.nextSeq
         checkedCursorAgainstFeed = true
         guard meta.nextSeq >= nextSeq else { return }
-        Logger.sync.notice("Streamen Cloud cursor is ahead of the server's feed: pulling everything again")
+        Logger.sync.notice("Streyma Cloud cursor is ahead of the server's feed: pulling everything again")
         try resetBookkeeping(meta, keepingHeldRecords: true, in: context)
         try context.save()
     }
@@ -221,7 +221,7 @@ actor StreamenCloudTransport {
             // The same account on another server: its seqs and versions are
             // another feed's, and a cursor ahead of this feed's head would skip
             // every record up to it. The mirror is still this account's data.
-            Logger.sync.notice("Streamen Cloud server changed: pulling everything again")
+            Logger.sync.notice("Streyma Cloud server changed: pulling everything again")
             try resetBookkeeping(meta, keepingHeldRecords: true, in: context)
         } else if try mirrorLost ?? mirrorWasLost(in: context) {
             try resetBookkeeping(meta, keepingHeldRecords: true, in: context)
@@ -242,11 +242,11 @@ actor StreamenCloudTransport {
                 guard try transport.mirrorWasLost(in: context) else { return false }
                 _ = try transport.preparedSyncMeta(in: context, mirrorLost: true)
                 try context.save()
-                Logger.sync.notice("Streamen Cloud mirror came up empty after syncing: pulling everything again")
+                Logger.sync.notice("Streyma Cloud mirror came up empty after syncing: pulling everything again")
                 return true
             }
         } catch {
-            Logger.sync.error("Streamen Cloud mirror check failed: \(error)")
+            Logger.sync.error("Streyma Cloud mirror check failed: \(error)")
             return false
         }
     }

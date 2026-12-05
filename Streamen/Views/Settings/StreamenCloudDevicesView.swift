@@ -23,7 +23,7 @@ import SwiftUI
                             row(for: device)
                         }
                     } footer: {
-                        Text("To remove this device, leave Streamen Cloud instead.")
+                        Text("To remove this device, leave Streyma Cloud instead.")
                     }
                 } else if model.errorMessage == nil {
                     Section {
@@ -65,7 +65,7 @@ import SwiftUI
                 }
                 Button("Cancel", role: .cancel) {}
             } message: { _ in
-                Text("It stops syncing with Streamen Cloud. Anything already on it stays there.")
+                Text("It stops syncing with Streyma Cloud. Anything already on it stays there.")
             }
         }
 

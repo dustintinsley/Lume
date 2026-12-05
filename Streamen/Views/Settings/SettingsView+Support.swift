@@ -30,7 +30,7 @@ import SwiftUI
                 }
                 if let url = SupportInfo.appStoreReviewURL {
                     Link(destination: url) {
-                        Label("Rate Streamen", systemImage: "star")
+                        Label("Rate Streyma", systemImage: "star")
                     }
                 }
                 NavigationLink {
@@ -61,7 +61,7 @@ import SwiftUI
                         .background(.tint.opacity(0.1), in: .rect(cornerRadius: 6))
 
                     VStack(alignment: .leading, spacing: 1) {
-                        Text("Streamen")
+                        Text("Streyma")
                         Text("Version \(SupportInfo.appVersion)")
                             .font(.caption)
                             .foregroundStyle(.secondary)

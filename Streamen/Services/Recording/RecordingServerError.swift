@@ -123,11 +123,11 @@ nonisolated enum RecordingServerError: LocalizedError, Equatable {
         case let .server(status, _):
             String(localized: "The recording server reported an error (HTTP \(status)).")
         case .invalidResponse:
-            String(localized: "The recording server sent a response Streamen couldn't read.")
+            String(localized: "The recording server sent a response Streyma couldn't read.")
         case .unsupportedAPIVersion:
-            String(localized: "This recording server uses a different API version. Update Streamen and the server to their latest versions.")
+            String(localized: "This recording server uses a different API version. Update Streyma and the server to their latest versions.")
         case .unsupportedBackend:
-            String(localized: "This version of Streamen doesn't support this type of recording server.")
+            String(localized: "This version of Streyma doesn't support this type of recording server.")
         case let .invalidAddress(kind):
             String(localized: "Enter a valid server address, such as 192.168.1.20:\(String(kind.defaultPort)).")
         case .cancelled:

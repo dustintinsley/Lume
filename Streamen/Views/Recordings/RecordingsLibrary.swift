@@ -432,7 +432,7 @@ struct RecordingsLibraryEmptyState: View {
             ContentUnavailableView(
                 "Recordings",
                 systemImage: "crown",
-                description: Text("Recording requires Streamen Pro.")
+                description: Text("Recording requires Streyma Pro.")
             )
         } else if case let .unreachable(error) = store.reachability {
             ContentUnavailableView {

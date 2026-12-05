@@ -66,7 +66,7 @@ extension View {
                 }
                 .sheet(item: $router.presentedCloudPairing) { request in
                     ParentalGateView(
-                        subtitle: "Enter your PIN to add a device to Streamen Cloud.",
+                        subtitle: "Enter your PIN to add a device to Streyma Cloud.",
                         onCancel: { router.presentedCloudPairing = nil },
                         content: { StreamenCloudPairingSheet(role: .addDevice(code: request.code)) }
                     )

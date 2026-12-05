@@ -450,7 +450,7 @@ final class RecordingServerStore {
         #else
             let name = UIDevice.current.name
         #endif
-        return "Streamen – \(name)"
+        return "Streyma – \(name)"
     }
 }
 

@@ -98,7 +98,7 @@
                     Text("Recovery Key")
                 } footer: {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("If you lose all your devices, this key is the only way back to your Streamen Cloud data. Without it, your synced data is gone.")
+                        Text("If you lose all your devices, this key is the only way back to your Streyma Cloud data. Without it, your synced data is gone.")
                         Text("Store it somewhere safe, like a password manager. Never share it.")
                     }
                 }
@@ -210,7 +210,7 @@
                         Text("Recovery Key")
                     } footer: {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Enter the recovery key you saved when you created your Streamen Cloud account.")
+                            Text("Enter the recovery key you saved when you created your Streyma Cloud account.")
                             Text(SyncSettingsPromptText.privacyNote)
                         }
                     }

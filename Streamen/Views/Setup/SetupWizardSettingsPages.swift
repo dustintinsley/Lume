@@ -25,8 +25,8 @@ struct SetupProPage: View {
         SetupWizardPageScaffold(
             wizard: wizard,
             systemImage: "crown.fill",
-            title: "Streamen Pro",
-            subtitle: "See what Streamen Pro adds. You can upgrade now, or any time later in Settings ▸ Streamen Pro."
+            title: "Streyma Pro",
+            subtitle: "See what Streyma Pro adds. You can upgrade now, or any time later in Settings ▸ Streyma Pro."
         ) {
             #if os(tvOS)
                 TVPremiumPane { feature in
@@ -173,7 +173,7 @@ struct SetupConnectedServicesPage: View {
         }
     }
 
-    static let noServicesNote: LocalizedStringKey = "This version of Streamen has no connected services."
+    static let noServicesNote: LocalizedStringKey = "This version of Streyma has no connected services."
 }
 
 // MARK: - Navigation

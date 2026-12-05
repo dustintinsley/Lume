@@ -214,7 +214,7 @@ struct WhatsNewTests {
 
     @Test func `every string is translated in all shipping locales`() throws {
         let catalog = try StringCatalog.table("WhatsNew")
-        let chrome = ["What’s New", "What’s New in Streamen", "All Release Notes"]
+        let chrome = ["What’s New", "What’s New in Streyma", "All Release Notes"]
         let content = WhatsNewCatalog.releases.flatMap { release in
             release.highlights.flatMap { [$0.title.key, $0.summary.key] } + release.notes.map(\.key)
         }

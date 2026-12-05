@@ -16,7 +16,7 @@ import Testing
 
 struct SportsQualityBadgeTests {
     @Test func `reports the most specific token first`() {
-        #expect(sportsQualityBadge(from: "Streamen Sport 4K UHD") == "4K")
+        #expect(sportsQualityBadge(from: "Streyma Sport 4K UHD") == "4K")
         #expect(sportsQualityBadge(from: "Fieldcast 1 UHD") == "UHD")
         #expect(sportsQualityBadge(from: "Fieldcast 1 FHD") == "FHD")
         #expect(sportsQualityBadge(from: "Pitchside HD") == "HD")
@@ -28,12 +28,12 @@ struct SportsQualityBadgeTests {
     }
 
     @Test func `returns nil when no quality token is present`() {
-        #expect(sportsQualityBadge(from: "Streamen Liga") == nil)
+        #expect(sportsQualityBadge(from: "Streyma Liga") == nil)
         #expect(sportsQualityBadge(from: "") == nil)
     }
 
     @Test func `shows no badge for resolution-only tags`() {
-        #expect(sportsQualityBadge(from: "Streamen Sport 1080p") == nil)
+        #expect(sportsQualityBadge(from: "Streyma Sport 1080p") == nil)
         #expect(sportsQualityBadge(from: "Fieldcast 8K") == nil)
     }
 }

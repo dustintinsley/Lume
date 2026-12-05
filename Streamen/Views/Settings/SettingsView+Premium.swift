@@ -71,7 +71,7 @@ extension SettingsView {
             SettingsList {
                 PremiumPlanSections()
             }
-            .platformNavigationTitle("Streamen Pro")
+            .platformNavigationTitle("Streyma Pro")
         }
     }
 
@@ -242,7 +242,7 @@ extension SettingsView {
         var body: some View {
             VStack(alignment: .leading, spacing: 28) {
                 VStack(alignment: .leading, spacing: 8) {
-                    TVSettingsSectionLabel("Streamen Pro")
+                    TVSettingsSectionLabel("Streyma Pro")
                     HStack(alignment: .center, spacing: 32) {
                         tvPremiumStatus
                         Spacer(minLength: 0)
@@ -266,7 +266,7 @@ extension SettingsView {
                     .background(.tint.opacity(0.12), in: .rect(cornerRadius: 14, style: .continuous))
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(premium.isPremium ? "Streamen Pro" : "Free Plan")
+                    Text(premium.isPremium ? "Streyma Pro" : "Free Plan")
                         .font(.system(size: 26, weight: .semibold))
                     Text(premium.isPremium
                         ? premium.statusDetail

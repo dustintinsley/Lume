@@ -88,7 +88,7 @@
                     .onSubmit { handOff(to: firstCredentialField) }
                     .onChange(of: model.address) { model.inputDidChange() }
 
-                Text("The address of your Dispatcharr server. Without a port, Streamen uses \(String(DispatcharrClient.defaultPort)).")
+                Text("The address of your Dispatcharr server. Without a port, Streyma uses \(String(DispatcharrClient.defaultPort)).")
                     .font(.system(size: 22))
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, TVSettingsMetrics.rowHPadding)
@@ -128,7 +128,7 @@
                     .onSubmit { submitLastField() }
                     .onChange(of: model.apiKey) { model.inputDidChange() }
 
-                    Text("Enter an API key you generated in Dispatcharr. You can type it with your iPhone's keyboard. Streamen never creates or replaces keys.")
+                    Text("Enter an API key you generated in Dispatcharr. You can type it with your iPhone's keyboard. Streyma never creates or replaces keys.")
                         .font(.system(size: 22))
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, TVSettingsMetrics.rowHPadding)
@@ -149,7 +149,7 @@
                     .onSubmit { submitLastField() }
                     .onChange(of: model.password) { model.inputDidChange() }
 
-                    Text("Streamen keeps your sign-in details encrypted in iCloud so your other devices can use this server too.")
+                    Text("Streyma keeps your sign-in details encrypted in iCloud so your other devices can use this server too.")
                         .font(.system(size: 22))
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, TVSettingsMetrics.rowHPadding)

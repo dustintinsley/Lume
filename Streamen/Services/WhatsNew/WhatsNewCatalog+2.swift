@@ -87,7 +87,7 @@ extension WhatsNewCatalog {
                     title: text("whatsNew.2_7.arabic.title", "Arabic"),
                     summary: text(
                         "whatsNew.2_7.arabic.summary",
-                        "Streamen now speaks Arabic, with a right-to-left layout."
+                        "Streyma now speaks Arabic, with a right-to-left layout."
                     )
                 )
             ],
@@ -279,14 +279,14 @@ extension WhatsNewCatalog {
                     title: text("whatsNew.2_2.fasterSync.title", "Faster Syncing"),
                     summary: text(
                         "whatsNew.2_2.fasterSync.summary",
-                        "Refreshes skip what hasn’t changed, and Streamen stays responsive while it syncs."
+                        "Refreshes skip what hasn’t changed, and Streyma stays responsive while it syncs."
                     )
                 )
             ],
             notes: [
                 text("whatsNew.2_2.simklRow.note", "A row for your Simkl watchlist on Home."),
                 text("whatsNew.2_2.moreLanguages.note", "More languages to choose for audio and subtitles."),
-                text("whatsNew.2_2.backgroundClose.note", "Streamen no longer gets closed in the background.")
+                text("whatsNew.2_2.backgroundClose.note", "Streyma no longer gets closed in the background.")
             ]
         ),
         WhatsNewRelease(
@@ -308,7 +308,7 @@ extension WhatsNewCatalog {
                     title: text("whatsNew.2_1.fasterStart.title", "Faster Start"),
                     summary: text(
                         "whatsNew.2_1.fasterStart.summary",
-                        "With several playlists, Streamen waits only for the one you’re watching."
+                        "With several playlists, Streyma waits only for the one you’re watching."
                     )
                 )
             ]

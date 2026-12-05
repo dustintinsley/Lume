@@ -95,9 +95,9 @@ enum SyncSetupText {
 
         var detail: LocalizedStringKey {
             switch self {
-            case .existing: "Your other Apple devices already sync with Streamen Cloud. No code needed."
+            case .existing: "Your other Apple devices already sync with Streyma Cloud. No code needed."
             case .create: "Start fresh. You’ll get a recovery key to keep safe."
-            case .join: "Pair with a device that already uses Streamen Cloud."
+            case .join: "Pair with a device that already uses Streyma Cloud."
             case .restore: "Use the key you saved when you created your account."
             }
         }

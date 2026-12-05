@@ -9,20 +9,20 @@ struct ChannelQualityTests {
     // MARK: - Shared keys
 
     @Test func `quality variants share one key`() {
-        let names = ["DE: Streamen Sport 1", "DE: Streamen Sport 1 HD", "DE: Streamen Sport 1 FHD", "DE: Streamen Sport 1 4K", "DE: Streamen Sport 1 UHD"]
+        let names = ["DE: Streyma Sport 1", "DE: Streyma Sport 1 HD", "DE: Streyma Sport 1 FHD", "DE: Streyma Sport 1 4K", "DE: Streyma Sport 1 UHD"]
         #expect(Set(names.map(key)) == ["de: streamen sport 1"])
     }
 
     @Test func `parses quality and verbatim tag`() {
-        let fhd = ChannelQuality.parse("DE: Streamen Sport 1 FHD")
+        let fhd = ChannelQuality.parse("DE: Streyma Sport 1 FHD")
         #expect(fhd.quality == .fhd)
         #expect(fhd.tag == "FHD")
 
-        let untagged = ChannelQuality.parse("DE: Streamen Sport 1")
+        let untagged = ChannelQuality.parse("DE: Streyma Sport 1")
         #expect(untagged.quality == nil)
         #expect(untagged.tag == nil)
 
-        let mixed = ChannelQuality.parse("Streamen Sport 4K UHD")
+        let mixed = ChannelQuality.parse("Streyma Sport 4K UHD")
         #expect(mixed.quality == .uhd)
         #expect(mixed.tag == "4K UHD")
     }
@@ -33,13 +33,13 @@ struct ChannelQualityTests {
     }
 
     @Test func `superscript tags are stripped`() {
-        let superscript = ChannelQuality.parse("DE: Streamen Sport 1 ᴴᴰ")
+        let superscript = ChannelQuality.parse("DE: Streyma Sport 1 ᴴᴰ")
         #expect(superscript.key == "de: streamen sport 1")
         #expect(superscript.quality == .hd)
         #expect(superscript.tag == "ᴴᴰ")
-        #expect(ChannelQuality.parse("DE: Streamen Sport 1 ᶠᴴᴰ").quality == .fhd)
-        #expect(ChannelQuality.parse("DE: Streamen Sport 1 ᵁᴴᴰ").quality == .uhd)
-        #expect(ChannelQuality.parse("DE: Streamen Sport 1 ⁴ᴷ").quality == .uhd)
+        #expect(ChannelQuality.parse("DE: Streyma Sport 1 ᶠᴴᴰ").quality == .fhd)
+        #expect(ChannelQuality.parse("DE: Streyma Sport 1 ᵁᴴᴰ").quality == .uhd)
+        #expect(ChannelQuality.parse("DE: Streyma Sport 1 ⁴ᴷ").quality == .uhd)
         #expect(ChannelQuality.parse("LMXᴴᴰ").key == "lmx")
     }
 
@@ -76,8 +76,8 @@ struct ChannelQualityTests {
     // MARK: - Never pair
 
     @Test func `channel numbers match whole words`() {
-        #expect(key("Streamen Sport 1 HD") != key("Streamen Sport 10 HD"))
-        #expect(key("Streamen Sport 1") != key("Streamen Sport 10 FHD"))
+        #expect(key("Streyma Sport 1 HD") != key("Streyma Sport 10 HD"))
+        #expect(key("Streyma Sport 1") != key("Streyma Sport 10 FHD"))
     }
 
     @Test func `brand suffixes stay distinct`() {
@@ -85,29 +85,29 @@ struct ChannelQualityTests {
     }
 
     @Test func `country prefixes stay in the key`() {
-        #expect(key("DE: Streamen Sport 1 HD") != key("AT: Streamen Sport 1 HD"))
+        #expect(key("DE: Streyma Sport 1 HD") != key("AT: Streyma Sport 1 HD"))
         #expect(key("|UK| Northbeam One HD") == "|uk| northbeam one")
     }
 
     @Test func `timeshift markers stay in the key`() {
-        #expect(key("Streamen Eins +1") != key("Streamen Eins HD"))
-        #expect(key("Streamen Eins HD +1") == key("Streamen Eins +1"))
+        #expect(key("Streyma Eins +1") != key("Streyma Eins HD"))
+        #expect(key("Streyma Eins HD +1") == key("Streyma Eins +1"))
     }
 
     @Test func `a leading HD+ brand is not a tag`() {
-        let brand = ChannelQuality.parse("HD+ Streamen")
+        let brand = ChannelQuality.parse("HD+ Streyma")
         #expect(brand.quality == nil)
         #expect(brand.tag == nil)
     }
 
     @Test func `channel numbers after the tag stay in the key`() {
-        #expect(key("Streamen Sport HD 1") == key("Streamen Sport 1 FHD"))
-        #expect(key("Streamen Sport HD 1") != key("Streamen Sport HD 2"))
+        #expect(key("Streyma Sport HD 1") == key("Streyma Sport 1 FHD"))
+        #expect(key("Streyma Sport HD 1") != key("Streyma Sport HD 2"))
     }
 
     @Test func `HDR is not HD`() {
-        #expect(ChannelQuality.parse("Streamen Nature HDR").quality == nil)
-        #expect(ChannelQuality.parse("Streamen Nature UHD HDR").quality == .uhd)
+        #expect(ChannelQuality.parse("Streyma Nature HDR").quality == nil)
+        #expect(ChannelQuality.parse("Streyma Nature UHD HDR").quality == .uhd)
     }
 
     @Test func `HD inside other words is not a tag`() {
@@ -117,8 +117,8 @@ struct ChannelQualityTests {
     }
 
     @Test func `untagged raw and backup feeds stay distinct`() {
-        #expect(key("Streamen Sport 1 RAW") != key("Streamen Sport 1 HD"))
-        #expect(key("Streamen Sport 1 Backup") != key("Streamen Sport 1 HD"))
+        #expect(key("Streyma Sport 1 RAW") != key("Streyma Sport 1 HD"))
+        #expect(key("Streyma Sport 1 Backup") != key("Streyma Sport 1 HD"))
     }
 
     // MARK: - Feed descriptors after the tag
@@ -130,7 +130,7 @@ struct ChannelQualityTests {
         ]
         #expect(Set(names.map(key)) == ["fieldcast 1"])
         #expect(key("Fieldcast 1 HD (Web)") != key("Fieldcast 10 HD"))
-        #expect(key("Streamen Sport 1 HD Backup") == key("Streamen Sport 1 FHD"))
+        #expect(key("Streyma Sport 1 HD Backup") == key("Streyma Sport 1 FHD"))
         #expect(key("LMX HD+") == key("LMX HD"))
     }
 

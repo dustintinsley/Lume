@@ -231,7 +231,7 @@
             case .waitingForLocalNetwork:
                 String(
                     localized: "settings.hue.discovery.localNetwork",
-                    defaultValue: "Streamen needs Local Network access to find the bridge. Allow it in Settings › Apps › Streamen, or enter the bridge's IP address."
+                    defaultValue: "Streyma needs Local Network access to find the bridge. Allow it in Settings › Apps › Streyma, or enter the bridge's IP address."
                 )
             case .unavailable:
                 String(
@@ -386,7 +386,7 @@
             case .error(.unsupportedArea):
                 String(
                     localized: "settings.hue.test.unsupportedArea",
-                    defaultValue: "This entertainment area has no lights Streamen can control."
+                    defaultValue: "This entertainment area has no lights Streyma can control."
                 )
             case let .error(.bridge(error)):
                 HuePairingStrings.message(for: error)

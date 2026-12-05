@@ -69,7 +69,7 @@
                     }
                 }
 
-                Text("To remove this device, leave Streamen Cloud instead.")
+                Text("To remove this device, leave Streyma Cloud instead.")
                     .tvStreamenCloudFootnote()
                     .padding(.top, 8)
             }
@@ -85,7 +85,7 @@
                 Button("Remove", role: .destructive) { remove(device) }
                 Button("Cancel", role: .cancel) {}
             } message: { _ in
-                Text("It stops syncing with Streamen Cloud. Anything already on it stays there.")
+                Text("It stops syncing with Streyma Cloud. Anything already on it stays there.")
             }
         }
 
@@ -106,7 +106,7 @@
             .alert("This Device", isPresented: $showsCurrentDeviceNote) {
                 Button("OK") {}
             } message: {
-                Text("To remove this device, leave Streamen Cloud instead.")
+                Text("To remove this device, leave Streyma Cloud instead.")
             }
         }
 

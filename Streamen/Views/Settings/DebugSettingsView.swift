@@ -50,7 +50,7 @@ enum DiagnosticsReport {
     nonisolated static func mailtoLink(summary: String, appVersion: String) -> String {
         var allowed = CharacterSet.urlQueryAllowed
         allowed.remove(charactersIn: "&=+?#")
-        let subject = "Streamen Diagnostics — \(appVersion)"
+        let subject = "Streyma Diagnostics — \(appVersion)"
         let encodedSubject = subject.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
         let encodedBody = summary.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
         return "mailto:\(SupportInfo.email)?subject=\(encodedSubject)&body=\(encodedBody)"
@@ -170,7 +170,7 @@ enum DiagnosticsReport {
             .sheet(item: $mailItem) { item in
                 MailComposeView(
                     recipient: SupportInfo.email,
-                    subject: String(localized: "Streamen Diagnostics — \(SupportInfo.appVersion)"),
+                    subject: String(localized: "Streyma Diagnostics — \(SupportInfo.appVersion)"),
                     body: mailBody,
                     attachmentURL: item.url
                 )

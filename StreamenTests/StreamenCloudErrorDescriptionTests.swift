@@ -46,10 +46,10 @@ struct StreamenCloudErrorDescriptionTests {
     }
 
     @Test func `states shared with the status row read the same`() {
-        #expect(StreamenCloudErrorDescription.message(for: .quotaExceeded) == "Streamen Cloud storage is full. New changes stay on this device.")
-        #expect(StreamenCloudErrorDescription.message(for: .rateLimited(retryAfter: nil)) == "Streamen Cloud is busy. Sync will retry automatically.")
+        #expect(StreamenCloudErrorDescription.message(for: .quotaExceeded) == "Streyma Cloud storage is full. New changes stay on this device.")
+        #expect(StreamenCloudErrorDescription.message(for: .rateLimited(retryAfter: nil)) == "Streyma Cloud is busy. Sync will retry automatically.")
         #expect(StreamenCloudErrorDescription.message(for: .transport(URLError(.notConnectedToInternet)))
-            == "Streamen Cloud can’t be reached. Sync resumes automatically.")
+            == "Streyma Cloud can’t be reached. Sync resumes automatically.")
     }
 
     @Test func `an existing account points to joining instead`() {
@@ -60,11 +60,11 @@ struct StreamenCloudErrorDescriptionTests {
     }
 
     @Test func `one-off actions ask to try again instead of promising a retry`() {
-        let tryAgain = "Streamen Cloud can’t be reached right now. Try again in a moment."
+        let tryAgain = "Streyma Cloud can’t be reached right now. Try again in a moment."
         #expect(StreamenCloudErrorDescription.actionMessage(for: StreamenCloudError.transport(URLError(.notConnectedToInternet))) == tryAgain)
         #expect(StreamenCloudErrorDescription.actionMessage(for: StreamenCloudError.server(status: 503, code: "unavailable")) == tryAgain)
         #expect(StreamenCloudErrorDescription.actionMessage(for: StreamenCloudError.rateLimited(retryAfter: 5))
-            == "Streamen Cloud is busy. Try again in a moment.")
+            == "Streyma Cloud is busy. Try again in a moment.")
         #expect(StreamenCloudErrorDescription.actionMessage(for: StreamenCloudError.signupClosed)
             == StreamenCloudErrorDescription.message(for: .signupClosed))
         #expect(StreamenCloudErrorDescription.actionMessage(for: StreamenCloudAccountError.notJoined)

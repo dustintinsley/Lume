@@ -118,14 +118,14 @@ struct CloudSyncStatusTests {
         // Error-backed states show StreamenCloudErrorDescription's already localized
         // sentence verbatim, so they compare against the localized string.
         let expected: [(StreamenCloudSyncState, Text)] = [
-            (.notJoined, Text(verbatim: String(localized: "Streamen Cloud isn’t set up on this device."))),
+            (.notJoined, Text(verbatim: String(localized: "Streyma Cloud isn’t set up on this device."))),
             (.joined, Text("Waiting for first sync…")),
             (.syncing, Text("Syncing…")),
-            (.revoked, Text(verbatim: String(localized: "This device was removed from Streamen Cloud. Your data stays on this device."))),
-            (.accountDeleted, Text(verbatim: String(localized: "Your Streamen Cloud account was deleted. Your data stays on this device."))),
-            (.rateLimited, Text(verbatim: String(localized: "Streamen Cloud is busy. Sync will retry automatically."))),
-            (.quotaExceeded, Text(verbatim: String(localized: "Streamen Cloud storage is full. New changes stay on this device."))),
-            (.offline, Text(verbatim: String(localized: "Streamen Cloud can’t be reached. Sync resumes automatically.")))
+            (.revoked, Text(verbatim: String(localized: "This device was removed from Streyma Cloud. Your data stays on this device."))),
+            (.accountDeleted, Text(verbatim: String(localized: "Your Streyma Cloud account was deleted. Your data stays on this device."))),
+            (.rateLimited, Text(verbatim: String(localized: "Streyma Cloud is busy. Sync will retry automatically."))),
+            (.quotaExceeded, Text(verbatim: String(localized: "Streyma Cloud storage is full. New changes stay on this device."))),
+            (.offline, Text(verbatim: String(localized: "Streyma Cloud can’t be reached. Sync resumes automatically.")))
         ]
         for (state, detail) in expected {
             status.streamenCloud = state
@@ -140,7 +140,7 @@ struct CloudSyncStatusTests {
         status.backend = .streamencloud
         status.streamenCloud = .quotaExceeded
         let lines = DebugLogExporter.cloudSyncLines(status, streamenCloudServer: .official)
-        #expect(lines.first == "Backend: Streamen Cloud · server: official")
+        #expect(lines.first == "Backend: Streyma Cloud · server: official")
         #expect(lines.contains("State: quota exceeded"))
     }
 }

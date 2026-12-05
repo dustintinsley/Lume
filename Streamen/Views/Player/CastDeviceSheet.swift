@@ -194,7 +194,7 @@
             LocalizedStringResource(
                 "player.cast.sheet.connecting",
                 defaultValue: "Connecting to \(name)…",
-                comment: "Player › Cast sheet: row shown while Streamen connects to a Chromecast. The argument is the Chromecast's name."
+                comment: "Player › Cast sheet: row shown while Streyma connects to a Chromecast. The argument is the Chromecast's name."
             )
         }
 
@@ -275,7 +275,7 @@
         static let searching = LocalizedStringResource(
             "player.cast.sheet.searching",
             defaultValue: "Searching for devices…",
-            comment: "Player › Cast sheet: shown while Streamen looks for Chromecast devices on the network."
+            comment: "Player › Cast sheet: shown while Streyma looks for Chromecast devices on the network."
         )
         static let noDevices = LocalizedStringResource(
             "player.cast.sheet.no-devices",
@@ -286,7 +286,7 @@
             "player.cast.sheet.local-network-hint",
             defaultValue: """
             Make sure your Chromecast is on the same Wi-Fi network as this device. \
-            If you declined Local Network access for Streamen, allow it again in Settings › Privacy & Security › Local Network.
+            If you declined Local Network access for Streyma, allow it again in Settings › Privacy & Security › Local Network.
             """,
             comment: "Player › Cast sheet: hint below “No devices found” on how to make a Chromecast show up."
         )

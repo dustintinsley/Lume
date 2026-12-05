@@ -26,11 +26,11 @@ enum RecordingServerSetup {
     }
 
     static var disclosure: String {
-        String(localized: "To record, Streamen sends the recording server the stream address the player uses. For Xtream playlists it includes your provider username and password.")
+        String(localized: "To record, Streyma sends the recording server the stream address the player uses. For Xtream playlists it includes your provider username and password.")
     }
 
     static var dispatcharrDisclosure: String {
-        String(localized: "To record from a Dispatcharr server, Streamen sends it only the channel's Dispatcharr ID and the program's details.")
+        String(localized: "To record from a Dispatcharr server, Streyma sends it only the channel's Dispatcharr ID and the program's details.")
     }
 
     static var connectionNote: String {
@@ -43,7 +43,7 @@ enum RecordingServerSetup {
 
     /// Next to the link (a QR code on tvOS) to SupportInfo.recorderGuide.
     static var setupGuideNote: String {
-        String(localized: "Step-by-step instructions for setting up a StreamenDVR server.")
+        String(localized: "Step-by-step instructions for setting up a StreymaDVR server.")
     }
 
     static var removeFooter: String {
@@ -58,16 +58,16 @@ enum RecordingServerSetup {
     }
 
     static var removeConfirmationMessage: String {
-        String(localized: "Streamen forgets this server on all your devices. Recordings and schedules stay on the server.")
+        String(localized: "Streyma forgets this server on all your devices. Recordings and schedules stay on the server.")
     }
 
     /// Shown after a removal whose revoke didn't reach the server.
     static var revokeFailedNote: String {
-        String(localized: "Streamen couldn't reach the server, so it may still list this device. Pair again or remove it there.")
+        String(localized: "Streyma couldn't reach the server, so it may still list this device. Pair again or remove it there.")
     }
 
     static var localNetworkUnavailable: String {
-        String(localized: "Streamen can't search the local network. Allow Local Network access for Streamen in the system settings, or enter the server's address manually.")
+        String(localized: "Streyma can't search the local network. Allow Local Network access for Streyma in the system settings, or enter the server's address manually.")
     }
 
     static func diskSummary(_ status: RecordingServerStatus?) -> String {

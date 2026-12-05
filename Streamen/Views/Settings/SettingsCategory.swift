@@ -24,7 +24,7 @@ enum SettingsCategory: String, CaseIterable, Identifiable {
 
     var title: LocalizedStringKey {
         switch self {
-        case .premium: "Streamen Pro"
+        case .premium: "Streyma Pro"
         case .profiles: "Profiles"
         case .playlists: "Playlists"
         case .epg: "TV Guide"

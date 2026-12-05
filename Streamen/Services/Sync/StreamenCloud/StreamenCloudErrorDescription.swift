@@ -38,9 +38,9 @@ nonisolated enum StreamenCloudErrorDescription {
     static func actionMessage(for error: any Error) -> String {
         switch error as? StreamenCloudError {
         case .transport, .server:
-            String(localized: "Streamen Cloud can’t be reached right now. Try again in a moment.")
+            String(localized: "Streyma Cloud can’t be reached right now. Try again in a moment.")
         case .rateLimited:
-            String(localized: "Streamen Cloud is busy. Try again in a moment.")
+            String(localized: "Streyma Cloud is busy. Try again in a moment.")
         default:
             message(for: error)
         }
@@ -57,15 +57,15 @@ nonisolated enum StreamenCloudErrorDescription {
     static func message(for error: StreamenCloudError) -> String { // swiftlint:disable:this cyclomatic_complexity
         switch error {
         case .badRequest:
-            String(localized: "Streamen Cloud rejected a request. Export a diagnostic report for details.")
+            String(localized: "Streyma Cloud rejected a request. Export a diagnostic report for details.")
         case .badAuth:
-            String(localized: "Streamen Cloud didn’t accept this device’s sign-in.")
+            String(localized: "Streyma Cloud didn’t accept this device’s sign-in.")
         case .deviceRevoked:
-            String(localized: "This device was removed from Streamen Cloud. Your data stays on this device.")
+            String(localized: "This device was removed from Streyma Cloud. Your data stays on this device.")
         case .signupClosed:
-            String(localized: "This Streamen Cloud server isn’t accepting new accounts.")
+            String(localized: "This Streyma Cloud server isn’t accepting new accounts.")
         case .accountDeleted:
-            String(localized: "Your Streamen Cloud account was deleted. Your data stays on this device.")
+            String(localized: "Your Streyma Cloud account was deleted. Your data stays on this device.")
         case .notFound:
             String(localized: "The pairing code is wrong or has expired.")
         case .accountExists:
@@ -73,34 +73,34 @@ nonisolated enum StreamenCloudErrorDescription {
         case .pairingAlreadySealed:
             String(localized: "Another device already answered this pairing code.")
         case .resyncRequired:
-            String(localized: "Streamen Cloud is syncing everything again. This happens automatically.")
+            String(localized: "Streyma Cloud is syncing everything again. This happens automatically.")
         case .recordTooLarge:
-            String(localized: "An item is too large for Streamen Cloud and stays on this device.")
+            String(localized: "An item is too large for Streyma Cloud and stays on this device.")
         case .rateLimited:
-            String(localized: "Streamen Cloud is busy. Sync will retry automatically.")
+            String(localized: "Streyma Cloud is busy. Sync will retry automatically.")
         case .quotaExceeded:
-            String(localized: "Streamen Cloud storage is full. New changes stay on this device.")
+            String(localized: "Streyma Cloud storage is full. New changes stay on this device.")
         case .server:
-            String(localized: "Streamen Cloud ran into a problem. Sync will retry automatically.")
+            String(localized: "Streyma Cloud ran into a problem. Sync will retry automatically.")
         case .transport:
-            String(localized: "Streamen Cloud can’t be reached. Sync resumes automatically.")
+            String(localized: "Streyma Cloud can’t be reached. Sync resumes automatically.")
         case .decoding:
-            String(localized: "Streamen Cloud sent a response this version of Streamen can’t read. Update Streamen to resume syncing.")
+            String(localized: "Streyma Cloud sent a response this version of Streyma can’t read. Update Streyma to resume syncing.")
         case .missingCredentials:
-            String(localized: "Streamen Cloud isn’t set up on this device.")
+            String(localized: "Streyma Cloud isn’t set up on this device.")
         }
     }
 
     static func message(for error: StreamenCloudAccountError) -> String { // swiftlint:disable:this cyclomatic_complexity
         switch error {
         case .unavailable:
-            String(localized: "Streamen Cloud isn’t available right now.")
+            String(localized: "Streyma Cloud isn’t available right now.")
         case .notJoined:
-            String(localized: "Turn on Streamen Cloud on this device first.")
+            String(localized: "Turn on Streyma Cloud on this device first.")
         case .alreadyJoined:
-            String(localized: "This device already syncs with Streamen Cloud.")
+            String(localized: "This device already syncs with Streyma Cloud.")
         case .keychainUnavailable:
-            String(localized: "Streamen couldn’t save the Streamen Cloud key on this device. Unlock the device and try again.")
+            String(localized: "Streyma couldn’t save the Streyma Cloud key on this device. Unlock the device and try again.")
         case .invalidPairingCode:
             String(localized: "Enter the 6-digit code shown on the new device.")
         case .pairingExpired:
@@ -108,15 +108,15 @@ nonisolated enum StreamenCloudErrorDescription {
         case .pairingFailed:
             String(localized: "Pairing didn’t finish. Start again on the new device.")
         case .serverMismatch:
-            String(localized: "That device uses a different Streamen Cloud server.")
+            String(localized: "That device uses a different Streyma Cloud server.")
         case .cannotRevokeCurrentDevice:
-            String(localized: "To remove this device, leave Streamen Cloud instead.")
+            String(localized: "To remove this device, leave Streyma Cloud instead.")
         case .invalidRecoveryKey:
             String(localized: "That isn’t a recovery key.")
         case .recoveryKeyTypo:
             String(localized: "The recovery key has a typo. Check it and try again.")
         case .wrongRecoveryKey:
-            String(localized: "This recovery key doesn’t belong to a Streamen Cloud account.")
+            String(localized: "This recovery key doesn’t belong to a Streyma Cloud account.")
         }
     }
 

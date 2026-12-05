@@ -108,7 +108,7 @@ import SwiftUI
                         .onSubmit { model.commitDeviceName(using: coordinator) }
                 }
             } header: {
-                Text("Streamen Cloud")
+                Text("Streyma Cloud")
             } footer: {
                 Text(SyncSettingsPromptText.privacyNote)
             }
@@ -138,13 +138,13 @@ import SwiftUI
             }
 
             Section {
-                Button("Leave Streamen Cloud", role: .destructive) {
+                Button("Leave Streyma Cloud", role: .destructive) {
                     model.requestLeave(using: coordinator)
                 }
                 .modifier(SyncPromptDialog(model: model, coordinator: coordinator) { prompt in
                     if case .leave = prompt { !model.leaveFromPicker } else { false }
                 })
-                Button("Delete Streamen Cloud Account", role: .destructive) {
+                Button("Delete Streyma Cloud Account", role: .destructive) {
                     model.prompt = .deleteAccount
                 }
                 .modifier(SyncPromptDialog(model: model, coordinator: coordinator) { $0 == .deleteAccount })
@@ -336,7 +336,7 @@ struct SyncSettingsPromptActions: View {
                     model.leave(carryingPlaylists: false, using: coordinator)
                 }
             } else {
-                Button("Leave Streamen Cloud", role: .destructive) { model.leave(using: coordinator) }
+                Button("Leave Streyma Cloud", role: .destructive) { model.leave(using: coordinator) }
             }
             Button("Cancel", role: .cancel) {}
         case .deleteAccount:

@@ -57,14 +57,14 @@ struct ManageProfilesView: View {
                 }
             } footer: {
                 if !premium.isPremium {
-                    Text("Free includes one profile. Upgrade to Streamen Pro for the whole household.")
+                    Text("Free includes one profile. Upgrade to Streyma Pro for the whole household.")
                 }
             }
 
             Section {
                 Toggle("Ask on Startup", isOn: $askOnStartup)
             } footer: {
-                Text("Choose a profile each time Streamen launches. When off, Streamen resumes the last profile you used.")
+                Text("Choose a profile each time Streyma launches. When off, Streyma resumes the last profile you used.")
             }
 
             parentalControlsSection
@@ -194,7 +194,7 @@ nonisolated extension SyncBackendSelection {
     var profileRosterFooter: LocalizedStringKey {
         switch self {
         case .icloud: "Each profile keeps its own watch history, progress and favorites. Profiles sync across your devices via iCloud."
-        case .streamencloud: "Each profile keeps its own watch history, progress and favorites. Profiles sync across your devices via Streamen Cloud."
+        case .streamencloud: "Each profile keeps its own watch history, progress and favorites. Profiles sync across your devices via Streyma Cloud."
         case .off: "Each profile keeps its own watch history, progress and favorites. Sync is off, so profiles stay on this device."
         }
     }

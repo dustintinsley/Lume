@@ -30,7 +30,7 @@ struct SetupSyncStatusPage: View {
 
     private var waitMessage: LocalizedStringKey {
         coordinator.status.backend == .streamencloud || coordinator.status.isAwaitingLaunchJoin
-            ? "Checking Streamen Cloud for your playlists…"
+            ? "Checking Streyma Cloud for your playlists…"
             : "Checking iCloud for your playlists…"
     }
 

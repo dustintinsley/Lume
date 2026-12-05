@@ -18,7 +18,7 @@ extension WhatsNewCatalog {
                     title: text("whatsNew.1_9.audioLanguage.title", "Your Language First"),
                     summary: text(
                         "whatsNew.1_9.audioLanguage.summary",
-                        "Streamen picks the audio track in your preferred language."
+                        "Streyma picks the audio track in your preferred language."
                     )
                 ),
                 WhatsNewItem(
@@ -163,10 +163,10 @@ extension WhatsNewCatalog {
                 WhatsNewItem(
                     id: "1.5.subscription",
                     symbol: "crown",
-                    title: text("whatsNew.1_5.subscription.title", "Monthly Streamen Pro"),
+                    title: text("whatsNew.1_5.subscription.title", "Monthly Streyma Pro"),
                     summary: text(
                         "whatsNew.1_5.subscription.summary",
-                        "Streamen Pro is now a monthly subscription you can manage or cancel in Settings. Lifetime unlocks stay as they are."
+                        "Streyma Pro is now a monthly subscription you can manage or cancel in Settings. Lifetime unlocks stay as they are."
                     )
                 ),
                 WhatsNewItem(
@@ -324,7 +324,7 @@ extension WhatsNewCatalog {
                     title: text("whatsNew.1_1.languages.title", "Seven New Languages"),
                     summary: text(
                         "whatsNew.1_1.languages.summary",
-                        "Streamen now speaks French, Spanish, Italian, Portuguese, Japanese, Korean and Chinese."
+                        "Streyma now speaks French, Spanish, Italian, Portuguese, Japanese, Korean and Chinese."
                     )
                 )
             ],
@@ -340,7 +340,7 @@ extension WhatsNewCatalog {
                 WhatsNewItem(
                     id: "1.0.welcome",
                     symbol: "play.tv",
-                    title: text("whatsNew.1_0.welcome.title", "Welcome to Streamen"),
+                    title: text("whatsNew.1_0.welcome.title", "Welcome to Streyma"),
                     summary: text(
                         "whatsNew.1_0.welcome.summary",
                         "Watch live TV, movies and series from your playlists."

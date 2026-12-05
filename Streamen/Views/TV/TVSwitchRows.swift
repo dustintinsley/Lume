@@ -80,7 +80,7 @@
                     }
                     Spacer(minLength: 0)
                     if isLocked {
-                        TVSwitchRowGlyph(systemName: "crown", label: Text("Streamen Pro"))
+                        TVSwitchRowGlyph(systemName: "crown", label: Text("Streyma Pro"))
                     }
                     if isActive {
                         TVSwitchRowCheckmark()

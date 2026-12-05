@@ -47,7 +47,7 @@ struct SetupLibraryPage: View {
             wizard: wizard,
             systemImage: "rectangle.stack.fill",
             title: "Your Library",
-            subtitle: "Choose where Streamen opens and how channels are listed."
+            subtitle: "Choose where Streyma opens and how channels are listed."
         ) {
             #if os(tvOS)
                 VStack(alignment: .leading, spacing: 8) {
@@ -191,7 +191,7 @@ struct SetupLibraryPage: View {
     Turn this on to search across all your playlists.
     """
 
-    static let openOnFooter: LocalizedStringKey = "The tab Streamen shows when it starts. A tab that’s hidden or empty opens Home instead."
+    static let openOnFooter: LocalizedStringKey = "The tab Streyma shows when it starts. A tab that’s hidden or empty opens Home instead."
     static let prefixFooter: LocalizedStringKey = "Shows \"BBC One\" for a channel your provider calls \"UK | BBC One\" or \"[UK] BBC One\", and the same for category names."
 }
 
@@ -296,7 +296,7 @@ struct SetupDonePage: View {
     private static func backendName(_ backend: SyncBackendSelection) -> LocalizedStringResource {
         switch backend {
         case .icloud: "iCloud"
-        case .streamencloud: "Streamen Cloud"
+        case .streamencloud: "Streyma Cloud"
         case .off: "Off"
         }
     }

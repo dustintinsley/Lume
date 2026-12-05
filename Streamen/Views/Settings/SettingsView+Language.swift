@@ -43,17 +43,17 @@ enum PreferredLanguageKind: Hashable {
             switch self {
             case .audio:
                 // swiftlint:disable:next line_length
-                "Streamen selects the first of these languages the stream offers as an audio track, most preferred at the top. When the audio that plays is in none of them and the stream carries a forced subtitle track, that track is turned on. Applied the next time playback starts."
+                "Streyma selects the first of these languages the stream offers as an audio track, most preferred at the top. When the audio that plays is in none of them and the stream carries a forced subtitle track, that track is turned on. Applied the next time playback starts."
             case .subtitle:
-                "Streamen turns on subtitles in the first of these languages the stream offers, for movies, episodes and recordings, most preferred at the top. Applied the next time playback starts."
+                "Streyma turns on subtitles in the first of these languages the stream offers, for movies, episodes and recordings, most preferred at the top. Applied the next time playback starts."
             }
         #else
             switch self {
             case .audio:
                 // swiftlint:disable:next line_length
-                "Streamen selects the first of these languages the stream offers as an audio track. Drag to reorder. When the audio that plays is in none of them and the stream carries a forced subtitle track, that track is turned on. Applied the next time playback starts."
+                "Streyma selects the first of these languages the stream offers as an audio track. Drag to reorder. When the audio that plays is in none of them and the stream carries a forced subtitle track, that track is turned on. Applied the next time playback starts."
             case .subtitle:
-                "Streamen turns on subtitles in the first of these languages the stream offers, for movies, episodes and recordings. Drag to reorder. Applied the next time playback starts."
+                "Streyma turns on subtitles in the first of these languages the stream offers, for movies, episodes and recordings. Drag to reorder. Applied the next time playback starts."
             }
         #endif
     }

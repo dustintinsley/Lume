@@ -54,7 +54,7 @@
             let result = IOPMAssertionCreateWithName(
                 kIOPMAssertPreventUserIdleDisplaySleep as CFString,
                 IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                "Streamen video playback" as CFString,
+                "Streyma video playback" as CFString,
                 &id
             )
             guard result == kIOReturnSuccess else {

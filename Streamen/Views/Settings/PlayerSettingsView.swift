@@ -149,7 +149,7 @@
                     } header: {
                         Text("Picture in Picture")
                     } footer: {
-                        Text("When a video moves into Picture in Picture, hide Streamen so only the video stays on screen. Off, only the player window steps aside.")
+                        Text("When a video moves into Picture in Picture, hide Streyma so only the video stays on screen. Off, only the player window steps aside.")
                     }
                 #endif
 
@@ -204,9 +204,9 @@
                 Text("Advanced")
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Streamen plays each stream with your preferred engine and falls back to the next if it can't be played.")
+                    Text("Streyma plays each stream with your preferred engine and falls back to the next if it can't be played.")
                     // swiftlint:disable:next line_length
-                    Text("Streams open in the selected external app instead of Streamen's player, when it is installed. Some apps — Infuse among them — play movies and series but no live channels, so you can limit the hand-off to one or the other.")
+                    Text("Streams open in the selected external app instead of Streyma's player, when it is installed. Some apps — Infuse among them — play movies and series but no live channels, so you can limit the hand-off to one or the other.")
                 }
             }
         }
@@ -279,7 +279,7 @@
                 } header: {
                     Text("Priority")
                 } footer: {
-                    Text("Streamen plays each stream with the first engine and automatically falls back to the next if it can't be played. Drag to reorder.")
+                    Text("Streyma plays each stream with the first engine and automatically falls back to the next if it can't be played. Drag to reorder.")
                 }
 
                 Section {

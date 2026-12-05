@@ -835,170 +835,170 @@
         }
       }
     },
-    "No favorite channels. Favorite channels in Streamen to see their guide here." : {
+    "No favorite channels. Favorite channels in Streyma to see their guide here." : {
       "comment" : "Empty on-now widget",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا توجد قنوات مفضلة. أضف قنوات إلى المفضلة في Streamen لرؤية دليل برامجها هنا."
+            "value" : "لا توجد قنوات مفضلة. أضف قنوات إلى المفضلة في Streyma لرؤية دليل برامجها هنا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine Favoritensender. Füge in Streamen Sender zu deinen Favoriten hinzu, um hier ihr Programm zu sehen."
+            "value" : "Keine Favoritensender. Füge in Streyma Sender zu deinen Favoriten hinzu, um hier ihr Programm zu sehen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay canales favoritos. Añade canales a favoritos en Streamen para ver aquí su guía."
+            "value" : "No hay canales favoritos. Añade canales a favoritos en Streyma para ver aquí su guía."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune chaîne favorite. Ajoutez des chaînes aux favoris dans Streamen pour voir leur guide ici."
+            "value" : "Aucune chaîne favorite. Ajoutez des chaînes aux favoris dans Streyma pour voir leur guide ici."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessun canale preferito. Aggiungi canali ai preferiti in Streamen per vedere qui la loro guida."
+            "value" : "Nessun canale preferito. Aggiungi canali ai preferiti in Streyma per vedere qui la loro guida."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "お気に入りのチャンネルがありません。Streamenでチャンネルをお気に入りに追加すると、ここに番組表が表示されます。"
+            "value" : "お気に入りのチャンネルがありません。Streymaでチャンネルをお気に入りに追加すると、ここに番組表が表示されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "즐겨찾는 채널이 없습니다. Streamen에서 채널을 즐겨찾기에 추가하면 여기에 편성표가 표시됩니다."
+            "value" : "즐겨찾는 채널이 없습니다. Streyma에서 채널을 즐겨찾기에 추가하면 여기에 편성표가 표시됩니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geen favoriete zenders. Markeer zenders in Streamen als favoriet om hier hun programma te zien."
+            "value" : "Geen favoriete zenders. Markeer zenders in Streyma als favoriet om hier hun programma te zien."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brak ulubionych kanałów. Dodaj kanały do ulubionych w Streamen, aby zobaczyć tu ich program."
+            "value" : "Brak ulubionych kanałów. Dodaj kanały do ulubionych w Streyma, aby zobaczyć tu ich program."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sem canais favoritos. Adicione canais aos favoritos no Streamen para ver aqui o guia."
+            "value" : "Sem canais favoritos. Adicione canais aos favoritos no Streyma para ver aqui o guia."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нет избранных каналов. Добавьте каналы в избранное в Streamen, чтобы видеть здесь их программу."
+            "value" : "Нет избранных каналов. Добавьте каналы в избранное в Streyma, чтобы видеть здесь их программу."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Favori kanal yok. Rehberlerini burada görmek için Streamen'da kanalları favorilere ekleyin."
+            "value" : "Favori kanal yok. Rehberlerini burada görmek için Streyma'da kanalları favorilere ekleyin."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "没有收藏的频道。在 Streamen 中收藏频道即可在此查看节目单。"
+            "value" : "没有收藏的频道。在 Streyma 中收藏频道即可在此查看节目单。"
           }
         }
       }
     },
-    "No favorites yet. Mark titles and channels as favorites in Streamen." : {
+    "No favorites yet. Mark titles and channels as favorites in Streyma." : {
       "comment" : "Empty favorites widget",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا توجد عناصر مفضلة بعد. أضف عناوين وقنوات إلى المفضلة في Streamen."
+            "value" : "لا توجد عناصر مفضلة بعد. أضف عناوين وقنوات إلى المفضلة في Streyma."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noch keine Favoriten. Markiere Titel und Sender in Streamen als Favoriten."
+            "value" : "Noch keine Favoriten. Markiere Titel und Sender in Streyma als Favoriten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aún no hay favoritos. Marca títulos y canales como favoritos en Streamen."
+            "value" : "Aún no hay favoritos. Marca títulos y canales como favoritos en Streyma."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun favori pour l'instant. Ajoutez des titres et des chaînes aux favoris dans Streamen."
+            "value" : "Aucun favori pour l'instant. Ajoutez des titres et des chaînes aux favoris dans Streyma."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ancora nessun preferito. Aggiungi titoli e canali ai preferiti in Streamen."
+            "value" : "Ancora nessun preferito. Aggiungi titoli e canali ai preferiti in Streyma."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "お気に入りはまだありません。Streamenで作品やチャンネルをお気に入りに追加しましょう。"
+            "value" : "お気に入りはまだありません。Streymaで作品やチャンネルをお気に入りに追加しましょう。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "아직 즐겨찾기가 없습니다. Streamen에서 콘텐츠와 채널을 즐겨찾기에 추가하세요."
+            "value" : "아직 즐겨찾기가 없습니다. Streyma에서 콘텐츠와 채널을 즐겨찾기에 추가하세요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nog geen favorieten. Markeer titels en zenders in Streamen als favoriet."
+            "value" : "Nog geen favorieten. Markeer titels en zenders in Streyma als favoriet."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brak ulubionych. Oznacz tytuły i kanały jako ulubione w Streamen."
+            "value" : "Brak ulubionych. Oznacz tytuły i kanały jako ulubione w Streyma."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ainda sem favoritos. Marque títulos e canais como favoritos no Streamen."
+            "value" : "Ainda sem favoritos. Marque títulos e canais como favoritos no Streyma."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В избранном пока пусто. Добавляйте материалы и каналы в избранное в Streamen."
+            "value" : "В избранном пока пусто. Добавляйте материалы и каналы в избранное в Streyma."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Henüz favori yok. Streamen'da içerikleri ve kanalları favori olarak işaretleyin."
+            "value" : "Henüz favori yok. Streyma'da içerikleri ve kanalları favori olarak işaretleyin."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "还没有收藏。在 Streamen 中将内容和频道加入收藏。"
+            "value" : "还没有收藏。在 Streyma 中将内容和频道加入收藏。"
           }
         }
       }
@@ -1087,86 +1087,86 @@
         }
       }
     },
-    "Nothing in progress. Open Streamen and start watching." : {
+    "Nothing in progress. Open Streyma and start watching." : {
       "comment" : "Empty continue-watching widget",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يوجد شيء قيد المشاهدة. افتح Streamen وابدأ المشاهدة."
+            "value" : "لا يوجد شيء قيد المشاهدة. افتح Streyma وابدأ المشاهدة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nichts angefangen. Öffne Streamen und starte die Wiedergabe."
+            "value" : "Nichts angefangen. Öffne Streyma und starte die Wiedergabe."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nada en curso. Abre Streamen y empieza a ver algo."
+            "value" : "Nada en curso. Abre Streyma y empieza a ver algo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rien en cours. Ouvrez Streamen et lancez une lecture."
+            "value" : "Rien en cours. Ouvrez Streyma et lancez une lecture."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessun contenuto in corso. Apri Streamen e inizia a guardare."
+            "value" : "Nessun contenuto in corso. Apri Streyma e inizia a guardare."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "視聴中の作品はありません。Streamenを開いて視聴を始めましょう。"
+            "value" : "視聴中の作品はありません。Streymaを開いて視聴を始めましょう。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "시청 중인 콘텐츠가 없습니다. Streamen을 열고 시청을 시작하세요."
+            "value" : "시청 중인 콘텐츠가 없습니다. Streyma를 열고 시청을 시작하세요."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niets bezig. Open Streamen en begin met kijken."
+            "value" : "Niets bezig. Open Streyma en begin met kijken."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nic nie jest w toku. Otwórz Streamen i zacznij oglądać."
+            "value" : "Nic nie jest w toku. Otwórz Streyma i zacznij oglądać."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nada em curso. Abra o Streamen e comece a assistir."
+            "value" : "Nada em curso. Abra o Streyma e comece a assistir."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нет начатых материалов. Откройте Streamen и начните просмотр."
+            "value" : "Нет начатых материалов. Откройте Streyma и начните просмотр."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Devam eden bir şey yok. Streamen'u açın ve izlemeye başlayın."
+            "value" : "Devam eden bir şey yok. Streyma'yı açın ve izlemeye başlayın."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "没有观看中的内容。打开 Streamen 开始观看。"
+            "value" : "没有观看中的内容。打开 Streyma 开始观看。"
           }
         }
       }

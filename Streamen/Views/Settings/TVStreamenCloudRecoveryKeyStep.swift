@@ -46,7 +46,7 @@
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("If you lose all your devices, this key is the only way back to your Streamen Cloud data. Without it, your synced data is gone.")
+                    Text("If you lose all your devices, this key is the only way back to your Streyma Cloud data. Without it, your synced data is gone.")
                     Text("Store it somewhere safe, like a password manager. Never share it.")
                 }
                 .tvStreamenCloudFootnote()
@@ -145,7 +145,7 @@
                     .focused($focus, equals: .recoveryKey)
                     .onSubmit(restore)
 
-                Text("Enter the recovery key you saved when you created your Streamen Cloud account.")
+                Text("Enter the recovery key you saved when you created your Streyma Cloud account.")
                     .tvStreamenCloudFootnote()
 
                 // Never disabled: focus would have to leave the row while the

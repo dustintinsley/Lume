@@ -15,7 +15,7 @@ struct PlayerSettingsTests {
     @Test func `engine kind display names`() {
         #expect(PlayerEngineKind.vlcKit.displayName == "VLCKit")
         #expect(PlayerEngineKind.ksPlayer.displayName == "KSPlayer")
-        #expect(PlayerEngineKind.streamenEngine.displayName == "Streamen Engine")
+        #expect(PlayerEngineKind.streamenEngine.displayName == "Streyma Engine")
         #expect(PlayerEngineKind.aetherEngine.displayName == "AetherEngine")
         #expect(PlayerEngineKind.avPlayer.displayName == "AVPlayer")
     }
@@ -372,10 +372,10 @@ struct PreferredLanguageStringsTests {
         "Search to find any other language.",
         "Remove %@",
         "Audio Track",
-        "Streamen selects the first of these languages the stream offers as an audio track. Drag to reorder. "
+        "Streyma selects the first of these languages the stream offers as an audio track. Drag to reorder. "
             + "When the audio that plays is in none of them and the stream carries a forced subtitle track, "
             + "that track is turned on. Applied the next time playback starts.",
-        "Streamen selects the first of these languages the stream offers as an audio track, most preferred at the top. "
+        "Streyma selects the first of these languages the stream offers as an audio track, most preferred at the top. "
             + "When the audio that plays is in none of them and the stream carries a forced subtitle track, "
             + "that track is turned on. Applied the next time playback starts."
     ]

@@ -78,9 +78,9 @@ struct LiveQualityVariantsTests {
 
     @Test func `variants come from the whole playlist, across categories`() throws {
         let (context, playlist) = try makeWorld(streams: [
-            StreamSpec(name: "DE: Streamen Sport 1 HD", category: "cat-sport"),
-            StreamSpec(name: "DE: Streamen Sport 1 4K", category: "cat-4k"),
-            StreamSpec(name: "DE: Streamen Sport 2 HD", category: "cat-sport")
+            StreamSpec(name: "DE: Streyma Sport 1 HD", category: "cat-sport"),
+            StreamSpec(name: "DE: Streyma Sport 1 4K", category: "cat-4k"),
+            StreamSpec(name: "DE: Streyma Sport 2 HD", category: "cat-sport")
         ])
         let playing = try media(forStreamId: 100, playlist: playlist, in: context)
 
@@ -90,8 +90,8 @@ struct LiveQualityVariantsTests {
 
     @Test func `another playlist's copy is never offered`() throws {
         let (context, playlist) = try makeWorld(
-            streams: [StreamSpec(name: "DE: Streamen Sport 1 HD", category: "cat-sport")],
-            others: [StreamSpec(name: "DE: Streamen Sport 1 UHD", category: "cat-sport")]
+            streams: [StreamSpec(name: "DE: Streyma Sport 1 HD", category: "cat-sport")],
+            others: [StreamSpec(name: "DE: Streyma Sport 1 UHD", category: "cat-sport")]
         )
         let playing = try media(forStreamId: 100, playlist: playlist, in: context)
 
@@ -100,9 +100,9 @@ struct LiveQualityVariantsTests {
 
     @Test func `hidden channels are excluded`() throws {
         let (context, playlist) = try makeWorld(streams: [
-            StreamSpec(name: "DE: Streamen Sport 1 HD", category: "cat-sport"),
-            StreamSpec(name: "DE: Streamen Sport 1 FHD", category: "cat-sport", isHidden: true),
-            StreamSpec(name: "DE: Streamen Sport 1 UHD", category: "cat-sport")
+            StreamSpec(name: "DE: Streyma Sport 1 HD", category: "cat-sport"),
+            StreamSpec(name: "DE: Streyma Sport 1 FHD", category: "cat-sport", isHidden: true),
+            StreamSpec(name: "DE: Streyma Sport 1 UHD", category: "cat-sport")
         ])
         let playing = try media(forStreamId: 100, playlist: playlist, in: context)
 
@@ -112,8 +112,8 @@ struct LiveQualityVariantsTests {
 
     @Test func `a locked category's copies are excluded`() throws {
         let (context, playlist) = try makeWorld(streams: [
-            StreamSpec(name: "DE: Streamen Sport 1 HD", category: "cat-sport"),
-            StreamSpec(name: "DE: Streamen Sport 1 4K", category: "cat-4k")
+            StreamSpec(name: "DE: Streyma Sport 1 HD", category: "cat-sport"),
+            StreamSpec(name: "DE: Streyma Sport 1 4K", category: "cat-4k")
         ])
         let playing = try media(forStreamId: 100, playlist: playlist, in: context)
         let locked = ContentRestriction(isActive: true, restrictedCategoryIDs: ["cat-4k"])
@@ -124,9 +124,9 @@ struct LiveQualityVariantsTests {
 
     @Test func `channel 1 never pairs with channel 10`() throws {
         let (context, playlist) = try makeWorld(streams: [
-            StreamSpec(name: "DE: Streamen Sport 1 HD", category: "cat-sport"),
-            StreamSpec(name: "DE: Streamen Sport 10 HD", category: "cat-sport"),
-            StreamSpec(name: "DE: Streamen Sport 10 FHD", category: "cat-sport")
+            StreamSpec(name: "DE: Streyma Sport 1 HD", category: "cat-sport"),
+            StreamSpec(name: "DE: Streyma Sport 10 HD", category: "cat-sport"),
+            StreamSpec(name: "DE: Streyma Sport 10 FHD", category: "cat-sport")
         ])
         let playing = try media(forStreamId: 100, playlist: playlist, in: context)
 
@@ -149,23 +149,23 @@ struct LiveQualityVariantsTests {
 
     @Test func `best quality first, untagged last, current included`() throws {
         let (context, playlist) = try makeWorld(streams: [
-            StreamSpec(name: "DE: Streamen Sport 1", category: "cat-sport"),
-            StreamSpec(name: "DE: Streamen Sport 1 HD", category: "cat-sport"),
-            StreamSpec(name: "DE: Streamen Sport 1 UHD", category: "cat-4k"),
-            StreamSpec(name: "DE: Streamen Sport 1 FHD", category: "cat-sport")
+            StreamSpec(name: "DE: Streyma Sport 1", category: "cat-sport"),
+            StreamSpec(name: "DE: Streyma Sport 1 HD", category: "cat-sport"),
+            StreamSpec(name: "DE: Streyma Sport 1 UHD", category: "cat-4k"),
+            StreamSpec(name: "DE: Streyma Sport 1 FHD", category: "cat-sport")
         ])
         let playing = try media(forStreamId: 101, playlist: playlist, in: context)
 
         let found = variants(for: playing, in: context)
         #expect(found.map(\.tag) == ["UHD", "FHD", "HD", nil])
-        #expect(found.map(\.name) == ["DE: Streamen Sport 1 UHD", "DE: Streamen Sport 1 FHD", "DE: Streamen Sport 1 HD", "DE: Streamen Sport 1"])
+        #expect(found.map(\.name) == ["DE: Streyma Sport 1 UHD", "DE: Streyma Sport 1 FHD", "DE: Streyma Sport 1 HD", "DE: Streyma Sport 1"])
         #expect(found.contains { $0.id == streamID(101, playlist) })
     }
 
     @Test func `targets keep the launch scope`() throws {
         let (context, playlist) = try makeWorld(streams: [
-            StreamSpec(name: "DE: Streamen Sport 1 HD", category: "cat-sport"),
-            StreamSpec(name: "DE: Streamen Sport 1 4K", category: "cat-4k")
+            StreamSpec(name: "DE: Streyma Sport 1 HD", category: "cat-sport"),
+            StreamSpec(name: "DE: Streyma Sport 1 4K", category: "cat-4k")
         ])
         let playing = try media(forStreamId: 100, playlist: playlist, scope: .favorites, in: context)
 
@@ -178,8 +178,8 @@ struct LiveQualityVariantsTests {
 
     @Test func `catch-up resolves nothing`() throws {
         let (context, playlist) = try makeWorld(streams: [
-            StreamSpec(name: "DE: Streamen Sport 1 HD", category: "cat-sport"),
-            StreamSpec(name: "DE: Streamen Sport 1 4K", category: "cat-4k")
+            StreamSpec(name: "DE: Streyma Sport 1 HD", category: "cat-sport"),
+            StreamSpec(name: "DE: Streyma Sport 1 4K", category: "cat-4k")
         ])
         let live = try media(forStreamId: 100, playlist: playlist, in: context)
         let catchup = PlayableMedia(

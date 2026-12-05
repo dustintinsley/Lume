@@ -372,7 +372,7 @@ struct SetupPlayerPage: View {
 
     static let autoplayFooter: LocalizedStringKey = "Automatically start the next episode when one finishes."
     static let skipIntroFooter: LocalizedStringKey = """
-    Shows a Skip Intro button while an episode's opening titles or recap play, when Streamen knows where they \
+    Shows a Skip Intro button while an episode's opening titles or recap play, when Streyma knows where they \
     are. It jumps to just past them.
     """
     static let sourceFooter: LocalizedStringKey = """
@@ -386,11 +386,11 @@ struct SetupPlayerPage: View {
     A caption in the player that says what's playing and how.
     """
     static let engineFooter: LocalizedStringKey = """
-    The engine is the part of Streamen that decodes and plays video. Streamen plays each stream with your preferred \
+    The engine is the part of Streyma that decodes and plays video. Streyma plays each stream with your preferred \
     engine and falls back to the next if it can't be played.
     """
     static let externalPlayerFooter: LocalizedStringKey = """
-    Streams open in the selected external app instead of Streamen's player, when it is installed. Some apps — Infuse \
+    Streams open in the selected external app instead of Streyma's player, when it is installed. Some apps — Infuse \
     among them — play movies and series but no live channels, so you can limit the hand-off to one or the other.
     """
 }

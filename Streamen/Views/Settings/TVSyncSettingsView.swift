@@ -178,7 +178,7 @@
                         statusValue(Text(CloudSyncStatusText.accountDescription(status.account)))
                     }
                 case .streamencloud:
-                    TVSettingsValueRow("Streamen Cloud") {
+                    TVSettingsValueRow("Streyma Cloud") {
                         statusValue(Text(CloudSyncStatusText.summary(status)))
                     }
                 case .off:
@@ -230,7 +230,7 @@
 
         private var streamenCloudSection: some View {
             VStack(alignment: .leading, spacing: 8) {
-                TVSettingsSectionLabel("Streamen Cloud")
+                TVSettingsSectionLabel("Streyma Cloud")
 
                 TVSettingsField(title: "Device Name", placeholder: "Device Name", text: $model.deviceName)
                     .focused(drillInFocus, equals: .streamenCloudDeviceName)
@@ -276,7 +276,7 @@
                     model.requestLeave(using: coordinator)
                 } label: {
                     HStack(spacing: 16) {
-                        Text("Leave Streamen Cloud")
+                        Text("Leave Streyma Cloud")
                         Spacer(minLength: 0)
                     }
                 }
@@ -288,7 +288,7 @@
                     model.prompt = .deleteAccount
                 } label: {
                     HStack(spacing: 16) {
-                        Text("Delete Streamen Cloud Account")
+                        Text("Delete Streyma Cloud Account")
                         Spacer(minLength: 0)
                     }
                 }

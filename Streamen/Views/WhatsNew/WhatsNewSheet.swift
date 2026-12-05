@@ -178,7 +178,7 @@ struct WhatsNewSheet: View {
                 .accessibilityHidden(true)
 
             VStack(spacing: 6) {
-                Text("What’s New in Streamen", tableName: "WhatsNew")
+                Text("What’s New in Streyma", tableName: "WhatsNew")
                     .font(.largeTitle.bold())
                     .multilineTextAlignment(.center)
                 Text("Version \(release.version.displayString)")

@@ -115,7 +115,7 @@
             } header: {
                 Text("Server Address")
             } footer: {
-                Text("The address of your Dispatcharr server. Without a port, Streamen uses \(String(DispatcharrClient.defaultPort)).")
+                Text("The address of your Dispatcharr server. Without a port, Streyma uses \(String(DispatcharrClient.defaultPort)).")
             }
         }
 
@@ -166,9 +166,9 @@
             } footer: {
                 switch model.method {
                 case .apiKey:
-                    Text("Paste an API key you generated in Dispatcharr. Streamen never creates or replaces keys.")
+                    Text("Paste an API key you generated in Dispatcharr. Streyma never creates or replaces keys.")
                 case .login:
-                    Text("Streamen keeps your sign-in details encrypted in iCloud so your other devices can use this server too.")
+                    Text("Streyma keeps your sign-in details encrypted in iCloud so your other devices can use this server too.")
                 }
             }
         }

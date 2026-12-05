@@ -26,7 +26,7 @@ extension StreamenCloudTransport {
             restored += try restoreRows(of: modelType, playlistIDs: &playlistIDs, in: context)
         }
         if restored > 0 {
-            Logger.sync.notice("Streamen Cloud restored \(restored) mirror rows removed without a deletion")
+            Logger.sync.notice("Streyma Cloud restored \(restored) mirror rows removed without a deletion")
         }
         return restored
     }
@@ -58,7 +58,7 @@ extension StreamenCloudTransport {
                 try context.insert(StreamenCloudPayloadCodec.makeModel(from: StreamenCloudPayload.decode(bytes), as: Model.self))
                 restored += 1
             } catch {
-                Logger.sync.error("Streamen Cloud couldn't restore a \(type, privacy: .public) row")
+                Logger.sync.error("Streyma Cloud couldn't restore a \(type, privacy: .public) row")
             }
         }
         return restored

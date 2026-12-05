@@ -468,17 +468,17 @@ extension CloudSyncParentalEngineTests {
     }
 }
 
-@Suite("Streamen Cloud account-end notice")
+@Suite("Streyma Cloud account-end notice")
 struct StreamenCloudAccountEndNoticeTests {
     @Test func `a revoked device is told sync is off`() {
         #expect(StreamenCloudAccountEnd.deviceRevoked.noticeMessage(returnedToICloud: false).key
-            == "This device was removed from Streamen Cloud. Sync is off; your data stays on this device.")
+            == "This device was removed from Streyma Cloud. Sync is off; your data stays on this device.")
     }
 
     @Test func `a deleted account names iCloud only where the device went back to it`() {
         #expect(StreamenCloudAccountEnd.accountDeleted.noticeMessage(returnedToICloud: true).key
-            == "Your Streamen Cloud account was deleted. Your Apple devices are back on iCloud; your data stays on this device.")
+            == "Your Streyma Cloud account was deleted. Your Apple devices are back on iCloud; your data stays on this device.")
         #expect(StreamenCloudAccountEnd.accountDeleted.noticeMessage(returnedToICloud: false).key
-            == "Your Streamen Cloud account was deleted. Sync is off; your data stays on this device.")
+            == "Your Streyma Cloud account was deleted. Sync is off; your data stays on this device.")
     }
 }

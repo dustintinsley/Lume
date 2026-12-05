@@ -45,7 +45,7 @@ extension StreamenCloudBackend {
         do {
             try await transport.recordRemovals(logicalKeys: logicalKeys)
         } catch {
-            Logger.sync.error("Streamen Cloud couldn't record \(logicalKeys.count) removed rows")
+            Logger.sync.error("Streyma Cloud couldn't record \(logicalKeys.count) removed rows")
         }
     }
 
@@ -58,7 +58,7 @@ extension StreamenCloudBackend {
         do {
             try await transport.recordDeletions(logicalKeys: keys(transport))
         } catch {
-            Logger.sync.error("Streamen Cloud couldn't record a \(subject, privacy: .public) deletion")
+            Logger.sync.error("Streyma Cloud couldn't record a \(subject, privacy: .public) deletion")
         }
     }
 }

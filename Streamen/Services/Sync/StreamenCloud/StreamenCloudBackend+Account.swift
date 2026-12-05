@@ -112,7 +112,7 @@ extension StreamenCloudBackend {
             do {
                 try await client.revokeDevice(id: settings.deviceID)
             } catch {
-                Logger.sync.notice("Streamen Cloud leave: this device couldn't be removed from the device list")
+                Logger.sync.notice("Streyma Cloud leave: this device couldn't be removed from the device list")
             }
         }
         settings.rotateDeviceID()

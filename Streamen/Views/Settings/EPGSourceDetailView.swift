@@ -164,7 +164,7 @@
             } header: {
                 Text("Options")
             } footer: {
-                Text("Sync at Startup refreshes the whole guide each time Streamen opens.")
+                Text("Sync at Startup refreshes the whole guide each time Streyma opens.")
             }
         }
 

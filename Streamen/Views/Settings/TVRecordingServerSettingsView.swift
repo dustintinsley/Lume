@@ -363,7 +363,7 @@
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(server.name.isEmpty ? String(localized: "Recording Server") : server.name)
                                 Text(server.kind == nil
-                                    ? String(localized: "Not supported by this version of Streamen")
+                                    ? String(localized: "Not supported by this version of Streyma")
                                     : String(localized: "Not paired"))
                                     .font(.system(size: TVSettingsMetrics.secondaryFontSize))
                                     .opacity(0.7)

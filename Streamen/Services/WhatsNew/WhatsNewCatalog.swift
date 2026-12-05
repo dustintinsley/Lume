@@ -41,7 +41,7 @@ nonisolated enum WhatsNewCatalog {
                     title: text("whatsNew.3_5.subtitleLanguages.title", "Subtitles in Your Language"),
                     summary: text(
                         "whatsNew.3_5.subtitleLanguages.summary",
-                        "Streamen can turn on subtitles in the languages you choose when a stream has them. Find it in Settings › Player."
+                        "Streyma can turn on subtitles in the languages you choose when a stream has them. Find it in Settings › Player."
                     )
                 )
             ]
@@ -87,7 +87,7 @@ nonisolated enum WhatsNewCatalog {
                     title: text("whatsNew.3_3.guideDefault.title", "Live TV Opens in the Guide"),
                     summary: text(
                         "whatsNew.3_3.guideDefault.summary",
-                        "See what’s on right away. If you chose the list layout before, Streamen keeps it."
+                        "See what’s on right away. If you chose the list layout before, Streyma keeps it."
                     )
                 ),
                 WhatsNewItem(
@@ -106,7 +106,7 @@ nonisolated enum WhatsNewCatalog {
                     title: text("whatsNew.3_3.languages.title", "Four New Languages"),
                     summary: text(
                         "whatsNew.3_3.languages.summary",
-                        "Streamen is now available in Dutch, Polish, Russian and Turkish."
+                        "Streyma is now available in Dutch, Polish, Russian and Turkish."
                     )
                 )
             ]
@@ -184,10 +184,10 @@ nonisolated enum WhatsNewCatalog {
                 WhatsNewItem(
                     id: "3.0.streamen-cloud",
                     symbol: "lock.icloud",
-                    title: text("whatsNew.3_0.streamenCloud.title", "Streamen Cloud"),
+                    title: text("whatsNew.3_0.streamenCloud.title", "Streyma Cloud"),
                     summary: text(
                         "whatsNew.3_0.streamenCloud.summary",
-                        "A private way to sync next to iCloud, which also works with Streamen on Android."
+                        "A private way to sync next to iCloud, which also works with Streyma on Android."
                     )
                 ),
                 WhatsNewItem(
@@ -196,7 +196,7 @@ nonisolated enum WhatsNewCatalog {
                     title: text("whatsNew.3_0.chooseSync.title", "Choose How to Sync"),
                     summary: text(
                         "whatsNew.3_0.chooseSync.summary",
-                        "Pick iCloud, Streamen Cloud or no sync when you set up Streamen."
+                        "Pick iCloud, Streyma Cloud or no sync when you set up Streyma."
                     )
                 ),
                 WhatsNewItem(

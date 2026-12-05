@@ -27,10 +27,13 @@
             let rows = TabLayoutSettings.listedTabs(
                 orderRaw: tabOrderRaw, showsContent: scope.isCombined || activePlaylist != nil
             )
-            List {
+            SettingsList {
                 Section {
                     ForEach(rows) { tab in
                         tabToggle(tab, scope: scope, activePlaylist: activePlaylist, homeForced: homeForced)
+                            .settingsReorderable(tab, in: rows) { offsets, destination in
+                                move(rows: rows, from: offsets, to: destination)
+                            }
                     }
                     .onMove { offsets, destination in
                         move(rows: rows, from: offsets, to: destination)
@@ -69,10 +72,14 @@
                 enabled: ($homeTabEnabled, $sportsTabEnabled),
                 store: (modelContext, cloudSync)
             )
-            return Toggle(tab.title, isOn: Binding(
+            return Toggle(isOn: Binding(
                 get: { state.isOn },
                 set: { if $0 != state.isOn { state.toggle?() } }
-            ))
+            )) {
+                // An icon on each row, like Home's Sections list, so the rows
+                // read as items to arrange rather than plain switches.
+                Label(tab.title, systemImage: tab.systemImage)
+            }
             .disabled(state.toggle == nil)
         }
 

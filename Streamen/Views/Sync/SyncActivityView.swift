@@ -221,7 +221,7 @@ struct SyncActivityHeader: View {
                 Section {
                     Button("Stop Sync", role: .destructive) { stopSync() }
                 } footer: {
-                    Text("You can keep using Streamen while your playlist syncs.")
+                    Text("You can keep using Streyma while your playlist syncs.")
                 }
             case let .failed(message):
                 Section {

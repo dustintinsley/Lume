@@ -40,7 +40,7 @@ nonisolated enum JellyfinError: LocalizedError {
         case let .serverError(code):
             String(localized: "Server error (HTTP \(code)).")
         case .invalidResponse:
-            String(localized: "The server returned a response Streamen could not read.")
+            String(localized: "The server returned a response Streyma could not read.")
         }
     }
 

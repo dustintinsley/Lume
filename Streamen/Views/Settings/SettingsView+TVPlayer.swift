@@ -166,7 +166,7 @@ import SwiftUI
                     }
 
                     // swiftlint:disable:next line_length
-                    Text("Streams open in the selected app instead of Streamen's player. Downloads always play in Streamen, and the built-in player is used when the app is not installed or the stream is outside the selected content.")
+                    Text("Streams open in the selected app instead of Streyma's player. Downloads always play in Streyma, and the built-in player is used when the app is not installed or the stream is outside the selected content.")
                         .font(.system(size: 20))
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, TVSettingsMetrics.rowHPadding)

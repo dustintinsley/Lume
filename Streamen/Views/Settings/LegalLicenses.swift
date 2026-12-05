@@ -54,7 +54,7 @@ nonisolated enum LegalInfo {
             } header: {
                 Text("Open Source")
             } footer: {
-                Text("Streamen's players are built on these open-source projects. Each remains under its own license, and its source code is available at the link shown. FFmpeg is a trademark of Fabrice Bellard.")
+                Text("Streyma's players are built on these open-source projects. Each remains under its own license, and its source code is available at the link shown. FFmpeg is a trademark of Fabrice Bellard.")
             }
         }
     }
@@ -106,7 +106,7 @@ nonisolated enum LegalInfo {
                         TVLegalRow(component: component)
                     }
                 }
-                Text("Streamen's players are built on these open-source projects. Each remains under its own license, with its source code at the address shown. FFmpeg is a trademark of Fabrice Bellard.")
+                Text("Streyma's players are built on these open-source projects. Each remains under its own license, with its source code at the address shown. FFmpeg is a trademark of Fabrice Bellard.")
                     .font(.system(size: 20))
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, TVSettingsMetrics.rowHPadding)

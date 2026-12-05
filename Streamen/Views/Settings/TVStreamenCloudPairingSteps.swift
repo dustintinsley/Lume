@@ -71,7 +71,7 @@
 
         var body: some View {
             VStack(alignment: .leading, spacing: 16) {
-                TVSettingsSectionLabel("Join Streamen Cloud")
+                TVSettingsSectionLabel("Join Streyma Cloud")
 
                 if let pairing = model.pairingCode {
                     HStack(alignment: .center, spacing: 40) {
@@ -109,7 +109,7 @@
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("On a device that already uses Streamen Cloud, open Settings ▸ Sync ▸ Add a Device and enter this code, or scan the QR code with that device’s camera.")
+                    Text("On a device that already uses Streyma Cloud, open Settings ▸ Sync ▸ Add a Device and enter this code, or scan the QR code with that device’s camera.")
                     Text(SyncSettingsPromptText.privacyNote)
                 }
                 .tvStreamenCloudFootnote()
@@ -187,7 +187,7 @@
                 Button("Cancel", role: .cancel) { model.discardPendingDevice() }
             } message: { device in
                 Text(verbatim: StreamenCloudPlatformName.displayName(for: device.platform) + "\n\n")
-                    + Text("Only add devices you own. The new device can read everything you sync with Streamen Cloud.")
+                    + Text("Only add devices you own. The new device can read everything you sync with Streyma Cloud.")
             }
             .onAppear {
                 Task { @MainActor in focus = .code }

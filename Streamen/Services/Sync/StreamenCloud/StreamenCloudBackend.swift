@@ -218,7 +218,7 @@ final class StreamenCloudBackend: SyncBackend {
             do {
                 try installTransport(for: stored)
             } catch {
-                Logger.sync.error("Streamen Cloud identity is unusable: the stored root key is malformed")
+                Logger.sync.error("Streyma Cloud identity is unusable: the stored root key is malformed")
             }
         case .notSet:
             identityReadFailed = false
@@ -431,7 +431,7 @@ final class StreamenCloudBackend: SyncBackend {
         switch reason {
         case .accountDeleted:
             keyStore.clear()
-            Logger.sync.notice("Streamen Cloud account was deleted: leaving")
+            Logger.sync.notice("Streyma Cloud account was deleted: leaving")
             deactivate(state: .accountDeleted)
         case .deviceRevoked:
             // The synchronizable identity stays: it belongs to the whole Apple
@@ -439,7 +439,7 @@ final class StreamenCloudBackend: SyncBackend {
             // it lets this device rejoin without a code. The device id has to
             // go, because the server never registers a revoked id again.
             settings.rotateDeviceID()
-            Logger.sync.notice("This device was removed from Streamen Cloud: leaving")
+            Logger.sync.notice("This device was removed from Streyma Cloud: leaving")
             deactivate(state: .revoked)
         }
         onAccountEnded?(reason)

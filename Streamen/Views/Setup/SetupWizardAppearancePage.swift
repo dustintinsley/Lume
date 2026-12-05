@@ -31,7 +31,7 @@ struct SetupAppearancePage: View {
                 wizard: wizard,
                 systemImage: "paintbrush.fill",
                 title: "Appearance",
-                subtitle: "How Streamen looks. You can change it any time in Settings ▸ Appearance."
+                subtitle: "How Streyma looks. You can change it any time in Settings ▸ Appearance."
             ) {
                 Section {
                     Picker("Appearance", selection: $appearanceRaw) {
@@ -42,7 +42,7 @@ struct SetupAppearancePage: View {
                     .pickerStyle(.inline)
                     .labelsHidden()
                 } footer: {
-                    Text("Follow the device appearance, or keep Streamen always in Dark or Light Mode.")
+                    Text("Follow the device appearance, or keep Streyma always in Dark or Light Mode.")
                 }
 
                 #if os(iOS) || os(macOS)

@@ -22,7 +22,7 @@ struct CloudSyncLaunchView: View {
     @State private var showSkip = false
 
     private var message: LocalizedStringKey {
-        checksStreamenCloud ? "Checking Streamen Cloud for your playlists…" : "Checking iCloud for your playlists…"
+        checksStreamenCloud ? "Checking Streyma Cloud for your playlists…" : "Checking iCloud for your playlists…"
     }
 
     var body: some View {

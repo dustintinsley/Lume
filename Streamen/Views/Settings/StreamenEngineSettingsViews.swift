@@ -90,7 +90,7 @@ import SwiftUI
                 }
             }
             .confirmationDialog(
-                "Restore the default Streamen Engine options?",
+                "Restore the default Streyma Engine options?",
                 isPresented: $showResetConfirmation,
                 titleVisibility: .visible
             ) {
@@ -110,7 +110,7 @@ import SwiftUI
             Form {
                 StreamenEngineSettingsForm()
             }
-            .platformNavigationTitle("Streamen Engine Options")
+            .platformNavigationTitle("Streyma Engine Options")
         }
     }
 
@@ -140,7 +140,7 @@ import SwiftUI
         var body: some View {
             VStack(alignment: .leading, spacing: 28) {
                 VStack(alignment: .leading, spacing: 8) {
-                    TVSettingsSectionLabel("Streamen Engine — Decoding")
+                    TVSettingsSectionLabel("Streyma Engine — Decoding")
                     TVOptionToggleRow(title: "Hardware Decoding", isOn: $hardwareDecode)
                     TVOptionCycleRow(
                         title: "Deinterlace",
@@ -161,7 +161,7 @@ import SwiftUI
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    TVSettingsSectionLabel("Streamen Engine — Network & Buffering")
+                    TVSettingsSectionLabel("Streyma Engine — Network & Buffering")
                     TVOptionToggleRow(title: "HTTP Reconnect", isOn: $httpReconnect)
                     TVOptionCycleRow(title: "Live Buffer", valueLabel: StreamenBufferPreset.label(liveBuffer)) {
                         liveBuffer = PlayerOptionCycle.next(liveBuffer, in: StreamenBufferPreset.values)
@@ -179,7 +179,7 @@ import SwiftUI
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    TVSettingsSectionLabel("Streamen Engine — Stream Analysis")
+                    TVSettingsSectionLabel("Streyma Engine — Stream Analysis")
                     TVOptionCycleRow(
                         title: "Probe Size",
                         valueLabel: (StreamenProbeSize(rawValue: probeSize) ?? .auto).label
@@ -193,7 +193,7 @@ import SwiftUI
                 TVOptionResetRow(title: "Restore Defaults") { showResetConfirmation = true }
             }
             .confirmationDialog(
-                "Restore the default Streamen Engine options?",
+                "Restore the default Streyma Engine options?",
                 isPresented: $showResetConfirmation,
                 titleVisibility: .visible
             ) {

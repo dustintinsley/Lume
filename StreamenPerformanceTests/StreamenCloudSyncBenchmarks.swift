@@ -158,7 +158,7 @@ final class StreamenCloudSyncBenchmarks: XCTestCase {
                 let result = try await transport.push()
                 outcome = await (result, transport.upsertEncodeCount)
             } catch {
-                XCTFail("Streamen Cloud push failed: \(error)")
+                XCTFail("Streyma Cloud push failed: \(error)")
             }
             finished.fulfill()
         }

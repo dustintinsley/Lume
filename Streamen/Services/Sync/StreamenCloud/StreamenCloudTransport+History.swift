@@ -62,9 +62,9 @@ extension StreamenCloudTransport {
             transactions = try history(after: storedToken, in: context)
         } catch {
             if let error = error as? SwiftDataError, error == .historyTokenExpired {
-                Logger.sync.notice("Streamen Cloud push history token expired: diffing every row")
+                Logger.sync.notice("Streyma Cloud push history token expired: diffing every row")
             } else {
-                Logger.sync.error("Streamen Cloud push history unreadable: diffing every row")
+                Logger.sync.error("Streyma Cloud push history unreadable: diffing every row")
             }
             return fullDiffHistory(in: context)
         }
@@ -103,7 +103,7 @@ extension StreamenCloudTransport {
             let token = try newest.map(Self.encode) ?? Self.historyStartToken
             return StreamenCloudPushHistory(scope: .everything, token: token)
         } catch {
-            Logger.sync.error("Streamen Cloud push history unreadable: the next push diffs every row again")
+            Logger.sync.error("Streyma Cloud push history unreadable: the next push diffs every row again")
             return StreamenCloudPushHistory(scope: .everything, token: nil)
         }
     }
@@ -128,7 +128,7 @@ extension StreamenCloudTransport {
                 predicate: #Predicate { $0.token < decoded }
             ))
         } catch {
-            Logger.sync.error("Streamen Cloud push history purge failed")
+            Logger.sync.error("Streyma Cloud push history purge failed")
         }
     }
 

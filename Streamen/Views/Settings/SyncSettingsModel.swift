@@ -100,7 +100,7 @@ final class SyncSettingsModel {
     }
 
     func leave(carryingPlaylists: Bool = true, using coordinator: CloudSyncCoordinator) {
-        run(failureTitle: "Couldn’t Leave Streamen Cloud") {
+        run(failureTitle: "Couldn’t Leave Streyma Cloud") {
             try await coordinator.leaveStreamenCloud(carryingPlaylists: carryingPlaylists)
         }
     }

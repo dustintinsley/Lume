@@ -87,7 +87,7 @@
 
 /* Begin PBXFileReference section */
 		C6339AC72FE20238008DDD93 /* Streamen.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Streamen.storekit; sourceTree = "<group>"; };
-		C67C02C02F880F2200842DBA /* Streamen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Streamen.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C67C02C02F880F2200842DBA /* Streyma.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Streyma.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C67C02D12F880F2400842DBA /* StreamenTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StreamenTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C67C02DB2F880F2400842DBA /* StreamenUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StreamenUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6AA31012FDD00020000AB01 /* StreamenWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StreamenWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -255,7 +255,7 @@
 		C67C02C12F880F2200842DBA /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C67C02C02F880F2200842DBA /* Streamen.app */,
+				C67C02C02F880F2200842DBA /* Streyma.app */,
 				C6AA31012FDD00020000AB01 /* StreamenWidgets.appex */,
 				C67C02D12F880F2400842DBA /* StreamenTests.xctest */,
 				C67C02DB2F880F2400842DBA /* StreamenUITests.xctest */,
@@ -301,7 +301,7 @@
 				C6FF000B2FC5A59D00484602 /* VLCKit */,
 			);
 			productName = Streamen;
-			productReference = C67C02C02F880F2200842DBA /* Streamen.app */;
+			productReference = C67C02C02F880F2200842DBA /* Streyma.app */;
 			productType = "com.apple.product-type.application";
 		};
 		C67C02D02F880F2400842DBA /* StreamenTests */ = {
@@ -677,7 +677,7 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "Streamen/Streamen-iOS.entitlements";
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = "Streamen/Streamen-iOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				ENABLE_APP_SANDBOX = YES;
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
@@ -687,7 +687,7 @@
 				INFOPLIST_FILE = Streamen/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Streamen needs access to your local network to find TVs, Cast devices and Philips Hue Bridges, and to reach media servers, WebDAV shares and recording servers running on it.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Streyma needs access to your local network to find TVs, Cast devices and Philips Hue Bridges, and to reach media servers, WebDAV shares and recording servers running on it.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -707,9 +707,10 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Streamen;
+				PRODUCT_NAME = Streyma;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STREAMEN_CLOUD_URL = "https://cloud.streamen.app";
@@ -741,7 +742,7 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "Streamen/Streamen-iOS.entitlements";
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = "Streamen/Streamen-iOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				ENABLE_APP_SANDBOX = YES;
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
@@ -751,7 +752,7 @@
 				INFOPLIST_FILE = Streamen/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Streamen needs access to your local network to find TVs, Cast devices and Philips Hue Bridges, and to reach media servers, WebDAV shares and recording servers running on it.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Streyma needs access to your local network to find TVs, Cast devices and Philips Hue Bridges, and to reach media servers, WebDAV shares and recording servers running on it.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -771,9 +772,10 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Streamen;
+				PRODUCT_NAME = Streyma;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STREAMEN_CLOUD_URL = "https://cloud.streamen.app";
@@ -912,12 +914,12 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -928,7 +930,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streamen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streamen";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streyma.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streyma";
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Debug;
@@ -938,12 +940,12 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -954,7 +956,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streamen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streamen";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streyma.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streyma";
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Release;
@@ -963,12 +965,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -988,12 +990,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -1078,7 +1080,7 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "Streamen/Streamen-iOS.entitlements";
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = "Streamen/Streamen-iOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				ENABLE_APP_SANDBOX = YES;
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = NO;
@@ -1088,7 +1090,7 @@
 				INFOPLIST_FILE = Streamen/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Streamen needs access to your local network to find TVs, Cast devices and Philips Hue Bridges, and to reach media servers, WebDAV shares and recording servers running on it.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Streyma needs access to your local network to find TVs, Cast devices and Philips Hue Bridges, and to reach media servers, WebDAV shares and recording servers running on it.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -1108,9 +1110,10 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Streamen;
+				PRODUCT_NAME = Streyma;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STREAMEN_CLOUD_URL = "https://cloud.streamen.app";
@@ -1133,12 +1136,12 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -1149,7 +1152,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streamen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streamen";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streyma.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streyma";
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Sideload;
@@ -1158,12 +1161,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -1184,17 +1187,17 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = StreamenWidgets/StreamenWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StreamenWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Streamen;
+				INFOPLIST_KEY_CFBundleDisplayName = Streyma;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen.StreamenWidgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -1216,17 +1219,17 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = StreamenWidgets/StreamenWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StreamenWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Streamen;
+				INFOPLIST_KEY_CFBundleDisplayName = Streyma;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen.StreamenWidgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -1248,17 +1251,17 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = StreamenWidgets/StreamenWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StreamenWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Streamen;
+				INFOPLIST_KEY_CFBundleDisplayName = Streyma;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen.StreamenWidgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -1280,16 +1283,16 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = StreamenTopShelf/StreamenTopShelf.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StreamenTopShelf/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Streamen;
+				INFOPLIST_KEY_CFBundleDisplayName = Streyma;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen.topshelf;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -1311,16 +1314,16 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = StreamenTopShelf/StreamenTopShelf.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StreamenTopShelf/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Streamen;
+				INFOPLIST_KEY_CFBundleDisplayName = Streyma;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen.topshelf;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -1342,16 +1345,16 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = StreamenTopShelf/StreamenTopShelf.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StreamenTopShelf/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Streamen;
+				INFOPLIST_KEY_CFBundleDisplayName = Streyma;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen.topshelf;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -1373,16 +1376,16 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = StreamenTopShelf/StreamenTopShelf.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StreamenTopShelf/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Streamen;
+				INFOPLIST_KEY_CFBundleDisplayName = Streyma;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen.topshelf;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -1404,12 +1407,12 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenPerformanceTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -1420,7 +1423,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streamen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streamen";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streyma.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streyma";
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Debug;
@@ -1430,12 +1433,12 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenPerformanceTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -1446,7 +1449,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streamen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streamen";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streyma.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streyma";
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Release;
@@ -1456,12 +1459,12 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenPerformanceTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -1472,7 +1475,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streamen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streamen";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streyma.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streyma";
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Sideload;
@@ -1482,12 +1485,12 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenPerformanceTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -1498,7 +1501,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streamen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streamen";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streyma.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streyma";
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Benchmark;
@@ -1569,7 +1572,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = Streamen/Streamen.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				ENABLE_APP_SANDBOX = YES;
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
@@ -1579,7 +1582,7 @@
 				INFOPLIST_FILE = Streamen/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Streamen needs access to your local network to find TVs, Cast devices and Philips Hue Bridges, and to reach media servers, WebDAV shares and recording servers running on it.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Streyma needs access to your local network to find TVs, Cast devices and Philips Hue Bridges, and to reach media servers, WebDAV shares and recording servers running on it.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -1599,9 +1602,10 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Streamen;
+				PRODUCT_NAME = Streyma;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STREAMEN_CLOUD_URL = "https://cloud.streamen.app";
@@ -1624,12 +1628,12 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -1640,7 +1644,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streamen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streamen";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Streyma.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Streyma";
 				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Benchmark;
@@ -1649,12 +1653,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = hardheaded.StreamenUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
@@ -1675,17 +1679,17 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = StreamenWidgets/StreamenWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 43;
+				CURRENT_PROJECT_VERSION = 50;
 				DEVELOPMENT_TEAM = LU7E273YNC;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StreamenWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Streamen;
+				INFOPLIST_KEY_CFBundleDisplayName = Streyma;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hardheaded.streamen.StreamenWidgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;

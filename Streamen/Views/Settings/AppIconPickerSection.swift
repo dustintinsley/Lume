@@ -27,7 +27,7 @@
                 Text("App Icon")
             } footer: {
                 #if os(macOS)
-                    Text("Sets the Dock icon while Streamen is open.")
+                    Text("Sets the Dock icon while Streyma is open.")
                 #endif
             }
         }

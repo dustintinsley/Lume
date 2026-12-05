@@ -83,7 +83,7 @@
                     .onSubmit { connectToAddress() }
                     .onChange(of: model.address) { model.addressDidChange() }
 
-                Text("The address of the computer running StreamenDVR. Without a port, Streamen uses \(String(StreamenDVRClient.defaultPort)).")
+                Text("The address of the computer running StreymaDVR. Without a port, Streyma uses \(String(StreamenDVRClient.defaultPort)).")
                     .font(.system(size: 22))
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, TVSettingsMetrics.rowHPadding)

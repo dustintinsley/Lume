@@ -29,10 +29,10 @@ private struct StreamenCloudMovedNoticeModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .alert("Sync moved to Streamen Cloud", isPresented: $isPresented) {
+            .alert("Sync moved to Streyma Cloud", isPresented: $isPresented) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Update Streamen on your other devices so they keep syncing.")
+                Text("Update Streyma on your other devices so they keep syncing.")
             }
             .rootNoticeGate(canShow: isEnabled && isPending && !wasShown, isPresented: $isPresented) {
                 wasShown = true
