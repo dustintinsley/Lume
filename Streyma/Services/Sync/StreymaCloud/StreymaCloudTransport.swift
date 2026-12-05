@@ -132,7 +132,7 @@ actor StreymaCloudTransport {
     /// Whether `meta` was written against another server's feed. Bookkeeping
     /// from before the server was recorded counts as this server's.
     func isFromAnotherServer(_ meta: StreamenCloudSyncMeta) -> Bool {
-        !meta.serverURL.isEmpty && meta.serverURL != serverURL
+        !meta.serverURL.isEmpty && StreymaCloudConfig.comparable(meta.serverURL) != serverURL
     }
 
     private func performPull() async throws -> StreymaCloudPullResult {

@@ -713,7 +713,7 @@
 				PRODUCT_NAME = Streyma;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
-				STREYMA_CLOUD_URL = "https://cloud.streamen.app";
+				STREYMA_CLOUD_URL = "https://cloud.streyma.app";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx xros xrsimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -778,7 +778,7 @@
 				PRODUCT_NAME = Streyma;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
-				STREYMA_CLOUD_URL = "https://cloud.streamen.app";
+				STREYMA_CLOUD_URL = "https://cloud.streyma.app";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx xros xrsimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1116,7 +1116,7 @@
 				PRODUCT_NAME = Streyma;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
-				STREYMA_CLOUD_URL = "https://cloud.streamen.app";
+				STREYMA_CLOUD_URL = "https://cloud.streyma.app";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx xros xrsimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1608,7 +1608,7 @@
 				PRODUCT_NAME = Streyma;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
-				STREYMA_CLOUD_URL = "https://cloud.streamen.app";
+				STREYMA_CLOUD_URL = "https://cloud.streyma.app";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx xros xrsimulator";
 				SUPPORTS_MACCATALYST = NO;

@@ -26,7 +26,7 @@ extension StreymaCloudBackend {
         } catch {
             throw StreymaCloudAccountError.pairingFailed
         }
-        guard StreymaCloudConfig.resolve(grant.serverURL.absoluteString) == serverURL else {
+        guard StreymaCloudConfig.comparable(grant.serverURL) == StreymaCloudConfig.comparable(serverURL) else {
             throw StreymaCloudAccountError.serverMismatch
         }
         try await join(StreymaCloudIdentity(accountId: grant.accountId, rootKey: grant.rootKey))

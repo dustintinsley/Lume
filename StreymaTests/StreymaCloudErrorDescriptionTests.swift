@@ -103,6 +103,10 @@ struct StreymaCloudErrorDescriptionTests {
         #expect(StreymaCloudConfig.serverKind(for: StreymaCloudAPI.stagingURL) == .staging)
         #expect(try StreymaCloudConfig.serverKind(for: #require(URL(string: "https://cloud.streamen.app/"))) == .official)
         #expect(StreymaCloudConfig.serverKind(for: StreymaCloudAPI.officialURL) == .official)
+        // The pre-rename addresses are the same servers.
+        #expect(StreymaCloudConfig.comparable(StreymaCloudAPI.legacyOfficialURL) == StreymaCloudConfig.comparable(StreymaCloudAPI.officialURL))
+        #expect(StreymaCloudConfig.comparable(StreymaCloudAPI.legacyStagingURL) == StreymaCloudConfig.comparable(StreymaCloudAPI.stagingURL))
+        #expect(StreymaCloudConfig.serverKind(for: StreymaCloudAPI.legacyStagingURL) == .staging)
         #expect(try StreymaCloudConfig.serverKind(for: #require(URL(string: "https://sync.example.test"))) == .custom)
     }
 }
