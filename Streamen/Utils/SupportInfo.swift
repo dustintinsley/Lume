@@ -11,22 +11,22 @@
 import Foundation
 
 nonisolated enum SupportInfo {
-    static let website = "http://streamen.app"
-    static let email = "support@streamen.app"
+    static let website = "http://streyma.app"
+    static let email = "support@streyma.app"
 
     /// App Store listing, and the deep link that opens straight to the
     /// write-a-review composer (`?action=write-review`).
     static let appStore = "https://apps.apple.com/app/id6832292870"
     static let appStoreReview = "https://apps.apple.com/app/id6832292870?action=write-review"
 
-    /// How to install and run a StreamenDVR server, linked from the Recording
+    /// How to install and run a StreymaDVR server, linked from the Recording
     /// Server settings.
-    static let recorderGuide = "https://streamen.app/dvr.htm"
+    static let recorderGuide = "https://streyma.app/dvr.htm"
 
     /// Scheme-stripped forms for compact on-screen display.
-    static let websiteDisplay = "streamen.app"
+    static let websiteDisplay = "streyma.app"
     static let appStoreDisplay = "App Store"
-    static let recorderGuideDisplay = "streamen.app/dvr.htm"
+    static let recorderGuideDisplay = "streyma.app/dvr.htm"
 
     static var websiteURL: URL? {
         URL(string: website)

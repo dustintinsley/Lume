@@ -61,7 +61,7 @@ nonisolated struct TraktClient {
 
     /// The redirect URI registered on the Trakt app, sent on refresh, where
     /// Trakt requires an exact match. The device flow never redirects to it.
-    static let redirectURI = "https://streamen.app/trakt/callback"
+    static let redirectURI = "https://streyma.app/trakt/callback"
 
     /// The pre-filled activation URL the user opens to approve a device code.
     static func activationURL(for userCode: String) -> URL? {
