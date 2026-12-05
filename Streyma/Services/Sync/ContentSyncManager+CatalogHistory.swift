@@ -18,7 +18,7 @@ extension ContentSyncManager {
 
     /// Name of the Streyma Cloud mirror's `ModelConfiguration`, stamped in
     /// `StreymaApp.makeStreymaCloudContainer()`.
-    static let streymaCloudMirrorConfigurationName = "StreymaCloudUserData"
+    static let streymaCloudMirrorConfigurationName = "StreamenCloudUserData" // store file name from the Streamen era; keep it
 
     /// Every user-data mirror configuration — the app's only named ones. Anything
     /// that looks for the catalog store or purges history must skip all of them.

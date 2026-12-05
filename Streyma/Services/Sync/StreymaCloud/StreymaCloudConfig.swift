@@ -52,7 +52,20 @@ nonisolated enum StreymaCloudConfig {
         comparable(url.absoluteString)
     }
 
+    /// Lowercased, trimmed and with the pre-rename addresses mapped to the
+    /// current ones, so `cloud.streamen.app` (stored by builds before 1.3.0;
+    /// that domain is retired) compares as `cloud.streyma.app`.
     static func comparable(_ url: String) -> String {
+        let trimmed = trim(url)
+        return legacyAliases[trimmed] ?? trimmed
+    }
+
+    private static func trim(_ url: String) -> String {
         url.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "/"))
     }
+
+    private static let legacyAliases: [String: String] = [
+        trim(StreymaCloudAPI.legacyOfficialURL.absoluteString): trim(StreymaCloudAPI.officialURL.absoluteString),
+        trim(StreymaCloudAPI.legacyStagingURL.absoluteString): trim(StreymaCloudAPI.stagingURL.absoluteString),
+    ]
 }

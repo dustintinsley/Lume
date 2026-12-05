@@ -28,7 +28,7 @@ nonisolated enum StreymaCloudVectorFiles {
         .deletingLastPathComponent() // StreymaTests
         .deletingLastPathComponent() // repo root
         .deletingLastPathComponent() // the sibling checkouts' parent
-        .appending(path: "StreymaCloud/spec/vectors")
+        .appending(path: "StreamenCloud/spec/vectors")
 
     static var siblingExists: Bool {
         FileManager.default.fileExists(atPath: vectorsURL.deletingLastPathComponent().path)

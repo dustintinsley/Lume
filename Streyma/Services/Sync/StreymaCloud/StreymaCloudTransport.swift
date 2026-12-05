@@ -62,7 +62,7 @@ actor StreymaCloudTransport {
 
     /// The `ModelContext.author` of every transport write, so a history reader
     /// can tell sync writes from the app's own.
-    nonisolated static let contextAuthor = "StreymaCloudTransport"
+    nonisolated static let contextAuthor = "StreamenCloudTransport" // written into SwiftData history; keep it
 
     /// `container` is the Streyma Cloud mirror (`StreymaApp.makeStreymaCloudContainer`),
     /// which carries the bookkeeping models too. `serverURL` is the server
@@ -132,7 +132,7 @@ actor StreymaCloudTransport {
     /// Whether `meta` was written against another server's feed. Bookkeeping
     /// from before the server was recorded counts as this server's.
     func isFromAnotherServer(_ meta: StreamenCloudSyncMeta) -> Bool {
-        !meta.serverURL.isEmpty && meta.serverURL != serverURL
+        !meta.serverURL.isEmpty && StreymaCloudConfig.comparable(meta.serverURL) != serverURL
     }
 
     private func performPull() async throws -> StreymaCloudPullResult {

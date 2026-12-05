@@ -494,7 +494,7 @@ final nonisolated class JellyfinClient: Sendable {
         // Informational only — the server shows it in its device/session list.
         let device = ProcessInfo.processInfo.hostName
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
-        return "MediaBrowser Client=\"Streamen\", Device=\"\(device)\", DeviceId=\"\(deviceId)\", Version=\"\(version)\""
+        return "MediaBrowser Client=\"Streyma\", Device=\"\(device)\", DeviceId=\"\(deviceId)\", Version=\"\(version)\""
     }
 
     private static var deviceId: String {
