@@ -2,11 +2,11 @@
 import PackageDescription
 
 /// This manifest exists only to vendor developer tooling — it does NOT build the
-/// Streamen app (that's Streamen.xcodeproj). It pins the git-hook + lint/format tools as
+/// Streyma app (that's Streyma.xcodeproj). It pins the git-hook + lint/format tools as
 /// SPM plugins so contributors don't need separate Homebrew/Mint installs.
 /// Hook definitions live in lefthook.yml; set up via Scripts/setup.sh.
 let package = Package(
-    name: "StreamenTooling",
+    name: "StreymaTooling",
     dependencies: [
         .package(url: "https://github.com/csjones/lefthook-plugin.git", exact: "2.1.9"),
         .package(url: "https://github.com/SimplyDanny/SwiftLintPlugins.git", exact: "0.63.2"),

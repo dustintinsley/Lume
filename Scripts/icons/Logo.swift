@@ -3,7 +3,7 @@ import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
 
-// The Streamen logo, redrawn as vector geometry on a 1024-point canvas
+// The Streyma logo, redrawn as vector geometry on a 1024-point canvas
 // (y down), traced from the original 1024px artwork. `draw` re-centres the
 // logo's bounding box on the canvas.
 

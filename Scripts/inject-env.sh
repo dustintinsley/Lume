@@ -110,10 +110,12 @@ else
     echo "warning: MDBLIST_CLIENT_ID not set in .env — MDBList account sync will be hidden"
 fi
 
-# Optional: without it the per-configuration STREAMEN_CLOUD_URL build setting
+# Optional: without it the per-configuration STREYMA_CLOUD_URL build setting
 # stays (production in every configuration).
-STREAMEN_CLOUD_URL="$(read_env STREAMEN_CLOUD_URL)"
-if [ -n "$STREAMEN_CLOUD_URL" ]; then
-    set_plist StreamenCloudServerURL "$STREAMEN_CLOUD_URL"
-    echo "Injected STREAMEN_CLOUD_URL into Info.plist"
+STREYMA_CLOUD_URL="$(read_env STREYMA_CLOUD_URL)"
+# Older .env files use the pre-rename name.
+[ -n "$STREYMA_CLOUD_URL" ] || STREYMA_CLOUD_URL="$(read_env STREAMEN_CLOUD_URL)"
+if [ -n "$STREYMA_CLOUD_URL" ]; then
+    set_plist StreymaCloudServerURL "$STREYMA_CLOUD_URL"
+    echo "Injected STREYMA_CLOUD_URL into Info.plist"
 fi

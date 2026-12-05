@@ -1,6 +1,6 @@
 import AppKit
 
-// Generates every Streamen app icon asset from the vector logo in Logo.swift:
+// Generates every Streyma app icon asset from the vector logo in Logo.swift:
 // the primary icon (Streamen.icon, SVG layer), an alternate iOS icon set per
 // colourway at every size, the picker / Dock artwork, the tvOS layered
 // icons and Top Shelf banners, and the visionOS layered icon (StreamenVision).

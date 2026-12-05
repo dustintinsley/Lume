@@ -7,7 +7,7 @@
 # Packages resolve once, up front, into the shared CLI package clone; the three
 # builds then run side by side without resolving again (three resolves into one
 # clone at once trip over each other). Each builds into its own -derivedDataPath
-# (/tmp/streamen-check-<label>), unsigned, for a simulator or the Mac — no device
+# (/tmp/streyma-check-<label>), unsigned, for a simulator or the Mac — no device
 # or provisioning needed. Warnings are listed but don't fail the check.
 #
 # Usage: Scripts/check-all-platforms.sh [ios|macos|tvos …]   (default: all three)
@@ -15,8 +15,8 @@ set -uo pipefail
 
 root="$(git rev-parse --show-toplevel)"
 cd "$root" || exit 1
-packages=~/Library/Developer/Streamen-SharedSPM
-logs="$(mktemp -d -t streamen-check)"
+packages=~/Library/Developer/Streyma-SharedSPM
+logs="$(mktemp -d -t streyma-check)"
 
 destination() {
   case "$1" in
@@ -31,7 +31,7 @@ platforms=("$@")
 [ ${#platforms[@]} -eq 0 ] && platforms=(ios macos tvos)
 
 echo "Resolving packages…"
-if ! xcodebuild -resolvePackageDependencies -project Streamen.xcodeproj -scheme Streamen \
+if ! xcodebuild -resolvePackageDependencies -project Streyma.xcodeproj -scheme Streyma \
   -clonedSourcePackagesDirPath "$packages" >"$logs/resolve.log" 2>&1; then
   echo "✗ package resolution FAILED — errors:"
   grep -E "error:" "$logs/resolve.log" | sort -u | head -20 | sed 's/^/    /'
@@ -49,9 +49,9 @@ for platform in "${platforms[@]}"; do
   [ "$platform" != macos ] && arch=(ARCHS=arm64)
   echo "Building $platform…"
   xcodebuild build \
-    -project Streamen.xcodeproj -scheme Streamen -configuration Debug \
+    -project Streyma.xcodeproj -scheme Streyma -configuration Debug \
     -destination "$dest" \
-    -derivedDataPath "/tmp/streamen-check-$platform" \
+    -derivedDataPath "/tmp/streyma-check-$platform" \
     -clonedSourcePackagesDirPath "$packages" \
     -disableAutomaticPackageResolution \
     CODE_SIGNING_ALLOWED=NO ${arch[@]+"${arch[@]}"} \
