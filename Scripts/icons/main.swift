@@ -1,6 +1,6 @@
 import AppKit
 
-// Generates every Streamen app icon asset from the vector logo in Logo.swift:
+// Generates every Streyma app icon asset from the vector logo in Logo.swift:
 // the primary icon (Streamen.icon, SVG layer), an alternate iOS icon set per
 // colourway at every size, the picker / Dock artwork, the tvOS layered
 // icons and Top Shelf banners, and the visionOS layered icon (StreamenVision).
@@ -209,7 +209,7 @@ func writeImageStack(_ dir: String, v: Variant, sizes: [(scale: Int, w: Int, h: 
     }
 }
 
-/// Top Shelf: logo plus the "Streamen" wordmark, centred on a glow.
+/// Top Shelf: logo plus the "Streyma" wordmark, centred on a glow.
 func topShelf(_ v: Variant, width: Int, height: Int) -> CGContext {
     let ctx = tvBack(v, width: width, height: height, glow: 0.16)
     let h = CGFloat(height)
@@ -218,7 +218,7 @@ func topShelf(_ v: Variant, width: Int, height: Int) -> CGContext {
     let fontSize = h * 0.16
     let base = NSFont.systemFont(ofSize: fontSize, weight: .regular)
     let font = base.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: fontSize) } ?? base
-    let text = NSAttributedString(string: "Streamen", attributes: [
+    let text = NSAttributedString(string: "Streyma", attributes: [
         .font: font, .foregroundColor: NSColor.white, .kern: fontSize * 0.01,
     ])
     let textSize = text.size()

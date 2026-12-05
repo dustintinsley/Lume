@@ -13,13 +13,13 @@ on:
         description: Existing release tag to (re)build sideload assets for (e.g. v1.2.0)
         required: true
       engine_ref:
-        description: StreamenEngine ref to build against (defaults to the pinned version)
+        description: StreymaEngine ref to build against (defaults to the pinned version)
         required: false
       recorder_ref:
-        description: StreamenDVR ref to build against (defaults to the pinned version)
+        description: StreymaDVR ref to build against (defaults to the pinned version)
         required: false
       cloud_ref:
-        description: StreamenCloud ref to build against (defaults to the pinned version)
+        description: StreymaCloud ref to build against (defaults to the pinned version)
         required: false
 
 # The build jobs attach assets to the release, which requires write access to
@@ -33,20 +33,20 @@ permissions:
 # event this is the published tag; on manual dispatch it's the input.
 env:
   RELEASE_TAG: ${{ github.event.inputs.tag || github.event.release.tag_name }}
-  # StreamenEngine (the beta 4th playback engine) is referenced by the project as a
+  # StreymaEngine (the beta 4th playback engine) is referenced by the project as a
   # *local* SPM package at ../StreamenEngine, so the sibling repo has to exist on the
   # runner or `xcodebuild archive` dies at "Could not resolve package
   # dependencies" before compiling anything.
   #
   # Pinned rather than tracking the engine's main: app↔engine commits are paired
   # by hand, so a drifting engine would break this archive with no change on
-  # Streamen's side. Bump this when a release needs newer engine code.
+  # Streyma's side. Bump this when a release needs newer engine code.
   ENGINE_REF: ${{ github.event.inputs.engine_ref || 'dustin-custom-v2' }}
-  # StreamenDVRKit (the DVR client) is the same story: a local package at
-  # ../StreamenDVR/Kit, pinned to the StreamenDVR tag the app was built with.
+  # StreymaDVRKit (the DVR client) is the same story: a local package at
+  # ../StreamenDVR/Kit, pinned to the StreymaDVR tag the app was built with.
   RECORDER_REF: ${{ github.event.inputs.recorder_ref || 'dustin-custom-v2' }}
-  # StreamenCloudKit (the Streamen Cloud sync client) likewise: a local package at
-  # ../StreamenCloud/StreamenCloudKit. Tracks main until StreamenCloud cuts its first tag.
+  # StreymaCloudKit (the Streyma Cloud sync client) likewise: a local package at
+  # ../StreamenCloud/StreymaCloudKit. Tracks main until StreymaCloud cuts its first tag.
   CLOUD_REF: ${{ github.event.inputs.cloud_ref || 'dustin-custom-v2' }}
 
 jobs:
@@ -80,44 +80,44 @@ jobs:
     # are unaffected.
     defaults:
       run:
-        working-directory: Streamen
+        working-directory: Streyma
 
     steps:
-      # Streamen, StreamenEngine, StreamenDVR and StreamenCloud are checked out as
+      # Streyma, StreymaEngine, StreymaDVR and StreymaCloud are checked out as
       # *siblings* rather than the app sitting at the workspace root, because the
       # project references the engine and the two kits by relative path
-      # (../StreamenEngine, ../StreamenDVR/Kit, ../StreamenCloud/StreamenCloudKit) and
+      # (../StreamenEngine, ../StreamenDVR/Kit, ../StreamenCloud/StreymaCloudKit) and
       # actions/checkout refuses any `path` outside $GITHUB_WORKSPACE. All four
       # therefore live one level down inside it.
-      - name: Checkout Streamen
+      - name: Checkout Streyma
         uses: actions/checkout@v5
         with:
           ref: ${{ env.RELEASE_TAG }}
-          path: Streamen
+          path: Streyma
 
       # No FFmpeg build needed: with BinaryDependencies/ absent (it's gitignored,
       # so a fresh clone never has it) the engine's Package.swift falls back to a
       # checksum-pinned FFmpeg.xcframework downloaded from a GitHub release.
-      - name: Checkout StreamenEngine
+      - name: Checkout StreymaEngine
         uses: actions/checkout@v5
         with:
           repository: dustintinsley/StreamenEngine
           ref: ${{ env.ENGINE_REF }}
-          path: StreamenEngine
+          path: StreymaEngine
 
-      - name: Checkout StreamenDVR
+      - name: Checkout StreymaDVR
         uses: actions/checkout@v5
         with:
           repository: dustintinsley/StreamenDVR
           ref: ${{ env.RECORDER_REF }}
-          path: StreamenDVR
+          path: StreymaDVR
 
-      - name: Checkout StreamenCloud
+      - name: Checkout StreymaCloud
         uses: actions/checkout@v5
         with:
           repository: dustintinsley/StreamenCloud
           ref: ${{ env.CLOUD_REF }}
-          path: StreamenCloud
+          path: StreymaCloud
 
       # Pinned, not latest-stable: latest-stable silently fell back to Xcode 26
       # (iOS 26.5 SDK) while the App Store build used 27. Keep this on the
@@ -166,11 +166,11 @@ jobs:
       - name: Archive (Sideload, unsigned)
         run: |
           xcodebuild archive \
-            -project Streamen.xcodeproj \
-            -scheme Streamen \
+            -project Streyma.xcodeproj \
+            -scheme Streyma \
             -configuration Sideload \
             -destination '${{ matrix.destination }}' \
-            -archivePath "$RUNNER_TEMP/Streamen-Sideload.xcarchive" \
+            -archivePath "$RUNNER_TEMP/Streyma-Sideload.xcarchive" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
@@ -182,12 +182,12 @@ jobs:
         if: matrix.format == 'ipa'
         run: |
           VERSION="$RELEASE_TAG"
-          APP=$(find "$RUNNER_TEMP/Streamen-Sideload.xcarchive/Products" -name "*.app" | head -1)
+          APP=$(find "$RUNNER_TEMP/Streyma-Sideload.xcarchive/Products" -name "*.app" | head -1)
 
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           cp -r "$APP" "$RUNNER_TEMP/ipa/Payload/"
           cd "$RUNNER_TEMP/ipa"
-          zip -r "$RUNNER_TEMP/Streamen-${VERSION}-${{ matrix.platform }}-Sideload.ipa" Payload
+          zip -r "$RUNNER_TEMP/Streyma-${VERSION}-${{ matrix.platform }}-Sideload.ipa" Payload
 
       # ── Package: zip (macOS) ────────────────────────────────────────────────
       # ditto preserves symlinks and resource forks inside the .app bundle.
@@ -196,15 +196,15 @@ jobs:
         if: matrix.format == 'zip'
         run: |
           VERSION="$RELEASE_TAG"
-          APP=$(find "$RUNNER_TEMP/Streamen-Sideload.xcarchive/Products" -name "*.app" | head -1)
+          APP=$(find "$RUNNER_TEMP/Streyma-Sideload.xcarchive/Products" -name "*.app" | head -1)
 
           ditto -c -k --sequesterRsrc --keepParent \
             "$APP" \
-            "$RUNNER_TEMP/Streamen-${VERSION}-macOS-Sideload.zip"
+            "$RUNNER_TEMP/Streyma-${VERSION}-macOS-Sideload.zip"
 
       # ── Attach to release ────────────────────────────────────────────────────
       - name: Upload to release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.RELEASE_TAG }}
-          files: ${{ runner.temp }}/Streamen-${{ env.RELEASE_TAG }}-${{ matrix.platform }}-Sideload.${{ matrix.format }}
+          files: ${{ runner.temp }}/Streyma-${{ env.RELEASE_TAG }}-${{ matrix.platform }}-Sideload.${{ matrix.format }}
