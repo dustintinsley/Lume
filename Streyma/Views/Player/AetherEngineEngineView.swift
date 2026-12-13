@@ -75,6 +75,7 @@ import SwiftUI
         #endif
 
         @Environment(\.dismiss) private var dismiss
+        @Environment(\.playerWillDismiss) private var playerWillDismiss
         @Environment(\.scenePhase) private var scenePhase
         /// The player page this engine runs in, for `PlayerPipParking`.
         @Environment(\.playerPageID) private var pageID
@@ -84,7 +85,7 @@ import SwiftUI
         var body: some View {
             ZStack {
                 Color.black
-                    .ignoresSafeArea()
+                    .playerSurfaceIgnoresSafeArea()
 
                 AetherEngineVideoSurface(videoView: coordinator.videoView)
                     .foldedAboveHinge(playerFold)
@@ -103,7 +104,7 @@ import SwiftUI
                 // Catches taps over the engine's view, which would otherwise
                 // swallow them before SwiftUI's gesture sees them.
                 tapCatcher
-                    .ignoresSafeArea()
+                    .playerSurfaceIgnoresSafeArea()
 
                 if isControlsVisible, coordinator.hasStartedPlayback, !loadFailed {
                     controlsOverlay
@@ -480,7 +481,7 @@ import SwiftUI
             #if os(macOS)
                 MacPlayerWindowRouter.shared.closePlayer()
             #else
-                dismiss.dismissPlayer()
+                dismiss.dismissPlayer(playerWillDismiss)
             #endif
         }
 

@@ -120,6 +120,7 @@ struct StreymaEngineEngineView: View {
     #endif
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.playerWillDismiss) private var playerWillDismiss
     @Environment(\.scenePhase) private var scenePhase
     /// The player page this engine runs in, for `PlayerPipParking`.
     @Environment(\.playerPageID) private var pageID
@@ -129,7 +130,7 @@ struct StreymaEngineEngineView: View {
     var body: some View {
         ZStack {
             Color.black
-                .ignoresSafeArea()
+                .playerSurfaceIgnoresSafeArea()
 
             StreymaEngineVideoSurface(coordinator: coordinator)
                 .foldedAboveHinge(playerFold)
@@ -150,7 +151,7 @@ struct StreymaEngineEngineView: View {
             // the engine's render layer, which can otherwise swallow touches
             // before SwiftUI's gesture sees them.
             tapCatcher
-                .ignoresSafeArea()
+                .playerSurfaceIgnoresSafeArea()
 
             // Hold the controls back until the stream starts, so the loading
             // indicator stands in for a player that would otherwise look paused
@@ -514,7 +515,7 @@ struct StreymaEngineEngineView: View {
         #if os(macOS)
             MacPlayerWindowRouter.shared.closePlayer()
         #else
-            dismiss.dismissPlayer()
+            dismiss.dismissPlayer(playerWillDismiss)
         #endif
     }
 

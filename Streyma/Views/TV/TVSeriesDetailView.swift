@@ -466,8 +466,10 @@
                 tmdbId = await TMDBTitleMatch.seriesID(for: series, context: modelContext)
             }
             guard let tmdbId else { return }
-            let manager = ContentSyncManager(modelContainer: modelContext.container)
-            await manager.enrichSeries(id: series.id, tmdbId: tmdbId)
+            // On the view's own context, like `SeriesDetailView`: replacing the
+            // cast from a background context left this screen holding deleted
+            // `CastMember`s, and the next render trapped reading one.
+            guard await enrichSeriesDetails(series, tmdbId: tmdbId, context: modelContext) else { return }
             refreshToken = UUID()
         }
     }

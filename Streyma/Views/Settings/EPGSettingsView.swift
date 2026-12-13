@@ -19,6 +19,7 @@ struct EPGSettingsView: View {
     @Query(sort: \EPGSource.addedAt) private var sources: [EPGSource]
     @State private var epgSync = EPGSyncService.shared
     @AppStorage(SyncFrequency.epgStorageKey) private var freqRaw = SyncFrequency.epgDefaultValue.rawValue
+    @AppStorage(LiveTVGuideSettings.historyHoursKey) private var historyHoursRaw = LiveTVGuideSettings.historyHoursDefault
 
     @State private var showingAdd = false
     /// The source a row's context menu asked to delete, awaiting confirmation.
@@ -32,6 +33,13 @@ struct EPGSettingsView: View {
         Binding(
             get: { SyncFrequency.resolveEPG(freqRaw) },
             set: { freqRaw = $0.rawValue }
+        )
+    }
+
+    private var historyWindow: Binding<GuideHistoryWindow> {
+        Binding(
+            get: { GuideHistoryWindow(snapping: historyHoursRaw) },
+            set: { historyHoursRaw = $0.rawValue }
         )
     }
 
@@ -137,6 +145,7 @@ struct EPGSourceDeleteMessage: View {
             SettingsList {
                 sourcesSection
                 refreshSection
+                historySection
             }
             .platformNavigationTitle("TV Guide")
             .sheet(isPresented: $showingAdd) {
@@ -204,6 +213,19 @@ struct EPGSourceDeleteMessage: View {
                 Text("Automatic Refresh")
             } footer: {
                 Text("The TV guide refreshes automatically in the background at this interval.")
+            }
+        }
+
+        var historySection: some View {
+            Section {
+                Picker("Guide History", selection: historyWindow) {
+                    ForEach(GuideHistoryWindow.allCases) { window in
+                        Text(window.displayName).tag(window)
+                    }
+                }
+                .pickerStyle(.menu)
+            } footer: {
+                Text("How far back the TV guide shows programmes on channels with catch-up. Your provider decides how much can actually be replayed.")
             }
         }
     }
@@ -306,6 +328,7 @@ struct EPGSourceDeleteMessage: View {
                 tvSourcesSection
                 tvAddSection
                 tvRefreshSection
+                tvHistorySection
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -462,6 +485,23 @@ struct EPGSourceDeleteMessage: View {
                 }
 
                 Text("The TV guide refreshes automatically in the background at this interval.")
+                    .font(.system(size: 20))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, TVSettingsMetrics.rowHPadding)
+                    .padding(.top, 6)
+            }
+        }
+
+        var tvHistorySection: some View {
+            VStack(alignment: .leading, spacing: 8) {
+                TVOptionCycleRow(
+                    title: "Guide History",
+                    valueLabel: String(localized: historyWindow.wrappedValue.displayName)
+                ) {
+                    historyHoursRaw = PlayerOptionCycle.next(historyHoursRaw, in: GuideHistoryWindow.self)
+                }
+
+                Text("How far back the TV guide shows programmes on channels with catch-up. Your provider decides how much can actually be replayed.")
                     .font(.system(size: 20))
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, TVSettingsMetrics.rowHPadding)

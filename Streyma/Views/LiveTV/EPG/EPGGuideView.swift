@@ -28,7 +28,62 @@ struct EPGGuidePreviewInputs {
     var hero: GuideHeroModel?
 }
 
+/// Reads Settings › TV Guide › Guide History and rebuilds the guide, timeline
+/// included, when it changes.
 struct EPGGuideView: View {
+    let scope: LiveChannelScope
+    let catalogScope: CatalogScope
+    let sort: ContentSortOption
+    let onPlay: (LiveStream) -> Void
+    let onPlayCatchup: (LiveStream, EPGProgramCell) -> Void
+    let onStartMultiView: (LiveStream) -> Void
+    let focusToken: Int
+    let onDidClaimFocus: () -> Void
+    let preview: EPGGuidePreviewInputs
+
+    @AppStorage(LiveTVGuideSettings.historyHoursKey) private var historyHoursRaw = LiveTVGuideSettings.historyHoursDefault
+
+    init(
+        scope: LiveChannelScope,
+        catalogScope: CatalogScope,
+        sort: ContentSortOption,
+        onPlay: @escaping (LiveStream) -> Void,
+        onPlayCatchup: @escaping (LiveStream, EPGProgramCell) -> Void = { _, _ in },
+        onStartMultiView: @escaping (LiveStream) -> Void = { _ in },
+        focusToken: Int = 0,
+        onDidClaimFocus: @escaping () -> Void = {},
+        preview: EPGGuidePreviewInputs = .init()
+    ) {
+        self.scope = scope
+        self.catalogScope = catalogScope
+        self.sort = sort
+        self.onPlay = onPlay
+        self.onPlayCatchup = onPlayCatchup
+        self.onStartMultiView = onStartMultiView
+        self.focusToken = focusToken
+        self.onDidClaimFocus = onDidClaimFocus
+        self.preview = preview
+    }
+
+    var body: some View {
+        let hoursBehind = LiveTVGuideSettings.historyHours(raw: historyHoursRaw)
+        EPGGuideContent(
+            scope: scope,
+            catalogScope: catalogScope,
+            sort: sort,
+            onPlay: onPlay,
+            onPlayCatchup: onPlayCatchup,
+            onStartMultiView: onStartMultiView,
+            focusToken: focusToken,
+            onDidClaimFocus: onDidClaimFocus,
+            preview: preview,
+            hoursBehind: hoursBehind
+        )
+        .id(hoursBehind)
+    }
+}
+
+private struct EPGGuideContent: View {
     let scope: LiveChannelScope
     let catalogScope: CatalogScope
     let onPlay: (LiveStream) -> Void
@@ -78,17 +133,20 @@ struct EPGGuideView: View {
     @AppStorage(ChannelGuideFilter.onlyWithGuideKey) private var onlyWithGuide = ChannelGuideFilter.onlyWithGuideDefault
     /// Guide channel ids with listings, for Only Channels with Guide; nil until looked up.
     @State private var channelsWithGuide: Set<String>?
+    /// How far back the guide reaches (Settings › Live TV › Guide history).
+    private let hoursBehind: Int
 
     init(
         scope: LiveChannelScope,
         catalogScope: CatalogScope,
         sort: ContentSortOption,
         onPlay: @escaping (LiveStream) -> Void,
-        onPlayCatchup: @escaping (LiveStream, EPGProgramCell) -> Void = { _, _ in },
-        onStartMultiView: @escaping (LiveStream) -> Void = { _ in },
-        focusToken: Int = 0,
-        onDidClaimFocus: @escaping () -> Void = {},
-        preview: EPGGuidePreviewInputs = .init()
+        onPlayCatchup: @escaping (LiveStream, EPGProgramCell) -> Void,
+        onStartMultiView: @escaping (LiveStream) -> Void,
+        focusToken: Int,
+        onDidClaimFocus: @escaping () -> Void,
+        preview: EPGGuidePreviewInputs,
+        hoursBehind: Int
     ) {
         self.scope = scope
         self.catalogScope = catalogScope
@@ -99,15 +157,16 @@ struct EPGGuideView: View {
         self.onDidClaimFocus = onDidClaimFocus
         self.preview = preview
 
-        _timeline = State(initialValue: Self.timeline(pointsPerMinute: EPGMetrics.current.pointsPerMinute))
+        self.hoursBehind = hoursBehind
+        _timeline = State(initialValue: Self.timeline(pointsPerMinute: EPGMetrics.current.pointsPerMinute, hoursBehind: hoursBehind))
         _streams = Query(LiveChannelQuery.descriptor(for: scope, sort: sort))
     }
 
     /// A longer reach into the past than the default: aired programmes on
     /// archive channels are replayable from here, so the window doubles as a
     /// catch-up browser.
-    private static func timeline(pointsPerMinute: CGFloat) -> EPGTimeline {
-        EPGTimeline.live(now: Date(), pointsPerMinute: pointsPerMinute, hoursBehind: 12)
+    private static func timeline(pointsPerMinute: CGFloat, hoursBehind: Int) -> EPGTimeline {
+        EPGTimeline.live(now: Date(), pointsPerMinute: pointsPerMinute, hoursBehind: Double(hoursBehind))
     }
 
     /// The scale the time span setting asks for at the guide's current width.
@@ -159,7 +218,7 @@ struct EPGGuideView: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { guideWidth = $0 }
         .onChange(of: targetPointsPerMinute) { _, pointsPerMinute in
             guard pointsPerMinute != timeline.pointsPerMinute else { return }
-            timeline = Self.timeline(pointsPerMinute: pointsPerMinute)
+            timeline = Self.timeline(pointsPerMinute: pointsPerMinute, hoursBehind: hoursBehind)
         }
         // Reload when the channel set or the scale changes, or a guide import
         // settles. Keyed on `isSyncing` (which flips twice per sync) rather than
@@ -323,9 +382,14 @@ struct EPGGuideView: View {
         }
 
         var body: some View {
-            EPGGuideView(scope: .category(category.id), catalogScope: .empty, sort: .playlist) { _ in }
-                .modelContainer(container)
-                .frame(minHeight: 520)
+            EPGGuideView(
+                scope: .category(category.id),
+                catalogScope: .empty,
+                sort: .playlist,
+                onPlay: { _ in }
+            )
+            .modelContainer(container)
+            .frame(minHeight: 520)
         }
     }
 #endif

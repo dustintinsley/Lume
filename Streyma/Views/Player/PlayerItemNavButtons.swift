@@ -39,6 +39,8 @@ import SwiftUI
         /// which is the single glass surface around it.
         var isCompact = false
 
+        @Environment(\.playerControlsMetrics) private var metrics
+
         var body: some View {
             switch neighbours.axis {
             case .episode:
@@ -81,9 +83,9 @@ import SwiftUI
                 MacPlayerBarGlyph.image(systemName, dimmed: dimmed)
             } else {
                 Image(systemName: systemName)
-                    .font(.system(size: 22, weight: .semibold))
+                    .font(.system(size: metrics.skipGlyphSize, weight: .semibold))
                     .foregroundStyle(dimmed ? .white.opacity(0.55) : .white)
-                    .frame(width: 60, height: 60)
+                    .frame(width: metrics.skipDiameter, height: metrics.skipDiameter)
                     .contentShape(Circle())
                     .glassEffectCompat(.regularInteractive, in: Circle())
             }

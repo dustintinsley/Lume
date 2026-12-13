@@ -14,6 +14,8 @@ struct FullScreenPlayerView: View {
     let media: PlayableMedia
 
     @Environment(\.dismiss) private var dismiss
+    /// Drops the portrait split layout while the player closes.
+    @State private var isDismissing = false
     @Environment(\.modelContext) var modelContext
     @Environment(\.scenePhase) private var scenePhase
     /// Optional so previews (which don't inject it) don't crash.
@@ -242,11 +244,18 @@ struct FullScreenPlayerView: View {
             // and a top bar laid out in the status-bar / Dynamic-Island region
             // collides with the clock and cellular indicators.
             #if os(iOS)
-                playerView
+                PlayerPortraitContainer(
+                    media: activeMedia,
+                    onSelect: switchMedia,
+                    isDismissing: isDismissing,
+                    video: { playerView }
+                )
+                .environment(\.playerWillDismiss, willDismiss)
             #else
                 playerView
                     .playerVolumeSession()
                     .ignoresSafeArea()
+                    .persistentSystemOverlays(.hidden)
             #endif
 
             // VLCKit and KSPlayer ship their own close button inside the
@@ -261,10 +270,6 @@ struct FullScreenPlayerView: View {
                     .macWindowButtonsInset()
             }
         }
-        #if os(iOS)
-        .statusBarHidden(true)
-        #endif
-        .persistentSystemOverlays(.hidden)
         .preferredColorScheme(.dark)
         .playerOrientationLock()
         .modifier(PlayerFoldTracking())
@@ -529,8 +534,12 @@ struct FullScreenPlayerView: View {
         #if os(macOS)
             MacPlayerWindowRouter.shared.closePlayer()
         #else
-            dismiss.dismissPlayer()
+            dismiss.dismissPlayer(willDismiss)
         #endif
+    }
+
+    private var willDismiss: PlayerWillDismissAction {
+        PlayerWillDismissAction { isDismissing = true }
     }
 
     /// Seconds between progress samples. These only write `UserDefaults` now, so

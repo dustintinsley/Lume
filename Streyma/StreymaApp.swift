@@ -33,13 +33,20 @@ struct StreymaApp: App {
     #endif
 
     init() {
-        // First, so the launch marker precedes anything the setup below logs.
+        // Before anything adds a key to `UserDefaults`, the session marker
+        // included: on tvOS an oversized domain ends the app at the first one
+        // that does. It logs nothing itself.
+        if !Self.isTestOrPreviewHost {
+            SettingsFootprint.reclaimAtLaunch()
+        }
+        // First to log, so the launch marker precedes anything the setup below logs.
         DiagnosticSession.start()
         #if os(macOS)
             // The app has its own tabs; macOS window tabbing ("Show Tab Bar")
             // would only stack its main, player and Multi-View windows.
             NSWindow.allowsAutomaticWindowTabbing = false
         #endif
+        SettingsFootprint.logLaunchState()
         if CommandLine.arguments.contains("-ui-testing") {
             UITestLaunchReset.resetDeviceTabLayout()
         }

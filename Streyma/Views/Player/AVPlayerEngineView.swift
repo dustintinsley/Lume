@@ -101,6 +101,7 @@ struct AVPlayerEngineView: View {
     #endif
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.playerWillDismiss) private var playerWillDismiss
     @Environment(\.scenePhase) private var scenePhase
     /// The player page this engine runs in, for `PlayerPipParking`.
     @Environment(\.playerPageID) private var pageID
@@ -121,7 +122,7 @@ struct AVPlayerEngineView: View {
     var body: some View {
         ZStack {
             Color.black
-                .ignoresSafeArea()
+                .playerSurfaceIgnoresSafeArea()
 
             AVPlayerVideoContainer(coordinator: coordinator)
                 .foldedAboveHinge(playerFold)
@@ -135,7 +136,7 @@ struct AVPlayerEngineView: View {
             // bleed: the host keeps the overlays inside the safe area on iOS,
             // but a tap at the very edges should still summon the controls.
             tapCatcher
-                .ignoresSafeArea()
+                .playerSurfaceIgnoresSafeArea()
 
             if isControlsVisible, !loadFailed {
                 controlsOverlay
@@ -455,7 +456,7 @@ struct AVPlayerEngineView: View {
         #if os(macOS)
             MacPlayerWindowRouter.shared.closePlayer()
         #else
-            dismiss.dismissPlayer()
+            dismiss.dismissPlayer(playerWillDismiss)
         #endif
     }
 

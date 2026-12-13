@@ -66,7 +66,7 @@ extension View {
     /// `.ignoresSafeArea()`.
     func foldedAboveHinge(_ fold: PlayerFold?) -> some View {
         padding(.bottom, fold?.belowUpperScreen ?? 0)
-            .ignoresSafeArea()
+            .playerSurfaceIgnoresSafeArea()
     }
 
     /// Keeps a layer that respects the safe area (subtitles) on the upper
