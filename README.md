@@ -130,6 +130,7 @@ adapted per size class
 - Full **program guide** with a scrollable timeline
 - **Custom EPG sources**: add external XMLTV feeds, refresh the guide on its own schedule, and sync manually — managed separately from playlist content
 - **Catchup / time-shift** on both **Xtream Codes** (`tv_archive`) and **M3U/M3U8** playlists — M3U channels are picked up from their `catchup` / `catchup-type` attributes, covering the `flussonic` (and `flussonic-hls` / `fs`), `append`, `default` / `shift` (`catchup-source` template expansion), and `xc` schemes
+- **Guide history**: choose how far back the guide reaches on channels with catch-up — 12 hours (the default), 1, 2 or 3 days — in Settings › TV Guide; the provider's archive still decides how much of it can actually be replayed
 - **Multi-View**: watch up to four channels at once in a 2 / 3 / 2×2 grid, with the audio on whichever tile you pick. Each tile can come from a different playlist, which helps if your provider allows only one connection per account (two tiles on the same account still need two connections)
 - Channel zapping with recently-watched history
 - **In-player channel browser** on tvOS (left-press overlay with category/channel grid)
@@ -325,7 +326,7 @@ Streyma follows a clean, layered SwiftUI architecture:
 | [FFmpegKit](https://github.com/kingslay/FFmpegKit.git) | Media decoding backend for KSPlayer |
 | [VLCKit](https://code.videolan.org/videolan/VLCKit) | VLCKit 4 playback engine |
 | [StreymaEngine](https://github.com/bilipp/LumeEngine) | Streyma's own FFmpeg 9 engine — referenced as a local package, see [Build & run](#build--run) |
-| [AetherEngine](https://github.com/superuser404notfound/AetherEngine) | Opt-in FFmpeg playback engine (LGPL v3 + App Store exception), pinned to 7.75.0 behind the in-repo `StreymaAetherBridge` package; brings [FFmpegBuild](https://github.com/superuser404notfound/FFmpegBuild) (FFmpeg, LGPL v2.1, dynamically linked) and [libdovi](https://github.com/quietvoid/dovi_tool) (MIT). Not linked on visionOS |
+| [AetherEngine](https://github.com/superuser404notfound/AetherEngine) | Opt-in FFmpeg playback engine (LGPL v3 + App Store exception), pinned to an exact version behind the in-repo `StreymaAetherBridge` package; brings [FFmpegBuild](https://github.com/superuser404notfound/FFmpegBuild) (FFmpeg, LGPL v2.1, dynamically linked) and [libdovi](https://github.com/quietvoid/dovi_tool) (MIT). Not linked on visionOS |
 
 ---
 
