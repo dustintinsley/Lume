@@ -66,7 +66,7 @@ nonisolated enum EPGGuideEntry {
             guard let cell = GuidePreviewPolicy.currentProgramme(in: rows[rowIndex].cells, at: Date()) else {
                 return .channel(rowIndex: rowIndex)
             }
-            return .cell(rowIndex: rowIndex, cellID: cell.id)
+            return .cell(rowIndex: rowIndex, cellID: cell.id, cellStart: cell.start)
         }
 
         /// Anything that neither walked out nor followed Select is something
