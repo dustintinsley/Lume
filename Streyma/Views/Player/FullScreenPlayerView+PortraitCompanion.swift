@@ -60,6 +60,12 @@ extension EnvironmentValues {
         @ViewBuilder let video: Video
 
         @Environment(\.scenePhase) private var scenePhase
+        /// iPhone Duo, half-folded: the video sits on the upper screen and,
+        /// with the reflection on, its mirror fills the lower one. The
+        /// companion pane would cover that, so it steps aside while both hold.
+        @Environment(\.playerFold) private var playerFold
+        @AppStorage(PlayerSettings.FoldedReflection.enabledKey)
+        private var reflectionEnabled = PlayerSettings.FoldedReflection.enabledDefault
         @State private var isEnabled = PlayerSettings.Playback.portraitCompanion
         @State private var fillsScreen = WindowFillsScreenProbe.keyWindowFillsScreen
         @State private var isExpanded = false
@@ -114,13 +120,17 @@ extension EnvironmentValues {
             }
         }
 
+        private var reflectsAcrossFold: Bool {
+            playerFold != nil && reflectionEnabled
+        }
+
         /// The companion the split layout would show without the expansion.
         private func companion(for size: CGSize) -> PlayerCompanionContent {
             PlayerPortraitLayout.resolve(
                 size: size,
                 fillsScreen: fillsScreen,
                 isPad: isPad,
-                isEnabled: isEnabled,
+                isEnabled: isEnabled && !reflectsAcrossFold,
                 contentRef: media.contentRef,
                 isDismissing: isDismissing,
                 isExpanded: false
